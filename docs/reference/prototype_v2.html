@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light" data-size="normal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOSTLINK — Mobile Prototype v2 (POS design system · clickable · illustrative data)</title>
+<style>
+/* =====================================================================
+   DESIGN TOKENS — carried over from pos-platform/packages/ui/src/styles/tokens.css
+   Roles, not raw colours. Day + Night exactly as POS; "Sunlight" is new for
+   outdoor use (processions, treks). Targets: body text >= 7:1, nothing < 4.5:1
+   (checked live on the "Design system" screen, same pairs as contrast.ts).
+   ===================================================================== */
+:root{
+  --bg:#f7f5f1;--surface:#ffffff;--surface-2:#f0ede7;--sidebar:#e9e5dd;--border:#e2ddd4;--border-strong:#cfc8bc;
+  --ink:#16181d;--ink-2:#4a4f59;--ink-3:#656a74;
+  --primary:#1f4fbf;--on-primary:#ffffff;--primary-soft:#e7edfa;--primary-ink:#173c93;
+  --secondary:#f5b82e;--on-secondary:#3d2800;--secondary-soft:#fdf3dc;
+  --tertiary:#7a3e9d;--on-tertiary:#ffffff;--tertiary-soft:#f3eaf8;
+  --in:#13803b;--in-ink:#0f6b31;--in-soft:#eaf6ee;--on-in:#ffffff;
+  --out:#c0262d;--out-ink:#a81f26;--out-soft:#fcebec;--on-out:#ffffff;
+  --warn:#8a3b00;--warn-soft:#fff1d6;--warn-line:#e9a23b;
+  --invert:#16181d;--on-invert:#ffffff;
+  --m-sell:#1f4fbf;--m-sell-bg:#e7edfa;--m-khata:#7a3e9d;--m-khata-bg:#f3eaf8;--m-galla:#8a5a00;--m-galla-bg:#fdf3dc;
+  --m-stock:#a0461b;--m-stock-bg:#fbede4;--m-buy:#1d6a80;--m-buy-bg:#e3f2f6;--m-exp:#9b2c5e;--m-exp-bg:#fae8f0;
+  --m-loan:#3e4a5c;--m-loan-bg:#e9ecf1;--m-rep:#5b3fb0;--m-rep-bg:#eeeafb;
+  --map-bg:#eef2ea;--map-ring:#c9d3c2;--map-grid:#dde4d6;
+  --shadow:0 1px 2px rgba(20,20,30,.06),0 4px 14px rgba(20,20,30,.05);
+  --r:12px;--r-sm:8px;--fs:16px;--lh:1.5;
+  --font-latin:'Inter',system-ui,'Segoe UI',sans-serif;--font-urdu:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',var(--font-latin);--font:var(--font-latin);
+}
+html[data-theme=dark]{
+  --bg:#0e121a;--surface:#161c27;--surface-2:#1e2533;--sidebar:#121722;--border:#2c3546;--border-strong:#3a4559;
+  --ink:#eceff4;--ink-2:#b3bac6;--ink-3:#8f98a8;
+  --primary:#7da2ff;--on-primary:#0b1530;--primary-soft:#1b2a4d;--primary-ink:#a9c1ff;
+  --secondary:#f5b82e;--on-secondary:#3d2800;--secondary-soft:#33280f;
+  --tertiary:#c59be0;--on-tertiary:#1a0b24;--tertiary-soft:#2a1d35;
+  --in:#4cc27a;--in-ink:#4cc27a;--in-soft:#13261b;--on-in:#0a1f12;
+  --out:#ff8a8a;--out-ink:#ff8a8a;--out-soft:#2e1719;--on-out:#2a0808;
+  --warn:#f0a040;--warn-soft:#2e2210;--warn-line:#8a5a16;
+  --invert:#eceff4;--on-invert:#0e121a;
+  --m-sell:#7da2ff;--m-sell-bg:#1b2a4d;--m-khata:#c59be0;--m-khata-bg:#2a1d35;--m-galla:#f5b82e;--m-galla-bg:#33280f;
+  --m-stock:#f29b6b;--m-stock-bg:#35211a;--m-buy:#6cc6de;--m-buy-bg:#14303a;--m-exp:#f08db8;--m-exp-bg:#35192a;
+  --m-loan:#aab6c8;--m-loan-bg:#252c38;--m-rep:#a995f5;--m-rep-bg:#241e3d;
+  --map-bg:#121a22;--map-ring:#2b3a48;--map-grid:#1a2530;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.25);
+}
+/* NEW: Sunlight = maximum contrast for bright outdoor screens (pure white, pure black, heavy borders) */
+html[data-theme=sun]{
+  --bg:#ffffff;--surface:#ffffff;--surface-2:#f2f2f2;--sidebar:#ececec;--border:#000000;--border-strong:#000000;
+  --ink:#000000;--ink-2:#1d1d1d;--ink-3:#3a3a3a;
+  --primary:#0033a0;--on-primary:#ffffff;--primary-soft:#e3eaff;--primary-ink:#00226b;
+  --secondary:#ffc400;--on-secondary:#000000;--secondary-soft:#fff4cc;
+  --tertiary:#5a1880;--on-tertiary:#ffffff;--tertiary-soft:#f1e4fa;
+  --in:#005c22;--in-ink:#004d1c;--in-soft:#e2f5e8;--on-in:#ffffff;
+  --out:#a00000;--out-ink:#8a0000;--out-soft:#ffe5e5;--on-out:#ffffff;
+  --warn:#5c2600;--warn-soft:#ffeccc;--warn-line:#000000;
+  --invert:#000000;--on-invert:#ffffff;
+  --map-bg:#ffffff;--map-ring:#000000;--map-grid:#d0d0d0;
+  --shadow:none;
+}
+html[lang=ur]{--font:var(--font-urdu);--fs:18px;--lh:2.05}
+html[data-size=large]{--fs:19px}
+html[lang=ur][data-size=large]{--fs:21px}
+html[data-theme=sun] .card,html[data-theme=sun] .tile,html[data-theme=sun] .btn{border-width:2px}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--fs);line-height:var(--lh);display:flex;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:6px}
+.num{font-family:var(--font-latin);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.muted{color:var(--ink-2)} .faint{color:var(--ink-3)} .in{color:var(--in-ink)} .out{color:var(--out-ink)} .warn-ink{color:var(--warn)}
+
+/* ---------- prototype shell (sidebar v2 from POS) ---------- */
+.side{width:250px;background:var(--sidebar);border-inline-end:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;--sidebar-item:rgba(255,255,255,.55)}
+html[data-theme=dark] .side{--sidebar-item:rgba(255,255,255,.04)}
+.side-top{display:flex;align-items:center;gap:10px;padding:14px 14px 8px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center;font-weight:900}
+.side-scroll{flex:1;overflow:auto;padding:6px 10px;display:flex;flex-direction:column;gap:3px}
+.group{display:flex;align-items:center;gap:8px;padding:10px 6px 2px;font-size:.72em;color:var(--ink-2);font-weight:700}
+.group::after{content:"";flex:1;height:1px;background:var(--border-strong)}
+.nav{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:0 10px;border:1px solid transparent;background:var(--sidebar-item);border-radius:10px;cursor:pointer;text-align:start;font-size:.86em}
+.nav:hover{background:var(--surface);border-color:var(--border)}
+.nav.on{background:var(--surface);color:var(--primary-ink);border-color:var(--border-strong);box-shadow:var(--shadow);font-weight:700}
+.side-bottom{border-top:1px solid var(--border);padding:10px;display:grid;gap:8px}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--border-strong);background:var(--surface);cursor:pointer;font-weight:600;font-size:.82em}
+.seg button.on{background:var(--invert);color:var(--on-invert);border-color:var(--invert)}
+
+.stage{flex:1;display:flex;align-items:center;justify-content:center;gap:24px;padding:18px;overflow:auto}
+.phone{width:372px;height:780px;background:#05070c;border-radius:44px;padding:11px;box-shadow:0 24px 60px rgba(0,0,0,.35);flex-shrink:0}
+.screen{width:100%;height:100%;background:var(--bg);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.notes{width:330px;height:780px;flex-shrink:0;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;overflow:auto;font-size:.86rem;line-height:1.5;box-shadow:var(--shadow);font-family:var(--font-latin)}
+.notes h3{font-size:1.02rem;margin-bottom:6px} .notes h5{margin:12px 0 4px;font-size:.74rem;text-transform:uppercase;color:var(--ink-2)}
+.notes ul{padding-inline-start:18px} .notes li{margin:3px 0} .notes code{background:var(--surface-2);padding:1px 5px;border-radius:4px;font-size:.78rem}
+.tag{display:inline-block;font-size:.68rem;font-weight:800;border-radius:6px;padding:2px 6px;margin-inline-end:4px}
+.tag.real{background:var(--in-soft);color:var(--in-ink)} .tag.later{background:var(--warn-soft);color:var(--warn)} .tag.ill{background:var(--out-soft);color:var(--out-ink)}
+
+/* ---------- phone chrome ---------- */
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:10px 22px 4px;font:600 12px var(--font-latin);background:var(--surface);color:var(--ink)}
+.sbar .air{color:var(--primary-ink);font-weight:800}
+.top{display:flex;align-items:center;gap:10px;padding:6px 14px 10px;background:var(--surface);border-bottom:1px solid var(--border);min-height:52px}
+.top .ttl{font-weight:800;font-size:1.05em;flex:1;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--border-strong);background:var(--surface);display:grid;place-items:center;cursor:pointer;font-size:1.1em;flex:none}
+.body{flex:1;overflow:auto;padding:12px}
+.foot{background:var(--surface);border-top:1px solid var(--border);padding:10px 12px;display:flex;gap:8px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--border);padding:4px 4px 10px}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:52px;cursor:pointer;font-size:.68em;font-weight:600;color:var(--ink-2);border-radius:10px;position:relative}
+.tabs button .ti{font-size:1.35rem;line-height:1.2}
+.tabs button.on{color:var(--primary-ink);background:var(--primary-soft);font-weight:800}
+.tabs .dotc{position:absolute;top:4px;inset-inline-end:16px;min-width:18px;height:18px;border-radius:9px;background:var(--out);color:var(--on-out);font:800 11px/18px var(--font-latin)}
+
+/* ---------- components (POS) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);cursor:pointer;font-weight:700;width:100%}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn.secondary{background:var(--secondary);border-color:var(--secondary);color:var(--on-secondary)}
+.btn.in{background:var(--in);border-color:var(--in);color:var(--on-in)}
+.btn.out{background:var(--out);border-color:var(--out);color:var(--on-out)}
+.btn.ghost{background:var(--surface-2);border-color:var(--border)}
+.btn.big{min-height:64px;font-size:1.08em;border-radius:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:10px}
+.pad{padding:14px}
+.h1{font-size:1.35em;font-weight:800;line-height:1.35;margin-bottom:4px}
+.h2{font-size:1.02em;font-weight:800;margin:4px 0 8px}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1}
+.grid{display:grid;gap:10px} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;overflow-wrap:anywhere;padding:14px;text-align:start;cursor:pointer;border:1px solid var(--border);background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow)}
+.tile.on{border:2px solid var(--primary);background:var(--primary-soft)}
+.tile b{font-size:1em;line-height:1.3} .tile .desc{color:var(--ink-2);font-size:.82em;line-height:1.45}
+.ico-sq{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:1.25rem;flex:none}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:1px 9px;border-radius:999px;font-size:.76em;font-weight:700;white-space:nowrap}
+.pill.in{background:var(--in-soft);color:var(--in-ink)} .pill.out{background:var(--out-soft);color:var(--out-ink)}
+.pill.warn{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-line)} .pill.mute{background:var(--surface-2);color:var(--ink-2)}
+.pill.pri{background:var(--primary-soft);color:var(--primary-ink)}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:2px solid var(--border-strong);border-radius:12px;padding:0 12px;min-height:50px}
+.search:focus-within{border-color:var(--primary)} .search input{border:0;outline:0;background:none;flex:1;min-height:46px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+.chip{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);cursor:pointer;font-weight:600;white-space:nowrap;font-size:.86em}
+.chip.on{background:var(--invert);color:var(--on-invert);border-color:var(--invert)}
+.input{min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);width:100%}
+.field{display:grid;gap:4px;margin-bottom:10px} .field label{font-weight:700;font-size:.86em}
+.toggle{width:50px;height:30px;border-radius:15px;background:var(--border-strong);position:relative;cursor:pointer;flex:none;border:0}
+.toggle::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:inset-inline-start .2s}
+.toggle.on{background:var(--in)} .toggle.on::after{inset-inline-start:23px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 16px var(--font-latin);flex:none;position:relative}
+.av .sd{position:absolute;bottom:-1px;inset-inline-end:-1px;width:14px;height:14px;border-radius:50%;border:2px solid var(--surface)}
+.list-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border);cursor:pointer;min-height:64px}
+.list-row:last-child{border-bottom:0}
+.note-box{background:var(--primary-soft);color:var(--primary-ink);border-radius:10px;padding:10px 12px;font-size:.86em;margin-bottom:10px}
+.warn-box{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn-line);border-radius:10px;padding:10px 12px;font-size:.86em;margin-bottom:10px}
+.kpi{padding:10px 12px} .kpi .big{font:800 1.6em/1.2 var(--font-latin)} .kpi .sub{font-size:.76em;color:var(--ink-2)}
+
+/* ---------- map ---------- */
+.mapwrap{position:relative;flex:1;background:var(--map-bg);overflow:hidden}
+.mapwrap > svg{width:100%;height:100%;display:block}
+.mapover{position:absolute;inset-inline:10px;top:10px;display:grid;gap:6px}
+.mapbtns{position:absolute;inset-inline-end:10px;bottom:150px;display:grid;gap:8px}
+.sheet{position:absolute;inset-inline:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);border-radius:18px 18px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.12);max-height:56%;display:flex;flex-direction:column}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--border-strong);margin:8px auto 4px}
+.sheet .scroll{overflow:auto}
+.marker{cursor:pointer}
+
+/* ---------- history ---------- */
+.tl{position:relative;padding-inline-start:22px}
+.tl::before{content:"";position:absolute;inset-inline-start:8px;top:6px;bottom:6px;width:2px;background:var(--border-strong)}
+.tl .ev{position:relative;padding:6px 0 10px}
+.tl .ev::before{content:"";position:absolute;inset-inline-start:-19px;top:11px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--primary)}
+.tl .ev.in::before{border-color:var(--in)} .tl .ev.out::before{border-color:var(--out)} .tl .ev.warn::before{border-color:var(--warn-line)}
+
+/* ---------- full-screen alerts ---------- */
+.overlay{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
+.overlay.red{background:var(--out);color:var(--on-out)}
+.overlay.amber{background:var(--secondary);color:var(--on-secondary)}
+.overlay.blue{background:var(--primary);color:var(--on-primary)}
+.overlay .big{font-size:1.6em;font-weight:900;line-height:1.3;margin:8px 0}
+.overlay .btn{margin-top:10px}
+.obtn{background:var(--surface);color:var(--ink);border-color:var(--surface)}
+.obtn2{background:transparent;color:inherit;border:2px solid currentColor}
+.holdring{width:180px;height:180px;border-radius:50%;border:10px solid var(--out-soft);display:grid;place-items:center;margin:16px auto;background:var(--out);color:var(--on-out);font-weight:900;font-size:1.6em;cursor:pointer;user-select:none}
+.code{font:900 1.3em var(--font-latin);letter-spacing:1px;text-align:center;background:var(--secondary-soft);border:2px dashed var(--warn-line);border-radius:12px;padding:12px;margin:8px 0;color:var(--ink)}
+.qr{width:190px;height:190px;margin:6px auto;display:block;background:#fff;padding:8px;border-radius:12px;border:1px solid var(--border)}
+.bars{display:inline-flex;gap:2px;align-items:flex-end;height:16px} .bars i{width:4px;background:var(--border-strong);border-radius:1px} .bars i.on{background:var(--in)}
+.contrast td,.contrast th{padding:6px 4px;border-bottom:1px solid var(--border);font-size:.8em;text-align:start}
+.sw{display:inline-block;width:26px;height:20px;border-radius:5px;border:1px solid var(--border-strong);vertical-align:middle;font:800 11px/18px var(--font-latin);text-align:center}
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <div class="side-top"><div class="logo">L</div><div><b>LOSTLINK</b><div class="faint" style="font-size:.74em">Prototype v2 · POS design system</div></div></div>
+  <div class="side-scroll" id="nav"></div>
+  <div class="side-bottom">
+    <div class="seg" id="segTheme"></div>
+    <div class="seg" id="segLang"></div>
+    <div class="seg" id="segSize"></div>
+  </div>
+</aside>
+
+<main class="stage">
+  <div class="phone"><div class="screen" id="screen"></div></div>
+  <section class="notes" id="notes"></section>
+</main>
+
+<script>
+/* =====================================================================
+   STATE
+   ===================================================================== */
+const st={theme:'light',lang:'en',size:'normal',screen:'map',tpl:'trip',sel:'ali',q:'',filter:'all',
+  headingUp:false,heading:0,sharing:true,bridge:false,action:'leaving',leaveMin:15,acked:{},rollDone:false,
+  sheetOpen:true};
+
+/* =====================================================================
+   I18N  (en / roman-ur / ur) — no hard-coded UI text, same rule as POS
+   ===================================================================== */
+const T={
+ en:{map:'Map',people:'People',actions:'Actions',activity:'Activity',more:'More',search:'Search people…',here:'here',
+   online:'Online',stale:'Not heard lately',offline:'Out of range',paused:'Paused by user',direct:'direct',via:'via',hops:'hops',
+   ago:'ago',now:'now',min:'min',lastSynced:'Last synced',movingTo:'Moving',towardYou:'coming toward you',awayYou:'moving away',still:'standing still',
+   call:'Call',ringMesh:'Ring phone (no signal needed)',history:'History',details:'Details',findHim:'Find with arrow',battery:'Battery',accuracy:'GPS accuracy',
+   all:'All',outRange:'Out of range',moving:'Moving',send:'Send to group',seen:'Seen ✓',sharingOn:'Sharing my location',sharingOff:'Sharing paused',
+   group:'Group',settings:'Settings',sos:'SOS'},
+ ro:{map:'Naqsha',people:'Log',actions:'Kaam',activity:'Khabrein',more:'Mazeed',search:'Naam dhoondein…',here:'haazir',
+   online:'Online',stale:'Kuch der se nahi suna',offline:'Range se bahar',paused:'Khud roka hua',direct:'seedha',via:'ke zariye',hops:'qadam',
+   ago:'pehle',now:'abhi',min:'min',lastSynced:'Akhri raabta',movingTo:'Chal rahe',towardYou:'aap ki taraf aa rahe',awayYou:'door ja rahe',still:'ruke hue',
+   call:'Call karein',ringMesh:'Phone bajayein (signal zaroori nahi)',history:'Tareekh',details:'Tafseel',findHim:'Teer se dhoondein',battery:'Battery',accuracy:'GPS durusti',
+   all:'Sab',outRange:'Range se bahar',moving:'Chal rahe',send:'Group ko bhejein',seen:'Dekh liya ✓',sharingOn:'Meri jagah share ho rahi',sharingOff:'Sharing ruki hui',
+   group:'Group',settings:'Settings',sos:'MADAD'},
+ ur:{map:'نقشہ',people:'لوگ',actions:'کام',activity:'خبریں',more:'مزید',search:'نام ڈھونڈیں…',here:'موجود',
+   online:'آن لائن',stale:'کچھ دیر سے نہیں سنا',offline:'رینج سے باہر',paused:'خود روکا ہوا',direct:'سیدھا',via:'کے ذریعے',hops:'قدم',
+   ago:'پہلے',now:'ابھی',min:'منٹ',lastSynced:'آخری رابطہ',movingTo:'چل رہے',towardYou:'آپ کی طرف آ رہے',awayYou:'دور جا رہے',still:'رکے ہوئے',
+   call:'کال کریں',ringMesh:'فون بجائیں (سگنل ضروری نہیں)',history:'تاریخ',details:'تفصیل',findHim:'تیر سے ڈھونڈیں',battery:'بیٹری',accuracy:'جی پی ایس درستی',
+   all:'سب',outRange:'رینج سے باہر',moving:'چل رہے',send:'گروپ کو بھیجیں',seen:'دیکھ لیا ✓',sharingOn:'میری جگہ شیئر ہو رہی',sharingOff:'شیئرنگ رکی ہوئی',
+   group:'گروپ',settings:'سیٹنگز',sos:'مدد'}
+};
+const t=k=>T[st.lang][k]??T.en[k];
+const L=o=>o[st.lang]??o.en;   // pick a trilingual label
+
+/* =====================================================================
+   TEMPLATES = data (like POS "units as data"). One engine, many journeys.
+   Each action: priority normal|imp|urgent, kind point|time|rollcall|status|ask
+   ===================================================================== */
+const TPL={
+ trip:{ic:'🚌',tint:'buy',name:{en:'Trip / Tour',ro:'Trip / Sair',ur:'سیر / ٹور'},
+  who:'Tour groups, trekking, family trips to the north',rules:'Alert after 5 min unheard · radius 500 m · headcount at every stop',
+  journey:[['Before','Create group, everyone joins on the bus (QR)'],['Travel','Headcount at each stop, "We are leaving" countdown'],['At the spot','Meet-up points, rest stops, stragglers alert'],['Return','Final headcount, group auto-ends']],
+  actions:[
+   {id:'leaving',ic:'⏱️',pri:'imp',kind:'time',en:'We are leaving',ro:'Hum nikal rahe hain',ur:'ہم نکل رہے ہیں',sub:'Bus leaves in N min — come back'},
+   {id:'meetup',ic:'📍',pri:'imp',kind:'point',en:'Meet up here',ro:'Yahan milein',ur:'یہاں ملیں',sub:'Pin my spot + landmark'},
+   {id:'gather',ic:'🫂',pri:'imp',kind:'point',en:'Gather at bus',ro:'Bus pe jama hon',ur:'بس پر جمع ہوں',sub:'Everyone to the vehicle'},
+   {id:'headcount',ic:'✋',pri:'imp',kind:'rollcall',en:'Headcount',ro:'Ginti',ur:'گنتی',sub:'Everyone taps "I am here"'},
+   {id:'rest',ic:'☕',pri:'normal',kind:'time',en:'Rest stop 20 min',ro:'20 min ka waqfa',ur:'۲۰ منٹ کا وقفہ',sub:'Free time, stay near'},
+   {id:'wait',ic:'🙋',pri:'normal',kind:'status',en:'Wait for me',ro:'Mera intezar karein',ur:'میرا انتظار کریں',sub:'I am coming, 5 min'},
+   {id:'late',ic:'🐢',pri:'normal',kind:'status',en:'Running late',ro:'Der ho rahi hai',ur:'دیر ہو رہی ہے',sub:'Shows your ETA'},
+   {id:'sos',ic:'🆘',pri:'urgent',kind:'sos',en:'SOS',ro:'Madad',ur:'مدد',sub:'Hold 2 s'}]},
+ event:{ic:'🕌',tint:'khata',name:{en:'Procession / Event',ro:'Juloos / Mela',ur:'جلوس / میلہ'},
+  who:'Families at Muharram processions, urs, jalsa, melas, weddings',rules:'Alert after 3 min unheard · radius 150 m · children marked',
+  journey:[['Before','Family creates group at home (QR), marks children 👶'],['In the crowd','Stay together nudges, landmark meet points'],['Separated','Auto alert + last known + arrow'],['Going home','"Going home" + final headcount']],
+  actions:[
+   {id:'together',ic:'🤝',pri:'imp',kind:'status',en:'Stay together',ro:'Saath rahein',ur:'ساتھ رہیں',sub:'Crowd getting heavy'},
+   {id:'landmark',ic:'🏛️',pri:'imp',kind:'point',en:'Meet at landmark',ro:'Nishani pe milein',ur:'نشانی پر ملیں',sub:'e.g. sabeel near gate 3'},
+   {id:'child',ic:'👶',pri:'urgent',kind:'ask',en:'Child missing',ro:'Bacha gum',ur:'بچہ گم',sub:'Name, clothes colour, last seen'},
+   {id:'safe',ic:'✅',pri:'normal',kind:'status',en:'I am safe',ro:'Main theek hoon',ur:'میں ٹھیک ہوں',sub:'One tap reassurance'},
+   {id:'water',ic:'🚰',pri:'normal',kind:'point',en:'Water / sabeel here',ro:'Paani yahan',ur:'پانی یہاں',sub:'Pin it for others'},
+   {id:'home',ic:'🏠',pri:'imp',kind:'time',en:'Going home',ro:'Ghar chalein',ur:'گھر چلیں',sub:'Leave in N min'},
+   {id:'headcount',ic:'✋',pri:'imp',kind:'rollcall',en:'Headcount',ro:'Ginti',ur:'گنتی',sub:'Everyone taps "I am here"'},
+   {id:'sos',ic:'🆘',pri:'urgent',kind:'sos',en:'SOS',ro:'Madad',ur:'مدد',sub:'Hold 2 s'}]},
+ school:{ic:'🎒',tint:'galla',name:{en:'School trip',ro:'School trip',ur:'اسکول ٹرپ'},
+  who:'Teachers with 20–40 students on a visit',rules:'Teacher = leader · buddy pairs · roll call at every move',
+  journey:[['Morning','Teacher creates group, students join by spoken code'],['Moving','Line up + roll call before every move'],['Free time','Buddy check, radius alert 200 m'],['Departure','Roll call must reach 40/40 before bus leaves']],
+  actions:[
+   {id:'lineup',ic:'🚶',pri:'imp',kind:'point',en:'Line up here',ro:'Yahan line banayein',ur:'یہاں لائن بنائیں',sub:'Students come to the teacher'},
+   {id:'headcount',ic:'✋',pri:'imp',kind:'rollcall',en:'Roll call',ro:'Haazri',ur:'حاضری',sub:'Each student taps "Present"'},
+   {id:'buddy',ic:'👯',pri:'normal',kind:'rollcall',en:'Buddy check',ro:'Saathi check',ur:'ساتھی چیک',sub:'Is your buddy with you?'},
+   {id:'leaving',ic:'🚌',pri:'imp',kind:'time',en:'Bus departing',ro:'Bus ja rahi',ur:'بس جا رہی ہے',sub:'Back in N min'},
+   {id:'teacher',ic:'🧑‍🏫',pri:'normal',kind:'point',en:'Teacher is here',ro:'Teacher yahan',ur:'ٹیچر یہاں',sub:'Pin teacher location'},
+   {id:'sos',ic:'🆘',pri:'urgent',kind:'sos',en:'SOS',ro:'Madad',ur:'مدد',sub:'Hold 2 s'}]},
+ rescue:{ic:'🚑',tint:'exp',name:{en:'Emergency / Rescue',ro:'Emergency / Bachao',ur:'ایمرجنسی / بچاؤ'},
+  who:'Flood volunteers, rescue teams, families during disasters',rules:'SOS first · pins kept 24 h · battery saver · hazards on map',
+  journey:[['Disaster starts','Team/family group, everyone shares battery %'],['Search','Hazard pins, "I am safe" check-ins'],['Help needed','SOS / medical / trapped — relayed first by every phone'],['Evacuate','Evacuation point + headcount']],
+  actions:[
+   {id:'sos',ic:'🆘',pri:'urgent',kind:'sos',en:'SOS',ro:'Madad',ur:'مدد',sub:'Hold 2 s'},
+   {id:'safe',ic:'✅',pri:'normal',kind:'status',en:'I am safe',ro:'Main mehfooz hoon',ur:'میں محفوظ ہوں',sub:'Check in'},
+   {id:'medical',ic:'🩹',pri:'urgent',kind:'ask',en:'Need medical',ro:'Doctor chahiye',ur:'طبی مدد چاہیے',sub:'Injury type, how many'},
+   {id:'trapped',ic:'🧱',pri:'urgent',kind:'ask',en:'Trapped',ro:'Phans gaye',ur:'پھنس گئے',sub:'How many people'},
+   {id:'hazard',ic:'⚠️',pri:'imp',kind:'point',en:'Danger here — avoid',ro:'Khatra — idhar na aayein',ur:'خطرہ — ادھر نہ آئیں',sub:'Water, wall, wire'},
+   {id:'evac',ic:'🏁',pri:'urgent',kind:'point',en:'Evacuate to here',ro:'Yahan aa jayein',ur:'یہاں آ جائیں',sub:'Safe point'},
+   {id:'supplies',ic:'💧',pri:'imp',kind:'ask',en:'Need water/food',ro:'Paani/khana chahiye',ur:'پانی/کھانا چاہیے',sub:'For how many'},
+   {id:'coming',ic:'🏃',pri:'imp',kind:'status',en:'Help is coming',ro:'Madad aa rahi',ur:'مدد آ رہی ہے',sub:'ETA'}]},
+ convoy:{ic:'🚗',tint:'loan',name:{en:'Convoy / Vehicles',ro:'Gaariyon ka qafila',ur:'گاڑیوں کا قافلہ'},
+  who:'Families driving in several cars, bus + van, wedding baraat',rules:'One phone per vehicle · alert if a car falls 2 km behind',
+  journey:[['Start','One phone per vehicle joins'],['On the road','"Stop ahead", fuel, slow down'],['Problem','Breakdown pin, others wait'],['Arrive','All vehicles arrived']],
+  actions:[
+   {id:'stop',ic:'🛑',pri:'imp',kind:'point',en:'Stopping ahead',ro:'Aagay ruk rahe',ur:'آگے رک رہے ہیں',sub:'Pin the stop'},
+   {id:'fuel',ic:'⛽',pri:'normal',kind:'point',en:'Fuel stop',ro:'Petrol ke liye',ur:'پیٹرول کے لیے',sub:'Pin the pump'},
+   {id:'slow',ic:'🐌',pri:'imp',kind:'status',en:'Slow down',ro:'Aahista chalein',ur:'آہستہ چلیں',sub:'Someone fell behind'},
+   {id:'breakdown',ic:'🔧',pri:'urgent',kind:'point',en:'Breakdown',ro:'Gaari kharab',ur:'گاڑی خراب',sub:'Pin + wait'},
+   {id:'waiting',ic:'🅿️',pri:'normal',kind:'point',en:'Waiting here',ro:'Yahan intezar',ur:'یہاں انتظار',sub:'Pin'},
+   {id:'sos',ic:'🆘',pri:'urgent',kind:'sos',en:'SOS',ro:'Madad',ur:'مدد',sub:'Hold 2 s'}]}
+};
+const tpl=()=>TPL[st.tpl];
+const actionById=id=>tpl().actions.find(a=>a.id===id)||tpl().actions[0];
+const tintCss=tn=>`color:var(--m-${tn});background:var(--m-${tn}-bg)`;
+
+/* =====================================================================
+   MEMBERS (illustrative) — with history = the append-only "sightings" log
+   ===================================================================== */
+const M=[
+ {id:'me',n:'You (Ahmed)',ini:'A',tint:'sell',bearing:0,dist:0,st:'ok',bat:72,acc:5,heard:2,hops:0,via:null,me:true},
+ {id:'ammi',n:'Ammi',ini:'Am',tint:'khata',lead:true,bearing:20,dist:35,st:'ok',bat:78,acc:6,heard:15,hops:0,via:null,move:'still',speed:0,phone:'0300-1112223',
+  hist:[[0,'Heard directly','in',35,20],[3,'Heard directly','in',38,22],[12,'Joined by QR','pri',5,0]]},
+ {id:'abbu',n:'Abbu',ini:'Ab',tint:'buy',bearing:300,dist:60,st:'ok',bat:54,acc:8,heard:25,hops:0,via:null,move:'toward',speed:3,phone:'0301-4445556',
+  hist:[[0,'Heard directly','in',60,300],[2,'Heard directly','in',85,305],[5,'Heard directly','in',120,310],[14,'Joined by QR','pri',5,0]]},
+ {id:'sara',n:'Sara',ini:'S',tint:'galla',bearing:45,dist:140,st:'ok',bat:61,acc:9,heard:40,hops:0,via:null,move:'away',speed:4,
+  hist:[[0,'Heard directly','in',140,45],[3,'Heard directly','in',110,44],[6,'Heard directly','in',80,40],[15,'Joined by spoken code','pri',5,0]]},
+ {id:'bilal',n:'Bilal',ini:'B',tint:'stock',bearing:180,dist:90,st:'ok',bat:33,acc:10,heard:70,hops:2,via:'Abbu',move:'still',speed:0,
+  hist:[[1,'Relayed via Abbu (2 hops)','in',90,180],[4,'Heard directly','in',40,170],[15,'Joined by QR','pri',5,0]]},
+ {id:'zainab',n:'Zainab',ini:'Z',tint:'exp',bearing:250,dist:180,st:'stale',bat:22,acc:15,heard:420,hops:3,via:'Bilal',move:'away',speed:2,
+  hist:[[7,'Relayed via Bilal (3 hops)','warn',180,250],[9,'Relayed via Bilal (2 hops)','in',150,245],[11,'Battery low 25%','warn',140,240],[16,'Joined by QR','pri',5,0]]},
+ {id:'dadi',n:'Dadi',ini:'D',tint:'loan',bearing:0,dist:12,st:'pause',bat:90,acc:5,heard:30,hops:0,via:null,move:'still',speed:0,
+  hist:[[2,'Paused sharing herself','mute',12,0],[10,'Heard directly','in',10,10],[16,'Joined by QR','pri',5,0]]},
+ {id:'ali',n:'Ali',ini:'Al',tint:'rep',child:true,bearing:40,dist:220,st:'lost',bat:41,acc:12,heard:240,hops:2,via:'Sara',move:'away',speed:3,phone:'0333-7778889',
+  hist:[[4,'Out of range — last relayed via Sara (2 hops)','out',220,40],[6,'Relayed via Sara (2 hops)','in',190,38],[8,'Heard directly','in',120,35],[10,'Heard directly','in',60,30],[16,'Joined by QR','pri',5,0]]}
+];
+const others=()=>M.filter(m=>!m.me);
+const mem=id=>M.find(m=>m.id===id);
+const stColor=s=>({ok:'var(--in)',stale:'var(--warn-line)',lost:'var(--out)',pause:'var(--ink-3)'})[s];
+const stPill=s=>({ok:`<span class="pill in">● ${t('online')}</span>`,stale:`<span class="pill warn">◐ ${t('stale')}</span>`,lost:`<span class="pill out">✕ ${t('offline')}</span>`,pause:`<span class="pill mute">⏸ ${t('paused')}</span>`})[s];
+const ago=s=>s<60?`${s}s ${t('ago')}`:`${Math.round(s/60)} ${t('min')} ${t('ago')}`;
+const dir8=b=>['N','NE','E','SE','S','SW','W','NW'][Math.round((((b%360)+360)%360)/45)%8];
+const route=m=>m.via?`${t('via')} ${m.via} · <span class="num">${m.hops}</span> ${t('hops')}`:t('direct');
+const moveTxt=m=>m.move==='toward'?`↘ ${t('towardYou')}`:m.move==='away'?`↗ ${t('awayYou')}`:`■ ${t('still')}`;
+const av=(m,size=44)=>`<div class="av" style="${tintCss(m.tint)};width:${size}px;height:${size}px">${m.ini}<span class="sd" style="background:${stColor(m.st)}"></span></div>`;
+const arrow=(deg,col,s=40)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40" style="transform:rotate(${deg}deg);transition:transform .5s;flex:none"><circle cx="20" cy="20" r="19" fill="var(--surface-2)"/><path d="M20 4 L29 30 L20 25 L11 30 Z" fill="${col}"/></svg>`;
+const bars=n=>`<span class="bars">${[4,7,10,13,16].map((h,i)=>`<i class="${i<n?'on':''}" style="height:${h}px"></i>`).join('')}</span>`;
+const counts=()=>{const o=others();return{here:o.filter(m=>m.st==='ok').length+1,total:o.length+1,lost:o.filter(m=>m.st==='lost').length,stale:o.filter(m=>m.st==='stale').length}};
+
+/* =====================================================================
+   CHROME
+   ===================================================================== */
+const sbar=(net)=>`<div class="sbar"><b class="num">9:41</b><span>${net||'<span class="air">✈ Airplane</span>'} · ᛒ · 📍 · <span class="num">72%</span></span></div>`;
+const topBar=(title,back,right='')=>`<div class="top">${back?`<button class="iconbtn" onclick="go('${back}')" aria-label="back">${st.lang==='ur'?'→':'←'}</button>`:''}<div class="ttl">${title}</div>${right}</div>`;
+const tabs=(on)=>{const c=counts();return `<nav class="tabs">${[['map','🗺️',t('map')],['people','👥',t('people')],['actions','⚡',t('actions')],['activity','🔔',t('activity')],['settings','⚙️',t('more')]].map(([id,ic,lb])=>`<button class="${on===id?'on':''}" onclick="go('${id}')"><span class="ti">${ic}</span>${lb}${id==='people'&&c.lost?`<span class="dotc">${c.lost}</span>`:''}${id==='activity'?'<span class="dotc">3</span>':''}</button>`).join('')}</nav>`};
+const headStrip=()=>{const c=counts();return `<div class="card" style="margin-bottom:8px;background:var(--invert);color:var(--on-invert);border-color:var(--invert)"><div class="row pad" style="padding:10px 14px"><div class="num" style="font-size:1.9em;font-weight:900;line-height:1">${c.here}/${c.total}</div><div class="sp">${t('here')} · ${L(tpl().name)}<div style="font-size:.74em;opacity:.8">${tpl().ic} ${others().filter(m=>!m.via&&m.st==='ok').length+1} direct · ${others().filter(m=>m.via).length} relayed</div></div>${c.lost?`<span class="pill out">${c.lost} ✕</span>`:''}${c.stale?`<span class="pill warn">${c.stale} ◐</span>`:''}</div></div>`};
+
+/* =====================================================================
+   SCREENS
+   ===================================================================== */
+const S={};
+
+/* ---------- MAP (GPS-like, offline, no tiles) ---------- */
+function mapSVG(){
+  const W=350,H=560,cx=W/2,cy=250;
+  const R=d=>Math.min(160,150*Math.sqrt(d/250));
+  const rot=st.headingUp?-st.heading:0;
+  const pos=(d,b)=>{const a=(b+rot-90)*Math.PI/180;return[cx+R(d)*Math.cos(a),cy+R(d)*Math.sin(a)]};
+  const q=st.q.trim().toLowerCase();
+  let g=`<rect width="${W}" height="${H}" fill="var(--map-bg)"/>`;
+  for(let x=0;x<W;x+=35)g+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="var(--map-grid)" stroke-width="1"/>`;
+  for(let y=0;y<H;y+=35)g+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--map-grid)" stroke-width="1"/>`;
+  [50,100,250].forEach(d=>{g+=`<circle cx="${cx}" cy="${cy}" r="${R(d)}" fill="none" stroke="var(--map-ring)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${cx+4}" y="${cy-R(d)-4}" font-size="10" font-family="Inter,sans-serif" fill="var(--ink-2)">${d} m</text>`});
+  // north marker
+  const [nx,ny]=pos(250,0);g+=`<text x="${nx}" y="${Math.max(16,ny-6)}" text-anchor="middle" font-weight="900" font-size="13" fill="var(--out-ink)">N</text>`;
+  // template pins
+  const pins=st.tpl==='rescue'?[[120,200,'⚠️','Water rising'],[160,330,'🏁','Evac point']]:st.tpl==='school'?[[60,90,'🧑‍🏫','Teacher']]:[[70,60,'📍','Meet: gate 3'],[110,150,'🚌','Bus']];
+  pins.forEach(([d,b,ic,lb])=>{const[x,y]=pos(d,b);g+=`<text x="${x}" y="${y}" font-size="20" text-anchor="middle">${ic}</text><text x="${x}" y="${y+14}" font-size="9" text-anchor="middle" fill="var(--ink)" font-family="Inter,sans-serif" font-weight="700">${lb}</text>`});
+  // selected trail (from history)
+  const s=mem(st.sel);
+  if(s&&s.hist){const pts=s.hist.filter(h=>h[3]>5).map(h=>pos(h[3],h[4]));
+    if(pts.length>1)g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--primary)" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>`;
+    pts.slice(1).forEach(p=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--primary)" opacity=".6"/>`);}
+  // members
+  others().forEach(m=>{if(m.st==='pause')return;const[x,y]=pos(m.dist,m.bearing);const hit=q&&m.n.toLowerCase().includes(q);const dim=q&&!hit;
+    const selc=st.sel===m.id;
+    g+=`<g class="marker" onclick="pick('${m.id}')" opacity="${dim?.25:m.st==='ok'?1:.85}">
+      ${selc||hit?`<circle cx="${x}" cy="${y}" r="24" fill="none" stroke="var(--primary)" stroke-width="3"/>`:''}
+      <circle cx="${x}" cy="${y}" r="17" fill="var(--m-${m.tint}-bg)" stroke="${stColor(m.st)}" stroke-width="3.5" ${m.st!=='ok'?'stroke-dasharray="5 3"':''}/>
+      <text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--m-${m.tint})" font-family="Inter,sans-serif">${m.ini}</text>
+      <rect x="${x-26}" y="${y+20}" width="52" height="15" rx="7" fill="var(--surface)" stroke="var(--border-strong)"/>
+      <text x="${x}" y="${y+31}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--ink)" font-family="Inter,sans-serif">${m.n.split(' ')[0]}${m.st==='lost'?' ?':''}</text></g>`});
+  // me
+  g+=`<g transform="rotate(${st.headingUp?0:st.heading} ${cx} ${cy})"><path d="M${cx} ${cy-26} L${cx+11} ${cy-4} L${cx-11} ${cy-4} Z" fill="var(--primary)" opacity=".85"/></g>
+     <circle cx="${cx}" cy="${cy}" r="11" fill="var(--primary)" stroke="var(--surface)" stroke-width="4"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${g}</svg>`;
+}
+S.map=()=>{const s=mem(st.sel);const q=st.q.toLowerCase();const list=others().filter(m=>!q||m.n.toLowerCase().includes(q));
+ return {html:`${sbar()}
+ <div class="mapwrap">${mapSVG()}
+  <div class="mapover">
+   <div class="search" style="box-shadow:var(--shadow)">🔎<input id="mq" placeholder="${t('search')}" value="${st.q}" oninput="st.q=this.value;renderKeep('mq')"></div>
+   ${headStrip()}
+  </div>
+  <div class="mapbtns">
+   <button class="iconbtn" title="North-up / heading-up" onclick="st.headingUp=!st.headingUp;render()">${st.headingUp?'🧭':'⬆️'}</button>
+   <button class="iconbtn" title="Centre on me">◎</button>
+   <button class="iconbtn" style="background:var(--out);color:var(--on-out);border-color:var(--out)" onclick="go('soshold')">🆘</button>
+  </div>
+  <div class="sheet"><div class="grab"></div>
+   ${s&&!s.me?`<div class="row" style="padding:4px 12px 8px">${av(s)}<div class="sp"><b>${s.n}</b> ${s.child?'👶':''}<div style="font-size:.8em">${stPill(s.st)} <span class="muted">${ago(s.heard)}</span></div></div>
+     <div style="text-align:end"><div class="num" style="font-weight:900;font-size:1.2em">${s.dist} m</div><div class="faint num" style="font-size:.75em">${dir8(s.bearing)}</div></div></div>
+     <div class="grid g3" style="padding:0 12px 10px"><button class="btn primary" onclick="go('find')">🧭 ${t('findHim').split(' ')[0]}</button><button class="btn" onclick="go('profile')">📄 ${t('details')}</button><button class="btn" onclick="go('call')">📞 ${t('call')}</button></div>`:''}
+   <div class="scroll" style="border-top:1px solid var(--border)">${list.map(m=>`<div class="list-row" onclick="pick('${m.id}')" style="${st.sel===m.id?'background:var(--primary-soft)':''}">${av(m,38)}<div class="sp"><b>${m.n}</b><div class="faint" style="font-size:.76em">${m.st==='pause'?t('paused'):ago(m.heard)+' · '+route(m)}</div></div>${m.st==='pause'?'':`<span class="num" style="font-weight:800">${m.dist} m</span>${arrow(m.bearing-st.heading,stColor(m.st),32)}`}</div>`).join('')}</div>
+  </div>
+ </div>${tabs('map')}`,
+ notes:`<h3>Map — GPS view with no internet and no map files</h3><span class="tag real">REAL</span><span class="tag ill">DATA ILLUSTRATIVE</span>
+ <ul><li><b>You are the centre.</b> Rings at 50/100/250 m (square-root scale so near and far both fit). Each person sits at their real bearing + distance, computed from two GPS fixes.</li>
+ <li>No map tiles → APK stays tiny (Lean Machine). Pins (meet point, bus, hazards) change with the <b>template</b>.</li>
+ <li><b>Search</b> dims everyone else and rings the match. Tap a person → bottom sheet → <i>Find / Details / Call</i>. Their <b>trail</b> (dashed blue) is drawn from the history log.</li>
+ <li>Ring style = status: solid green online, dashed amber not heard lately, dashed red out of range (last-known position, never pretended live).</li>
+ <li>🧭 toggles north-up vs heading-up (map turns with you).</li></ul>
+ <h5>Layer</h5><ul><li>React draws SVG from the <code>roster</code> projection pushed by the Kotlin service (door D1). No maths in the UI — bearing/distance come from the Kotlin domain layer.</li></ul>`};};
+
+/* ---------- PEOPLE (search + filters) ---------- */
+S.people=()=>{const q=st.q.toLowerCase();const f=st.filter;
+ const list=others().filter(m=>(!q||m.n.toLowerCase().includes(q))&&(f==='all'||(f==='lost'&&(m.st==='lost'||m.st==='stale'))||(f==='moving'&&m.speed>0)||(f==='pause'&&m.st==='pause')));
+ return {html:`${sbar()}${topBar(t('people')+' · '+L(tpl().name),null,`<button class="iconbtn" onclick="go('announce')">➕</button>`)}
+ <div class="body">${headStrip()}
+  <div class="search">🔎<input id="pq" placeholder="${t('search')}" value="${st.q}" oninput="st.q=this.value;renderKeep('pq')"></div>
+  <div class="chips">${[['all',t('all')],['lost',t('outRange')],['moving',t('moving')],['pause',t('paused')]].map(([k,lb])=>`<button class="chip ${f===k?'on':''}" onclick="st.filter='${k}';render()">${lb}</button>`).join('')}</div>
+  <div class="card">${list.map(m=>`<div class="list-row" onclick="pick('${m.id}');go('profile')">${av(m)}<div class="sp"><b>${m.n}</b> ${m.lead?'⭐':''}${m.child?'👶':''}<div style="font-size:.78em">${stPill(m.st)}</div><div class="faint" style="font-size:.74em">${m.st==='pause'?'':ago(m.heard)+' · '+route(m)} · 🔋<span class="num">${m.bat}%</span></div></div>${m.st==='pause'?'':`<div style="text-align:end"><div class="num" style="font-weight:900">${m.dist} m</div><div class="faint" style="font-size:.72em">${m.st==='ok'?'':'last known'}</div></div>${arrow(m.bearing-st.heading,stColor(m.st),36)}`}</div>`).join('')||`<div class="pad faint">No one matches.</div>`}</div>
+ </div>${tabs('people')}`,
+ notes:`<h3>People — searchable roster</h3><span class="tag real">REAL</span>
+ <ul><li>Search by name (Urdu / English / Roman — same rule as POS product search across three scripts).</li>
+ <li>Filters: <b>Out of range</b> (incl. not-heard-lately), <b>Moving</b>, <b>Paused</b>.</li>
+ <li>Each row: status pill, last synced, relay path, battery, distance, live arrow. Red badge on the tab = people out of range.</li>
+ <li>⭐ leader, 👶 child (procession template marks children → shorter alert timer).</li></ul>`};};
+
+/* ---------- PROFILE / HISTORY ---------- */
+S.profile=()=>{const m=mem(st.sel);if(!m||m.me){st.sel='ali';return S.profile()}
+ return {html:`${sbar()}${topBar(m.n,'map')}
+ <div class="body">
+  <div class="card pad"><div class="row">${av(m,56)}<div class="sp"><div class="h1" style="margin:0">${m.n} ${m.child?'👶':''}${m.lead?'⭐':''}</div>${stPill(m.st)}</div>${m.st==='pause'?'':arrow(m.bearing-st.heading,stColor(m.st),52)}</div></div>
+  <div class="grid g2">
+   <div class="card kpi"><div class="sub">${t('lastSynced')}</div><div class="big">${m.heard<60?m.heard+'s':Math.round(m.heard/60)+'m'}</div><div class="sub">${route(m)}</div></div>
+   <div class="card kpi"><div class="sub">Distance · direction</div><div class="big">${m.dist} m</div><div class="sub">${dir8(m.bearing)} ${m.st!=='ok'?'· last known':''}</div></div>
+   <div class="card kpi"><div class="sub">${t('movingTo')}</div><div class="big" style="font-size:1.05em;font-family:var(--font)">${moveTxt(m)}</div><div class="sub num">${m.speed?m.speed+' km/h · walking':'0 km/h'}</div></div>
+   <div class="card kpi"><div class="sub">${t('battery')} · ${t('accuracy')}</div><div class="big">${m.bat}%</div><div class="sub num">±${m.acc} m</div></div>
+  </div>
+  ${m.st==='lost'?`<div class="warn-box"><b>Out of range for ${Math.round(m.heard/60)} min.</b> Last relayed by ${m.via}. Walk toward the arrow — or ask ${m.via}, who heard him last.</div>`:''}
+  <div class="grid g2" style="margin-bottom:10px">
+   <button class="btn primary big" onclick="go('find')">🧭 ${t('findHim')}</button>
+   <button class="btn big" onclick="go('call')">📞 ${t('call')}</button>
+   <button class="btn" onclick="go('ring')">🔔 ${t('ringMesh').split('(')[0]}</button>
+   <button class="btn" onclick="go('compose')">💬 Quick message</button>
+  </div>
+  <div class="h2">${t('history')}</div>
+  <div class="card pad"><div class="tl">${m.hist.map(h=>`<div class="ev ${h[2]==='mute'||h[2]==='pri'?'':h[2]}"><div class="row"><b class="sp" style="font-size:.9em">${h[1]}</b><span class="faint num" style="font-size:.76em">${h[0]===0?t('now'):h[0]+' '+t('min')+' '+t('ago')}</span></div><div class="faint num" style="font-size:.76em">${h[3]>5?h[3]+' m '+dir8(h[4])+' from you':'at the start point'}</div></div>`).join('')}</div>
+   <button class="btn ghost" style="margin-top:6px" onclick="go('map')">🗺️ Show trail on map</button></div>
+ </div>`,
+ notes:`<h3>Person details + full history</h3><span class="tag real">REAL</span>
+ <h5>What each field really is</h5><ul>
+ <li><b>Last synced</b> = time since we last received any beacon of theirs (direct or relayed) + the relay path.</li>
+ <li><b>Moving</b>: toward you / away / still — from the change in distance across their last fixes; speed from consecutive fixes. Honest: it's GPS ± accuracy.</li>
+ <li><b>Online / Not heard lately / Out of range / Paused</b> — four states only, same colours everywhere.</li>
+ <li><b>History</b> = the append-only <code>sightings</code> log (POS "ledger" rule) — the roster is a projection of it. Tap "Show trail" to draw it.</li></ul>
+ <h5>Call</h5><ul><li>Phone numbers are <b>optional</b> — a member can choose to share their own. Call works only when there's a cellular signal; otherwise "Ring phone" goes over the mesh.</li></ul>`};};
+
+/* ---------- CALL ---------- */
+S.call=()=>{const m=mem(st.sel);return {html:`${sbar()}${topBar(t('call')+' '+m.n,'profile')}
+ <div class="body">
+  <div class="card pad" style="text-align:center">${av(m,72).replace('class="av"','class="av" style="margin:0 auto"')}<div class="h1" style="margin-top:8px">${m.n}</div><div class="num muted">${m.phone||'No number shared'}</div></div>
+  <div class="card pad"><div class="row"><span class="ico-sq" style="${tintCss('sell')}">📶</span><div class="sp"><b>Phone call</b><div class="faint" style="font-size:.8em">Needs a mobile signal on both sides. During a shutdown it will fail.</div></div><span class="pill out">No signal</span></div>
+   <button class="btn" style="margin-top:10px" ${m.phone?'':'disabled'}>📞 Call ${m.phone||''}</button></div>
+  <div class="card pad"><div class="row"><span class="ico-sq" style="${tintCss('in')||''};background:var(--in-soft);color:var(--in-ink)">ᛒ</span><div class="sp"><b>Ring over the mesh</b><div class="faint" style="font-size:.8em">Their phone rings loudly + vibrates, even on silent. Works with no network.</div></div><span class="pill in">Works now</span></div>
+   <button class="btn in" style="margin-top:10px" onclick="go('ring')">🔔 Ring ${m.n}'s phone</button></div>
+  <div class="card pad"><b>Quick replies they can send back</b><div class="chips">${['Coming','Wait 5 min','I am OK','Can\'t find you'].map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>
+ </div>`,
+ notes:`<h3>Call — honest about the network</h3><span class="tag real">REAL</span><span class="tag later">RING = STRETCH</span>
+ <ul><li>Cellular call via <code>tel:</code> only when there's signal — shown as unavailable in airplane mode.</li>
+ <li><b>Ring over mesh</b> = a RING event (like SOS but lower priority) → target phone plays an alarm through the foreground service. The offline substitute for a call.</li>
+ <li>Quick replies = tiny STATUS events; no free-text chat (we are not a messenger).</li></ul>`};};
+
+S.ring=()=>{const m=mem(st.sel);return {html:`${sbar()}<div class="overlay blue"><div style="font-size:3.4rem">🔔</div><div class="big">Ringing ${m.n}…</div>
+ <div>Sent ${route(m)} · waiting for “I heard it”</div><div class="card pad" style="margin-top:14px;color:var(--ink);width:100%"><div class="row"><span class="sp">Delivered to ${m.via||m.n}</span><span class="pill in">✓</span></div><div class="row" style="margin-top:6px"><span class="sp">${m.n} heard it</span><span class="pill warn">…</span></div></div>
+ <button class="btn obtn" onclick="go('profile')">Stop ringing</button></div>`,
+ notes:`<h3>Ring — delivery receipts</h3><ul><li>Each hop's ACK is shown: delivered to relay → target heard it. Never "done" without evidence.</li></ul>`};};
+
+/* ---------- FIND (compass) ---------- */
+S.find=()=>{const m=mem(st.sel);return {html:`${sbar()}${topBar(t('findHim')+': '+m.n,'profile')}
+ <div class="body" style="text-align:center">
+  <div style="width:250px;height:250px;margin:8px auto;border-radius:50%;background:var(--surface);border:3px solid var(--border-strong);display:grid;place-items:center;position:relative;box-shadow:var(--shadow)">
+   <span style="position:absolute;top:6px;font-weight:900;color:var(--out-ink)">N</span>
+   <svg width="170" height="170" viewBox="0 0 120 120" style="transform:rotate(${m.bearing-st.heading}deg);transition:transform .5s"><path d="M60 6 L86 94 L60 76 L34 94 Z" fill="${stColor(m.st)}"/></svg></div>
+  <div class="num" style="font-size:2.6em;font-weight:900">${m.dist} m</div>
+  <div style="font-weight:800" class="${m.st==='ok'?'in':'warn-ink'}">${m.st==='ok'?'▲ Getting closer':'Last known · '+ago(m.heard)}</div>
+  <div class="card pad" style="text-align:start;margin-top:10px"><div class="row"><span class="sp">${t('accuracy')}</span><b class="num">±${m.acc+5} m</b></div><div class="row"><span class="sp">Signal (when direct)</span>${bars(m.st==='ok'?4:1)}</div>
+   <div class="faint" style="font-size:.8em;margin-top:6px">Last ~10 m: GPS error is bigger than the gap, so a hot/cold signal meter takes over when heard directly.</div></div>
+  <label class="faint" style="font-size:.8em">Turn the phone (demo)</label><input type="range" min="0" max="359" value="${st.heading}" oninput="st.heading=+this.value;render()" style="width:100%">
+ </div>`,
+ notes:`<h3>Find — big arrow</h3><span class="tag real">REAL</span><ul><li>Arrow = bearing(me→them) − phone heading (rotation-vector sensor). Text fallback if no magnetometer.</li><li>Accuracy combines both GPS fixes — honest uncertainty.</li></ul>`};};
+
+/* ---------- ACTIONS (template-driven) ---------- */
+S.actions=()=>{const tp=tpl();const pc={urgent:'out',imp:'warn',normal:'pri'};
+ return {html:`${sbar()}${topBar(t('actions')+' · '+tp.ic+' '+L(tp.name),null,`<button class="iconbtn" onclick="go('templates')">🔁</button>`)}
+ <div class="body">
+  <div class="note-box">${tp.rules}</div>
+  <div class="grid g2">${tp.actions.map(a=>`<button class="tile" onclick="${a.kind==='sos'?"go('soshold')":a.kind==='rollcall'?`st.action='${a.id}';go('rollcall')`:`st.action='${a.id}';go('compose')`}" style="${a.pri==='urgent'?'border:2px solid var(--out)':''}">
+    <div class="row" style="width:100%"><span class="ico-sq" style="${a.pri==='urgent'?'background:var(--out-soft);color:var(--out-ink)':tintCss(tp.tint)}">${a.ic}</span><span class="sp"></span><span class="pill ${pc[a.pri]}">${a.pri==='urgent'?'urgent':a.pri==='imp'?'needs reply':'info'}</span></div>
+    <b>${L(a)}</b><span class="desc">${a.sub}</span></button>`).join('')}</div>
+ </div>${tabs('actions')}`,
+ notes:`<h3>Actions — one panel per template</h3><span class="tag real">REAL</span>
+ <ul><li>The buttons change with the template (try 🔁 or the Templates screen): Trip → <i>We are leaving, Meet up, Gather, Headcount</i>; Procession → <i>Stay together, Child missing</i>; Rescue → <i>Trapped, Medical, Danger here, Evacuate</i>; Convoy → <i>Stopping ahead, Breakdown</i>.</li>
+ <li><b>Priority</b> decides relay order and screen: urgent = full-screen red + alarm, needs-reply = asks for "Seen ✓", info = activity feed only.</li>
+ <li>Every action is a tiny typed event (≤ 31 bytes): <code>type, origin, eventSeq, param (minutes / point / count)</code>. Templates are data, not code.</li></ul>`};};
+
+S.compose=()=>{const a=actionById(st.action);const tp=tpl();
+ const param=a.kind==='time'?`<div class="field"><label>In how many minutes?</label><div class="seg">${[5,10,15,30].map(n=>`<button class="${st.leaveMin===n?'on':''}" onclick="st.leaveMin=${n};render()">${n} min</button>`).join('')}</div></div>`
+  :a.kind==='point'?`<div class="field"><label>Where</label><div class="tile on"><b>📍 My current spot</b><span class="desc num">31.5204° N, 74.3587° E · ±6 m</span></div></div><div class="field"><label>Landmark (helps when GPS is weak)</label><input class="input" value="${st.tpl==='rescue'?'Behind the school, high ground':'Sabeel near gate 3'}"></div>`
+  :a.kind==='ask'?`<div class="field"><label>Details</label><input class="input" value="${a.id==='child'?'Ali, 8 yrs, green kurta':a.id==='medical'?'Leg injury, 1 person':'3 people'}"></div>`
+  :`<div class="faint">One tap — sends your status with your location.</div>`;
+ const preview=a.kind==='time'?`${L(a)} — ${st.leaveMin} min`:L(a);
+ return {html:`${sbar()}${topBar(a.ic+' '+L(a),'actions')}
+ <div class="body">${param}
+  <div class="h2">Everyone will see</div>
+  <div class="card pad" style="border:2px solid ${a.pri==='urgent'?'var(--out)':'var(--primary)'}"><div class="row"><span class="ico-sq" style="${tintCss(tp.tint)}">${a.ic}</span><div class="sp"><b>${preview}</b><div class="faint" style="font-size:.8em">From You (Ahmed) · with arrow to you</div></div></div>${a.pri!=='normal'?`<div class="faint" style="font-size:.8em;margin-top:8px">They must tap <b>${t('seen')}</b> — you'll see who did.</div>`:''}</div>
+  <div class="note-box">Reaches 6 now (3 direct, 3 relayed). Ali is out of range — the first phone that meets him will carry it (valid 60 min).</div>
+ </div><div class="foot"><button class="btn ${a.pri==='urgent'?'out':'primary'} big" onclick="go('received')">📣 ${t('send')}</button></div>`,
+ notes:`<h3>Compose an action</h3><span class="tag real">REAL</span>
+ <ul><li>Only the parameter the action needs: minutes (time), a point + landmark (point), a short detail (ask).</li>
+ <li>Preview = exactly what others will see — no surprises.</li>
+ <li>Store-and-forward is stated plainly: who gets it now, who gets it later.</li></ul>`};};
+
+S.received=()=>{const a=actionById(st.action);const urgent=a.pri==='urgent';
+ return {html:`${sbar()}<div class="overlay ${urgent?'red':a.pri==='imp'?'amber':'blue'}">
+  <div style="font-size:3.4rem">${a.ic}</div><div style="opacity:.85">Ammi ⭐ · 40 m NE · ${t('direct')}</div>
+  <div class="big">${L(a)}${a.kind==='time'?` — <span class="num">${st.leaveMin}</span> min`:''}</div>
+  ${a.kind==='time'?`<div class="num" style="font-size:2.4em;font-weight:900">${String(st.leaveMin).padStart(2,'0')}:00</div><div>Bus at the parking · arrow ↗ 120 m</div>`:''}
+  ${a.kind==='point'?`<svg width="120" height="120" viewBox="0 0 120 120" style="margin:8px"><path d="M60 6 L86 94 L60 76 L34 94 Z" fill="currentColor"/></svg><div>Sabeel near gate 3 · 70 m</div>`:''}
+  <button class="btn obtn big" onclick="go('activity')">${t('seen')} ${a.kind==='time'||a.kind==='point'?'— coming':''}</button>
+  <button class="btn obtn2" onclick="go('activity')">🙋 Wait for me</button></div>`,
+ notes:`<h3>Receiving an action</h3><span class="tag real">REAL</span>
+ <ul><li>Colour = priority (POS roles): <b>red</b> urgent (alarm), <b>amber</b> needs reply, <b>blue</b> info.</li>
+ <li>"We are leaving" shows a live countdown + arrow to the bus. "Seen ✓" sends an ACK so the leader sees who still hasn't.</li>
+ <li>Fires as notification + vibration even when the app is closed (Kotlin service).</li></ul>`};};
+
+/* ---------- ROLL CALL ---------- */
+S.rollcall=()=>{let a=actionById(st.action);if(a.kind!=='rollcall')a=tpl().actions.find(x=>x.kind==='rollcall')||a;const o=others();
+ const resp={ammi:'here',abbu:'here',sara:'here',bilal:'here',zainab:'pending',dadi:'here',ali:'nores'};
+ const n=Object.values(resp).filter(v=>v==='here').length+1;
+ return {html:`${sbar()}${topBar('✋ '+L(a),'actions')}
+ <div class="body">
+  <div class="card pad" style="text-align:center"><div class="num" style="font-size:3em;font-weight:900;line-height:1.1">${n}/${o.length+1}</div><div class="muted">said “I am here” · started 1 min ago</div>
+   <div style="height:10px;border-radius:5px;background:var(--surface-2);margin-top:10px;overflow:hidden"><div style="height:100%;width:${n/(o.length+1)*100}%;background:var(--in)"></div></div></div>
+  <div class="card">${o.map(m=>{const r=resp[m.id];return `<div class="list-row" onclick="pick('${m.id}');go('profile')">${av(m,38)}<b class="sp">${m.n}</b>${r==='here'?`<span class="pill in">✓ here</span>`:r==='pending'?`<span class="pill warn">… delivered, no reply</span>`:`<span class="pill out">✕ not reached</span>`}</div>`}).join('')}</div>
+  <div class="warn-box"><b>2 missing:</b> Zainab (got it, hasn't answered) · Ali (out of range — last seen 220 m NE).</div>
+ </div><div class="foot"><button class="btn" onclick="go('compose')">🔁 Ask again</button><button class="btn out" onclick="pick('ali');go('find')">🧭 Find Ali</button></div>`,
+ notes:`<h3>Headcount / roll call — the differentiator</h3><span class="tag real">REAL</span>
+ <ul><li>Leader sends ROLLCALL; each phone shows a one-tap “I am here”. Three honest states: <b>here</b>, <b>delivered but no reply</b>, <b>not reached</b>.</li>
+ <li>School template calls it "Roll call" (Haazri), trip "Headcount", procession "Ginti".</li>
+ <li>No competitor found (Bitchat, MoshGrid, Muster, 20.07) has this.</li></ul>`};};
+
+/* ---------- ACTIVITY ---------- */
+S.activity=()=>({html:`${sbar()}${topBar(t('activity'))}
+ <div class="body"><div class="chips">${['All','Alerts','Actions','Joins'].map((x,i)=>`<span class="chip ${i===0?'on':''}">${x}</span>`).join('')}</div>
+  <div class="card pad"><div class="tl">
+   <div class="ev out"><div class="row"><b class="sp">⚠️ Ali is out of range</b><span class="faint num" style="font-size:.76em">4 min</span></div><div class="faint" style="font-size:.8em">Last 220 m NE via Sara</div><button class="btn out" style="margin-top:6px;min-height:40px" onclick="pick('ali');go('find')">Find</button></div>
+   <div class="ev warn"><div class="row"><b class="sp">⏱️ Ammi: We are leaving — 15 min</b><span class="faint num" style="font-size:.76em">6 min</span></div><div class="faint" style="font-size:.8em">Seen by 5 of 7</div></div>
+   <div class="ev warn"><div class="row"><b class="sp">🔋 Zainab battery 25%</b><span class="faint num" style="font-size:.76em">11 min</span></div></div>
+   <div class="ev in"><div class="row"><b class="sp">✋ Headcount 8/8</b><span class="faint num" style="font-size:.76em">20 min</span></div></div>
+   <div class="ev"><div class="row"><b class="sp">📍 Abbu: Meet up — gate 3</b><span class="faint num" style="font-size:.76em">25 min</span></div></div>
+   <div class="ev"><div class="row"><b class="sp">👤 Sara joined (spoken code)</b><span class="faint num" style="font-size:.76em">31 min</span></div></div>
+   <div class="ev"><div class="row"><b class="sp">👥 Group created by Ammi · ${L(tpl().name)}</b><span class="faint num" style="font-size:.76em">34 min</span></div></div>
+  </div></div>
+  <button class="btn ghost">📤 Export trip log (encrypted)</button>
+ </div>${tabs('activity')}`,
+ notes:`<h3>Activity — the group's log</h3><span class="tag real">REAL</span><ul><li>Everything that happened, newest first: alerts, actions + who saw them, battery warnings, joins.</li><li>This is the "one logged run" the brief wants in the document — export it, decrypt on the Vercel viewer, paste into the doc.</li></ul>`});
+
+/* ---------- SOS hold / alerts ---------- */
+S.soshold=()=>({html:`${sbar()}${topBar('🆘 '+t('sos'),'map')}
+ <div class="body" style="text-align:center"><div class="h1">Hold the button for 2 seconds</div><div class="muted">Your group gets a loud alarm with your location.</div>
+  <div class="holdring" onmousedown="this.dataset.t=setTimeout(()=>go('sossent'),1200)" onmouseup="clearTimeout(this.dataset.t)" ontouchstart="this.dataset.t=setTimeout(()=>go('sossent'),1200)" ontouchend="clearTimeout(this.dataset.t)">HOLD</div>
+  <div class="card pad" style="text-align:start"><b>Add (optional)</b><div class="chips">${['Injured','Lost','Danger','Medical'].map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>
+  <div class="faint" style="font-size:.8em">If you have signal, also call 1122 / 15. LOSTLINK does not replace emergency services.</div></div>`,
+ notes:`<h3>SOS — hold to send</h3><span class="tag real">REAL</span><ul><li>2-second hold prevents pocket taps. (Click and hold the red circle.)</li><li>SOS is relayed <b>first</b> by every phone, lives 60 min, needs an explicit cancel.</li><li>The safety disclaimer is required by the brief ("anything that could mislead users on … safety").</li></ul>`});
+
+S.sossent=()=>({html:`${sbar()}<div class="overlay red"><div style="font-size:3.6rem">📡</div><div class="big">SOS sent</div>
+ <div class="card pad" style="color:var(--ink);width:100%;text-align:start">
+  ${[['Ammi','✓ seen — coming','in'],['Abbu','✓ seen — coming','in'],['Sara','✓ delivered','in'],['Bilal','… relaying','warn'],['Ali','✕ out of range','out']].map(([n,s,c])=>`<div class="row" style="padding:4px 0"><b class="sp">${n}</b><span class="pill ${c}">${s}</span></div>`).join('')}</div>
+ <button class="btn obtn big" onclick="go('map')">I am OK now — cancel SOS</button></div>`,
+ notes:`<h3>SOS sent — evidence, not hope</h3><ul><li>Per-person delivery and "coming" ACKs. The sender knows exactly who is coming.</li><li>Cancel sends a CANCEL event so the SOS doesn't circulate forever.</li></ul>`});
+
+S.lostalert=()=>({html:`${sbar()}<div class="overlay red"><div style="font-size:3.2rem">⚠️</div><div class="big">Ali is out of range</div>
+ <div>Last seen 4 min ago · 220 m North-East · via Sara</div>
+ <svg width="140" height="140" viewBox="0 0 120 120" style="margin:12px;transform:rotate(${40-st.heading}deg)"><path d="M60 6 L86 94 L60 76 L34 94 Z" fill="currentColor"/></svg>
+ <button class="btn obtn big" onclick="pick('ali');go('find')">🧭 Show the way</button><button class="btn obtn2" onclick="go('people')">I'm looking</button></div>`,
+ notes:`<h3>Separation alert — unasked</h3><span class="tag real">REAL</span><ul><li>Rule (pure domain, unit-tested): unheard &gt; template minutes OR distance &gt; template radius, AND not paused. 👶 children use a shorter timer.</li><li>Raised by the Kotlin service even with the app closed.</li></ul>`});
+
+S.sosin=()=>({html:`${sbar()}<div class="overlay red"><div style="font-size:3.4rem">🆘</div><div class="big">Zainab needs help!</div>
+ <div>180 m South-West · 2 min ago · via Bilal (3 hops)</div>
+ <svg width="130" height="130" viewBox="0 0 120 120" style="margin:12px;transform:rotate(${250-st.heading}deg)"><path d="M60 6 L86 94 L60 76 L34 94 Z" fill="currentColor"/></svg>
+ <button class="btn obtn big" onclick="pick('zainab');go('find')">I'm going ✓</button><button class="btn obtn2" onclick="go('map')">Seen</button></div>`,
+ notes:`<h3>Incoming SOS</h3><ul><li>"I'm going ✓" sends an ACK back to the sender (see "SOS sent").</li></ul>`});
+
+/* ---------- SETUP FLOW ---------- */
+S.install=()=>({html:`${sbar('📶 Wi-Fi')}${topBar('Get LOSTLINK')}
+ <div class="body"><div class="card pad" style="text-align:center"><div style="font-size:2.6rem">📡</div><div class="h1">LOSTLINK</div><div class="faint">Android 8+ · APK target 3–6 MB (measure)</div></div>
+  <div class="card pad"><div class="row"><span class="ico-sq" style="${tintCss('sell')}">⬇️</span><div class="sp"><b>A · Online, once</b><div class="faint" style="font-size:.8em">Poster QR → lostlink.vercel.app → Download</div></div></div><button class="btn primary" style="margin-top:10px">Download APK (4.8 MB)</button></div>
+  <div class="card pad"><div class="row"><span class="ico-sq" style="${tintCss('buy')}">📲</span><div class="sp"><b>B · No internet at all</b><div class="faint" style="font-size:.8em">Get it from anyone who has it — Quick Share, phone to phone</div></div></div><button class="btn" style="margin-top:10px" onclick="go('shareapp')">How →</button></div>
+  <button class="btn ghost" onclick="go('welcome')">Already installed → Open</button></div>`,
+ notes:`<h3>Get the app</h3><ul><li>Online once via the Vercel page (the mandatory deployment), or fully offline via Quick Share.</li></ul>`});
+
+S.welcome=()=>({html:`${sbar()}<div class="body" style="display:flex;flex-direction:column;justify-content:center;text-align:center">
+ <div style="font-size:3.6rem">📡</div><div class="h1" style="font-size:1.9em">LOSTLINK</div><p class="muted" style="margin:4px 0 18px">${{en:'Find your people. No internet. No SIM.',ro:'Apnon ko dhoondein. Na internet, na SIM.',ur:'اپنوں کو ڈھونڈیں۔ نہ انٹرنیٹ، نہ سم۔'}[st.lang]}</p>
+ <div class="grid g3">${[['ur','اردو'],['en','English'],['ro','Roman']].map(([k,lb])=>`<button class="tile ${st.lang===k?'on':''}" style="align-items:center" onclick="setLang('${k}')"><b>${lb}</b></button>`).join('')}</div>
+ <div class="h2" style="margin-top:16px">Screen</div>
+ <div class="grid g3">${[['light','☀️','Day'],['dark','🌙','Night'],['sun','🔆','Sunlight']].map(([k,ic,lb])=>`<button class="tile ${st.theme===k?'on':''}" style="align-items:center" onclick="setTheme('${k}')"><span style="font-size:1.4rem">${ic}</span><b>${lb}</b></button>`).join('')}</div>
+ <button class="btn primary big" style="margin-top:18px" onclick="go('consent')">Start</button></div>`,
+ notes:`<h3>Welcome — language + screen mode first</h3><ul><li>Same as POS setup B1: pick the script by tapping it.</li><li>Day / Night from POS; <b>Sunlight</b> is new: pure black on white, 2px borders, for processions and treks in direct sun.</li></ul>`});
+
+S.consent=()=>({html:`${sbar()}${topBar('Before we start','welcome')}
+ <div class="body">${[['📍','sell','Location','So your group can find you. Only people who joined YOUR group can see it.'],['ᛒ','buy','Nearby devices','Phones talk directly. No internet, no SIM.'],['🔔','galla','Notification','Always visible while sharing is ON.']].map(([ic,tn,h,d])=>`<div class="card pad"><div class="row"><span class="ico-sq" style="${tintCss(tn)}">${ic}</span><div class="sp"><b>${h}</b><div class="faint" style="font-size:.82em">${d}</div></div></div></div>`).join('')}
+  <div class="note-box"><b>Our promises</b><br>• Only you can join — in person, by QR or code.<br>• Everyone sees everyone. No hidden watchers.<br>• Pause or leave anytime. Group deletes itself.</div>
+  <div class="warn-box">Battery saver on Infinix / Tecno / Xiaomi may stop the app. Tap below to allow it.</div></div>
+ <div class="foot"><button class="btn primary big" onclick="go('templates')">Allow & continue</button></div>`,
+ notes:`<h3>Permissions & consent</h3><ul><li>One screen, plain words; includes the OEM battery-saver whitelist step (top technical risk).</li></ul>`});
+
+S.templates=()=>({html:`${sbar()}${topBar('What is this group for?','consent')}
+ <div class="body">${Object.entries(TPL).map(([k,tp])=>`<button class="tile ${st.tpl===k?'on':''}" style="width:100%;margin-bottom:10px" onclick="st.tpl='${k}';go('tpldetail')">
+   <div class="row" style="width:100%"><span class="ico-sq" style="${tintCss(tp.tint)};width:48px;height:48px;font-size:1.5rem">${tp.ic}</span><div class="sp"><b>${L(tp.name)}</b><div class="desc">${tp.who}</div></div><span>›</span></div>
+   <div class="chips" style="padding:4px 0 0">${tp.actions.slice(0,4).map(a=>`<span class="pill mute">${a.ic} ${L(a)}</span>`).join('')}</div></button>`).join('')}</div>`,
+ notes:`<h3>Templates = journeys</h3><span class="tag real">REAL</span><ul><li>Five presets, each a data record: alert timer, radius, roles, map pins, and its own action set.</li><li>Like POS business presets (retail / wholesale): generic engine, behaviour as data.</li></ul>`});
+
+S.tpldetail=()=>{const tp=tpl();return {html:`${sbar()}${topBar(tp.ic+' '+L(tp.name),'templates')}
+ <div class="body"><div class="note-box">${tp.rules}</div>
+  <div class="h2">The journey</div>
+  <div class="card pad"><div class="tl">${tp.journey.map(([h,d])=>`<div class="ev"><b>${h}</b><div class="faint" style="font-size:.82em">${d}</div></div>`).join('')}</div></div>
+  <div class="h2">Actions in this group</div>
+  <div class="grid g2">${tp.actions.map(a=>`<div class="card pad" style="margin:0;padding:10px"><span style="font-size:1.3rem">${a.ic}</span> <b style="font-size:.9em">${L(a)}</b></div>`).join('')}</div>
+  <div class="field" style="margin-top:12px"><label>Group name</label><input class="input" value="${st.tpl==='trip'?'Naran Trip 2026':st.tpl==='event'?'Hamara Ghar':st.tpl==='school'?'Class 7-B Museum':st.tpl==='rescue'?'Buner Team 3':'Baraat Convoy'}"></div>
+  <div class="row card pad"><div class="sp"><b>Ends automatically</b><div class="faint" style="font-size:.8em">Key + data deleted</div></div><span class="pill pri">24 h</span></div>
+ </div><div class="foot"><button class="btn primary big" onclick="go('announce')">Create & show code</button></div>`,
+ notes:`<h3>Template detail — the right journey</h3><ul><li>Shows the leader what will happen before, during and after, and which buttons the group gets.</li><li>Creating generates a random 128-bit group key on this phone + a spoken code.</li></ul>`};};
+
+function fakeQR(seed){let s=seed,c='';const N=25,k=7.2;const r=()=>{s=(s*9301+49297)%233280;return s/233280};const f=(x,y)=>`<rect x="${x*k}" y="${y*k}" width="${7*k}" height="${7*k}"/><rect x="${(x+1)*k}" y="${(y+1)*k}" width="${5*k}" height="${5*k}" fill="#fff"/><rect x="${(x+2)*k}" y="${(y+2)*k}" width="${3*k}" height="${3*k}"/>`;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){if((x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16))continue;if(r()>.52)c+=`<rect x="${x*k}" y="${y*k}" width="${k}" height="${k}"/>`}
+ return `<svg class="qr" viewBox="0 0 ${N*k} ${N*k}" fill="#000">${c}${f(0,0)}${f(18,0)}${f(0,18)}</svg>`}
+S.announce=()=>({html:`${sbar()}${topBar('Tell everyone this','tpldetail')}
+ <div class="body" style="text-align:center"><div class="h1">${tpl().ic} ${L(tpl().name)}</div>${fakeQR(11)}
+  <div class="faint">or say it out loud</div><div class="code">AASMAN · CHAI · PATANG · 47</div>
+  <div class="grid g2"><button class="btn" onclick="speak()">🔊 Read aloud</button><button class="btn">🔒 Close joining</button></div>
+  <div class="note-box" style="text-align:start;margin-top:10px"><b>For a crowd / the live demo:</b> “Open LOSTLINK → Join → type <b>AASMAN CHAI PATANG 47</b>.” No internet needed.</div>
+ </div><div class="foot"><button class="btn primary big" onclick="go('map')">Done → Map</button></div>`,
+ notes:`<h3>Announce</h3><ul><li><b>QR</b> = full 128-bit key (families). <b>Spoken code</b> = 3 words + 2 digits (~37 bits) for loudspeakers, posters, the demo slide; key = PBKDF2(code, group name).</li><li>Overheard codes let anyone join — but everyone who joins is visible, and the leader can <b>Close joining</b> (rotates to a QR-only key). QR pattern here is fake.</li></ul>`});
+
+S.join=()=>({html:`${sbar()}${topBar('Join a group','templates')}
+ <div class="body"><button class="tile" style="width:100%;align-items:center;margin-bottom:10px"><span style="font-size:2rem">📷</span><b>Scan QR</b><span class="desc">Point at the leader's screen</span></button>
+  <div class="card pad"><b>Or type the code</b><div class="grid g2" style="margin-top:8px">${['aasman','chai','patang','47'].map(v=>`<input class="input num" value="${v}">`).join('')}</div><div class="in" style="font-size:.8em;margin-top:6px">✓ words recognised</div></div>
+  <div class="field"><label>Your name (only your group sees it)</label><input class="input" value="Ali"></div>
+  <div class="row card pad"><div class="sp"><b>Share my phone number</b><div class="faint" style="font-size:.8em">Optional — lets them call when there is signal</div></div><button class="toggle"></button></div>
+ </div><div class="foot"><button class="btn primary big" onclick="go('map')">Join</button></div>`,
+ notes:`<h3>Join</h3><ul><li>No account. Name and optional number travel only inside the encrypted group.</li><li>Data minimisation (brief's "Respect the Data"): the number is off by default.</li></ul>`});
+
+/* ---------- NETWORK ---------- */
+S.mesh=()=>({html:`${sbar()}${topBar('Mesh & range','settings')}
+ <div class="body"><div class="grid g3"><div class="card kpi"><div class="sub">Direct</div><div class="big">3</div></div><div class="card kpi"><div class="sub">Relayed</div><div class="big">3</div></div><div class="card kpi"><div class="sub">Last known</div><div class="big">1</div></div></div>
+  <div class="card pad"><b>Heard directly</b>${[['Ammi',5,'~8 m'],['Abbu',4,'~15 m'],['Sara',3,'~25 m']].map(r=>`<div class="row" style="margin-top:6px"><span class="sp">${r[0]}</span><span class="faint num" style="font-size:.8em">${r[2]} est.</span>${bars(r[1])}</div>`).join('')}</div>
+  <div class="card pad row"><div class="sp"><b>Boost range</b><div class="faint" style="font-size:.8em">Max power + fastest broadcast (more battery)</div></div><button class="toggle on"></button></div>
+  <div class="card pad row"><div class="sp"><b>Long-range Bluetooth</b><div class="faint" style="font-size:.8em">This phone: not supported (needs BLE 5 Coded PHY)</div></div><span class="pill mute">auto</span></div>
+  <div class="card pad"><b>Range test</b><div class="faint" style="font-size:.8em">Walk away from a friend; logs where you lose each other.</div><button class="btn" style="margin-top:8px">▶ Start</button></div>
+  <button class="btn ghost" onclick="go('bridge')">🌐 Internet bridge →</button></div>`,
+ notes:`<h3>Range (plan, then measure)</h3><ul><li>Per hop: ~10–30 m indoors/crowd, ~30–100 m open outdoors; Coded PHY more on some phones.</li><li>Coverage ≈ hops × hop range (TTL 5). Quote only your measured number.</li></ul>`});
+
+S.bridge=()=>({html:`${sbar('📶 4G sometimes')}${topBar('Internet bridge','mesh')}
+ <div class="body"><div class="card pad row"><div class="sp"><b>Use internet when anyone has it</b><div class="faint" style="font-size:.8em">Off by default. Mesh works without it.</div></div><button class="toggle ${st.bridge?'on':''}" onclick="st.bridge=!st.bridge;render()"></button></div>
+  <div class="${st.bridge?'note-box':'warn-box'}">${st.bridge?'<b>Bridge ON.</b> Abbu has 4G → group beacons (encrypted) go to the relay. Ali, across town on Wi-Fi, is visible again <b>via internet</b>.':'Out of Bluetooth range = last known position only.'}</div>
+  <div class="card pad"><b>Fallback order</b><div class="tl" style="margin-top:6px">${['Bluetooth direct','Bluetooth relay (hops)','Internet bridge (if anyone has signal)','Last known + carried later'].map(x=>`<div class="ev"><span style="font-size:.88em">${x}</span></div>`).join('')}</div></div>
+  <div class="card pad"><b>The server sees</b><div class="faint" style="font-size:.82em">Only scrambled bytes + a rotating tag. Keys never leave your phones.</div></div></div>`,
+ notes:`<h3>Internet bridge</h3><span class="tag later">STRETCH</span><ul><li>Same encrypted beacon bytes over a second transport (Vercel function + KV, TTL 30 min).</li><li>Trade-off: the app then declares INTERNET permission — claim becomes "works with zero internet, uses it only if you switch it on".</li></ul>`});
+
+S.shareapp=()=>({html:`${sbar()}${topBar('Share app offline','settings')}
+ <div class="body"><div class="card pad" style="text-align:center"><div style="font-size:2.4rem">📲 ➜ 📱</div><b>Give LOSTLINK to someone with no internet</b></div>
+  <div class="card pad"><div class="tl">${['Tap Share app → choose Quick Share','Their phone: accept the file','Open it → allow "install unknown apps" once','Open LOSTLINK → Join → scan your QR'].map(x=>`<div class="ev"><span style="font-size:.9em">${x}</span></div>`).join('')}</div></div>
+  <div class="card pad row"><div class="sp"><b>lostlink.apk</b><div class="faint num" style="font-size:.8em">4.8 MB</div></div></div></div>
+ <div class="foot"><button class="btn primary big">Share app</button></div>`,
+ notes:`<h3>Offline install</h3><ul><li>Shares our own APK (<code>applicationInfo.sourceDir</code>) via FileProvider + system share sheet → Quick Share over Wi-Fi Direct/Bluetooth.</li></ul>`});
+
+/* ---------- SETTINGS + DESIGN SYSTEM ---------- */
+S.settings=()=>({html:`${sbar()}${topBar(t('settings'))}
+ <div class="body">
+  <div class="card pad row" style="${st.sharing?'background:var(--in-soft)':''}"><div class="sp"><b>${st.sharing?t('sharingOn'):t('sharingOff')}</b><div class="faint" style="font-size:.8em">Group sees "paused", not "lost"</div></div><button class="toggle ${st.sharing?'on':''}" onclick="st.sharing=!st.sharing;render()"></button></div>
+  <div class="h2">Screen</div>
+  <div class="grid g3" style="margin-bottom:10px">${[['light','☀️','Day'],['dark','🌙','Night'],['sun','🔆','Sunlight']].map(([k,ic,lb])=>`<button class="tile ${st.theme===k?'on':''}" style="align-items:center" onclick="setTheme('${k}')"><span style="font-size:1.3rem">${ic}</span><b>${lb}</b></button>`).join('')}</div>
+  <div class="card pad"><div class="row"><b class="sp">Text size</b><div class="seg">${[['normal','Normal'],['large','Large']].map(([k,lb])=>`<button class="${st.size===k?'on':''}" onclick="setSize('${k}')">${lb}</button>`).join('')}</div></div>
+   <div class="row" style="margin-top:8px"><b class="sp">Language</b><div class="seg">${[['ur','اردو'],['en','EN'],['ro','Roman']].map(([k,lb])=>`<button class="${st.lang===k?'on':''}" onclick="setLang('${k}')">${lb}</button>`).join('')}</div></div></div>
+  ${[['🧩','rep','Group template: '+L(tpl().name),'templates'],['📡','buy','Mesh & range','mesh'],['🌐','sell','Internet bridge','bridge'],['📲','galla','Share app (offline)','shareapp'],['🎨','khata','Design system & contrast','design']].map(([ic,tn,lb,go_])=>`<div class="card list-row" onclick="go('${go_}')"><span class="ico-sq" style="${tintCss(tn)}">${ic}</span><b class="sp">${lb}</b>›</div>`).join('')}
+  <div class="card pad row"><div class="sp"><b>Group ends in</b></div><span class="pill pri num">21 h 14 m</span></div>
+  <button class="btn out">🗑 Leave group & delete data</button>
+ </div>${tabs('settings')}`,
+ notes:`<h3>More / Settings</h3><ul><li>Pause, theme (Day / Night / Sunlight), text size, language — the POS accessibility set.</li><li>Leave = wipe key + all rows (lock 3 of the isolation story).</li></ul>`});
+
+const PAIRS=[['Text','ink','surface',7],['Text on page','ink','bg',7],['Text 2','ink-2','surface',7],['Text 3','ink-3','surface',4.5],['Primary button','on-primary','primary',4.5],['Secondary','on-secondary','secondary',4.5],['Online / in','in-ink','surface',4.5],['In button','on-in','in',4.5],['Out of range','out-ink','surface',4.5],['Out button / SOS','on-out','out',4.5],['Warning','warn','warn-soft',4.5],['Selected','primary-ink','primary-soft',4.5],['Selected chip','on-invert','invert',7],['Out bubble','out-ink','out-soft',4.5]];
+function lum(h){h=h.trim().replace('#','');const c=[0,2,4].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function ratio(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+S.design=()=>{const cs=getComputedStyle(document.documentElement);const v=k=>cs.getPropertyValue('--'+k).trim();
+ const rows=PAIRS.map(([n,f,b,min])=>{const r=ratio(v(f),v(b));return `<tr><td><span class="sw" style="background:${v(b)};color:${v(f)}">Aa</span></td><td>${n}</td><td class="num">${r.toFixed(1)}:1</td><td>${r>=min?`<span class="pill in">✓ ≥${min}</span>`:`<span class="pill out">✕ &lt;${min}</span>`}</td></tr>`}).join('');
+ const fails=PAIRS.filter(([n,f,b,min])=>ratio(v(f),v(b))<min).length;
+ return {html:`${sbar()}${topBar('Design system','settings')}
+ <div class="body"><div class="${fails?'warn-box':'note-box'}"><b>${st.theme==='light'?'Day':st.theme==='dark'?'Night':'Sunlight'}:</b> ${PAIRS.length-fails}/${PAIRS.length} pairs pass (body ≥ 7:1, all ≥ 4.5:1)</div>
+  <div class="card pad"><table class="contrast" style="width:100%;border-collapse:collapse"><tr><th></th><th>Pair</th><th>Ratio</th><th></th></tr>${rows}</table></div>
+  <div class="h2">Status colours (same everywhere)</div>
+  <div class="chips">${['ok','stale','lost','pause'].map(s=>stPill(s)).join('')}</div>
+  <div class="h2">Buttons</div><div class="grid g2"><button class="btn primary">Primary</button><button class="btn secondary">Secondary</button><button class="btn in">Confirm</button><button class="btn out">SOS / danger</button></div>
+  <div class="faint" style="font-size:.8em;margin-top:10px">Touch targets ≥ 48 px · numbers in Inter, tabular, never mirrored · Nastaliq 18 px with 2.05 line height</div>
+ </div>`,
+ notes:`<h3>Design system — computed live</h3><span class="tag real">REAL</span>
+ <ul><li>Same role tokens and the same contrast pairs/targets as <code>pos-platform/packages/ui/src/contrast.ts</code> (body ≥ 7:1, nothing &lt; 4.5:1).</li>
+ <li>Switch Day / Night / Sunlight (sidebar or Settings) and the table recalculates from the real CSS values.</li>
+ <li>Carried over from POS: logical properties (RTL mirrors automatically), <code>.num</code> for digits, 48 px targets, tinted icon squares, invert-coloured selected chips, sidebar v2.</li></ul>`};};
+
+/* =====================================================================
+   RENDER + NAV
+   ===================================================================== */
+const NAV=[
+ ['1 · Get & set up',[['install','Get the app'],['welcome','Welcome · language · screen'],['consent','Permissions & consent'],['templates','Choose template (journey)'],['tpldetail','Template detail'],['announce','Announce: QR + spoken code'],['join','Join a group']]],
+ ['2 · Find people',[['map','🗺️ Map (GPS view + search)'],['people','👥 People (search + filters)'],['profile','Person: details + history'],['find','Find with arrow'],['call','Call / ring'],['ring','Ringing (receipts)']]],
+ ['3 · Template actions',[['actions','⚡ Actions panel'],['compose','Compose action'],['received','Action received'],['rollcall','Headcount / roll call'],['activity','🔔 Activity log']]],
+ ['4 · Alerts',[['lostalert','Out-of-range alert'],['soshold','SOS: hold to send'],['sossent','SOS sent (receipts)'],['sosin','SOS received']]],
+ ['5 · Network & settings',[['mesh','Mesh & range'],['bridge','Internet bridge'],['shareapp','Share app offline'],['settings','Settings'],['design','Design system & contrast']]]];
+
+function render(){
+  const h=document.documentElement;h.dataset.theme=st.theme;h.dataset.size=st.size;h.lang=st.lang==='ur'?'ur':'en';
+  const sc=document.getElementById('screen');sc.setAttribute('dir',st.lang==='ur'?'rtl':'ltr');
+  const s=S[st.screen]();sc.innerHTML=s.html;document.getElementById('notes').innerHTML=s.notes;
+  document.getElementById('nav').innerHTML=NAV.map(([g,items])=>`<div class="group">${g}</div>`+items.map(([id,lb])=>`<button class="nav ${st.screen===id?'on':''}" onclick="go('${id}')">${lb}</button>`).join('')).join('')+
+    `<div class="group">Template</div><div class="seg" style="padding:2px">${Object.entries(TPL).map(([k,tp])=>`<button class="${st.tpl===k?'on':''}" title="${tp.name.en}" onclick="st.tpl='${k}';render()">${tp.ic}</button>`).join('')}</div>`;
+  document.getElementById('segTheme').innerHTML=[['light','☀️ Day'],['dark','🌙 Night'],['sun','🔆 Sun']].map(([k,lb])=>`<button class="${st.theme===k?'on':''}" onclick="setTheme('${k}')">${lb}</button>`).join('');
+  document.getElementById('segLang').innerHTML=[['ur','اردو'],['en','EN'],['ro','Roman']].map(([k,lb])=>`<button class="${st.lang===k?'on':''}" onclick="setLang('${k}')">${lb}</button>`).join('');
+  document.getElementById('segSize').innerHTML=[['normal','A Normal'],['large','A+ Large']].map(([k,lb])=>`<button class="${st.size===k?'on':''}" onclick="setSize('${k}')">${lb}</button>`).join('');
+}
+function renderKeep(id){const el=document.getElementById(id);const pos=el?el.selectionStart:0;render();const n=document.getElementById(id);if(n){n.focus();n.setSelectionRange(pos,pos)}}
+function go(id){st.screen=id;render();document.querySelector('.screen .body')?.scrollTo(0,0)}
+function pick(id){st.sel=id;render()}
+function setTheme(k){st.theme=k;render()} function setLang(k){st.lang=k;render()} function setSize(k){st.size=k;render()}
+function speak(){try{const u=new SpeechSynthesisUtterance('Aasman. Chai. Patang. Saintalees.');u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+/* deep links: #profile  or  #map&theme=dark&lang=ur&tpl=rescue */
+(function(){const h=location.hash.slice(1);if(!h)return;h.split('&').forEach(p=>{const [k,v]=p.split('=');if(v===undefined){if(S[k])st.screen=k}else if(k in st)st[k]=v})})();
+render();
+</script>
+</body>
+</html>

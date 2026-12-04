@@ -1,0 +1,26 @@
+# dependencies and build output
+node_modules/
+dist/
+build/
+.gradle/
+*.iml
+.idea/
+local.properties
+.cxx/
+captures/
+
+# release artefacts: published through apps/site/public, never committed
+*.apk
+*.aab
+*.keystore
+*.jks
+keystore.properties
+
+# secrets and machine files
+.env
+.env.*
+!.env.example
+.vercel/
+.claude/settings.local.json
+Thumbs.db
+.DS_Store
