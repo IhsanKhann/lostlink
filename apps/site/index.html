@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LOSTLINK: a consent-only group headcount and finder for Android that works with no internet and no SIM.">
+<title>LOSTLINK</title>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<!-- Text lives in i18n.js; elements carry data-i18n keys. The English fallback below is replaced at load. -->
+<header class="top">
+  <div class="wrap">
+    <div class="brand">LOSTLINK</div>
+    <div class="switch" role="group" aria-label="Language">
+      <button type="button" data-lang="ur" class="ur" aria-pressed="false">اردو</button>
+      <button type="button" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="ro" aria-pressed="false">Roman</button>
+    </div>
+    <div class="switch" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="light" data-i18n="themeDay" aria-pressed="true">Day</button>
+      <button type="button" data-theme-set="dark" data-i18n="themeNight" aria-pressed="false">Night</button>
+      <button type="button" data-theme-set="sun" data-i18n="themeSun" aria-pressed="false">Sunlight</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="tagline">Find your people when the network is off.</h1>
+    <p data-i18n="heroBody"></p>
+    <div class="badges">
+      <span class="badge" data-i18n="badgeOffline"></span>
+      <span class="badge" data-i18n="badgeSim"></span>
+      <span class="badge" data-i18n="badgeConsent"></span>
+      <span class="badge" data-i18n="badgeLang"></span>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="card download">
+      <h2 data-i18n="downloadTitle"></h2>
+      <p data-i18n="downloadBody"></p>
+      <div class="actions">
+        <a class="btn" id="dl" href="#download" aria-disabled="true" data-i18n="downloadBtn">Download APK</a>
+        <button type="button" class="btn ghost" id="copy" hidden data-i18n="copySha"></button>
+      </div>
+      <p class="state wait" id="state" data-i18n="noRelease"></p>
+      <dl class="meta" id="meta" hidden>
+        <dt data-i18n="version"></dt><dd class="num" id="m-version"></dd>
+        <dt data-i18n="size"></dt><dd class="num" id="m-size"></dd>
+        <dt data-i18n="minAndroid"></dt><dd class="num" id="m-android"></dd>
+        <dt data-i18n="published"></dt><dd class="num" id="m-date"></dd>
+        <dt data-i18n="sha"></dt><dd><code id="m-sha"></code></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid">
+      <div class="card">
+        <h3 data-i18n="installTitle"></h3>
+        <ol><li data-i18n="install1"></li><li data-i18n="install2"></li><li data-i18n="install3"></li></ol>
+      </div>
+      <div class="card">
+        <h3 data-i18n="shareTitle"></h3>
+        <p data-i18n="shareBody"></p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="verifyTitle"></h3>
+        <p data-i18n="verifyBody"></p>
+        <p><code>certutil -hashfile lostlink.apk SHA256</code></p>
+        <p><code>sha256sum lostlink.apk</code></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="howTitle"></h2>
+    <div class="grid">
+      <div class="card"><h3 data-i18n="how1Title"></h3><p data-i18n="how1Body"></p></div>
+      <div class="card"><h3 data-i18n="how2Title"></h3><p data-i18n="how2Body"></p></div>
+      <div class="card"><h3 data-i18n="how3Title"></h3><p data-i18n="how3Body"></p></div>
+    </div>
+  </section>
+
+  <section class="promise">
+    <h2 data-i18n="promiseTitle"></h2>
+    <div class="card"><ul>
+      <li data-i18n="promise1"></li><li data-i18n="promise2"></li><li data-i18n="promise3"></li>
+      <li data-i18n="promise4"></li><li data-i18n="promise5"></li>
+    </ul></div>
+  </section>
+
+  <section class="limits">
+    <h2 data-i18n="limitsTitle"></h2>
+    <div class="card"><ul>
+      <li data-i18n="limit1"></li><li data-i18n="limit2"></li><li data-i18n="limit3"></li>
+      <li data-i18n="limit4"></li><li data-i18n="limit5"></li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="numbersTitle"></h2>
+    <p data-i18n="numbersBody"></p>
+    <div class="card">
+      <table>
+        <thead><tr><th data-i18n="colMetric"></th><th data-i18n="colValue"></th><th data-i18n="colDevice"></th></tr></thead>
+        <tbody id="numbers"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap" data-i18n="footer"></div></footer>
+</body>
+</html>

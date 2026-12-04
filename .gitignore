@@ -11,6 +11,7 @@ captures/
 
 # release artefacts: published through apps/site/public, never committed
 *.apk
+!apps/site/downloads/*.apk
 *.aab
 *.keystore
 *.jks
