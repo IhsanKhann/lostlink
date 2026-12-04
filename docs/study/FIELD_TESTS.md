@@ -22,7 +22,7 @@ Owner: Ihsan (tester). Started 2026-12-05. **Only real measurements go in this f
 
 ## T2. Can each phone broadcast a 24-byte packet?
 
-**Why:** a phone that can't broadcast can only listen, so its owner is invisible to the group. The packet fills a standard advertisement exactly (3 + 4 + 24 = 31 bytes), so 24 must work and 25 should fail. If 24 fails, the packet design must change **before more code is written**.
+**Why:** a phone that can't broadcast can only listen, so its owner is invisible to the group. Expected for a **non-connectable** broadcast: 4-byte manufacturer header + data ≤ 31, so **24 works, 27 works, 28 fails**. If connectable is accidentally on, Android adds 3 bytes of flags and 25 already fails. If 24 fails on any phone, the packet design must change **before more code is written**.
 
 **Advertiser settings in nRF Connect** (Advertiser tab → +):
 - Legacy advertising, **not connectable**
@@ -31,11 +31,13 @@ Owner: Ihsan (tester). Started 2026-12-05. **Only real measurements go in this f
 
 **Check:** on another phone, Scanner tab → filter or scroll for the device → it shows manufacturer data `0xFFFF`.
 
-| Phone | 24 bytes: started? | Seen by which phone? | 25 bytes: started? | Error text, if any |
-|---|---|---|---|---|
-| A | | | | |
-| B | | | | |
-| C | | | | |
+27-byte data: `000102030405060708090A0B0C0D0E0F101112131415161718191A`; 28-byte: add `1B`.
+
+| Phone | 24 B: started? | Seen by which phone? | 27 B: started? | 28 B: started? | Error text, if any |
+|---|---|---|---|---|---|
+| A | | | | | |
+| B | | | | | |
+| C | | | | | |
 
 ## T3. Range per hop
 

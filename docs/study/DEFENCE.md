@@ -77,11 +77,11 @@ Say the source when you say the number. **If it isn't on this list, don't say it
 | **~10 dB** | Extra path loss from one human body in the path, 2.4 GHz | Januszkiewicz, *Sensors* 2018 (sensor nodes, not phones) | — |
 | **81% → 65%** | Phone pairs detected, sparse vs crowded room (80 people) | Hsiao et al., arXiv 2011.04322 (Nov 2020) | — |
 | **"10–20 m per hop in a crowd"** | Our planning range | BRIEF §6 + the above | **Never "100 m"**; replace with our measured number on the day |
-| **24 bytes** | One sealed packet: 1 header + 2 tag + 15 encrypted body + 1 hop + 1 relayer + 4 MAC. Exactly fills a 31-byte advertisement | `Packet.kt` [code] | — |
+| **24 bytes** | One sealed packet: 1 header + 2 tag + 15 encrypted body + 1 hop + 1 relayer + 4 MAC. Uses 28 of the 31 bytes in a non-connectable advertisement (3 spare) | `Packet.kt` [code] | — |
 | **5 hops** | Relay limit (TTL) | BRIEF D3 | — |
 | **10 min** | Group-tag rotation | `TagClock.EPOCH_MS` [code] | — |
 | **24 h** | Group auto-expiry | GOALS H7 | — |
-| **≈27.5 bits** | Spoken code: 3 words from the 128-word list + 2 digits = 188.7 million codes. (If the team switches to 1,024 words: ≈36.6 bits) | computed from `Join.kt` | Not as strong as the QR's 128 bits; an attacker who records a packet can try codes offline. Say so |
+| **≈27.6 bits** | Spoken code: 3 words from the 128-word list + 2 digits (00–99) = 209.7 million codes. (If the team switches to 1,024 words: ≈36.6 bits) | computed from `Join.kt` | Not as strong as the QR's 128 bits; an attacker who records a packet can try codes offline. Say so |
 | **120,000** | PBKDF2 iterations for the spoken code | `Crypto.kt` [code] | Not 200,000 |
 | **32-bit** | MAC length (filters casual forgeries; a determined attacker can brute-force) | `Packet.kt` [code] | Don't call it "military-grade" |
 
@@ -141,7 +141,7 @@ AES-CTR for secrecy, HMAC-SHA256 truncated to 4 bytes for authenticity, HKDF to 
 The 24-byte advertisement is the reason for all of these. Phones with extended advertising can carry full-length tags (after the hackathon).
 
 **Q14. The spoken code can be overheard.**
-Yes, that's the point of an announcement: anyone who hears it can join, and **everyone sees them in the list**. It's about 27.5 bits, so we recommend the QR (128 bits) for families. The code is for a procession loudspeaker.
+Yes, that's the point of an announcement: anyone who hears it can join, and **everyone sees them in the list**. It's about 27.6 bits, so we recommend the QR (128 bits) for families. The code is for a procession loudspeaker.
 
 **Q15. Where is data stored, and for how long?**
 On the phone only: sightings and events, scoped to the group. The group key is wrapped by the Android Keystore, never plaintext on disk. Leaving wipes the key and the rows; 24 h expiry wipes everything. *Proof:* a debug build showing the files before and after Leave.
