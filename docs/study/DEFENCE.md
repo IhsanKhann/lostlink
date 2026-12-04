@@ -22,9 +22,9 @@ Written 2026-12-05. Companion to `SYSTEM_STUDY.md` (how it works, how it breaks,
 > Every Muharram, Pakistan switches off mobile networks in dozens of districts, sometimes calls and SMS too, while families walk in crowds of thousands. LOSTLINK lets phones pass each other's GPS positions over Bluetooth, phone to phone, up to 5 hops. It tells you who has dropped out of range before you notice, with their last known place and which phone saw them last. You join only in person, by QR or a spoken code. Everyone in the group sees everyone. We'll show it working in airplane mode with the SIMs out.
 
 **How it works, in 2 minutes. Five sentences, each one a layer:**
-1. **GPS finds you; Bluetooth tells your group.** GPS only receives, so it can't share anything. We broadcast our position in a 23-byte Bluetooth advertisement that every nearby group phone hears without pairing.
+1. **GPS finds you; Bluetooth tells your group.** GPS only receives, so it can't share anything. We broadcast our position in a 24-byte Bluetooth advertisement that every nearby group phone hears without pairing.
 2. **Every phone is a relay.** Each phone keeps the freshest packet per member and re-broadcasts it, SOS first, until 5 hops.
-3. **Encrypted with a key that never leaves the group.** The QR holds a 16-byte key made on the phone. Outsiders see a 2-byte tag that changes every 10 minutes and 21 bytes of noise.
+3. **Encrypted with a key that never leaves the group.** The QR holds a 16-byte key made on the phone. Outsiders see a 2-byte tag that changes every 10 minutes and 22 bytes of noise.
 4. **The phone raises the alarm, not the user.** If a member goes silent past the template's minutes and didn't press pause, every phone alerts. It runs in a Kotlin foreground service, so it works with the screen off.
 5. **Built like a bank ledger.** What we hear goes into append-only logs; the roster on screen is a projection rebuilt from them. Each layer talks to the next through one door, and journey tests prove each feature on simulated phones before we touch real radios.
 
@@ -43,7 +43,7 @@ Rubric quoted from the brief, p.5: Constraint Fit 25%, Functionality 20%, Innova
 | **Functionality (20%)** | **5–6** | *"A broken prototype cannot score well"* (p.5). **This is the biggest risk.** ROADMAP plans 5 h of waves for 17 journeys, 5 templates, roll call, map, 3 themes, 3 languages, spoken code and Quick Share. Today only the packet, crypto and geometry code and one smoke test exist | Follow ROADMAP's **never-cut list**: relay (or honest single-hop), separation alert, SOS with receipts, consent, roll call. Cut everything else earlier than feels comfortable. Get **A sees B on two real phones** before any UI work |
 | **Innovation (15%)** | **6** | The mesh is not new (Bitchat, MoshGrid, Muster, 20.07, about 10 Devpost projects). New-ish: the **proactive separation alert + roll call with 3 honest states** (here / got it, no reply / not reached) and templates | Lead with the alert and roll call, never with "mesh" |
 | **Impact / Potential (15%)** | **6–7** | Muharram shutdowns are documented every year (ProPakistani 2024; ARY 2025). **Weak:** no published lost-person count for processions; the closest are Eid comparisons. Women own fewer smartphones (40% vs 57%, GSMA 2026), so not every family member is covered | Use the Eid comparisons, labelled as Eid. Name the coverage gap yourself. Organiser mode is the paid path, but it's unvalidated: say so |
-| **Technical Merit (15%)** | **7** (if tests exist) | Layers, doors, append-only logs, journey tests on SimAir, three isolation locks. Crypto is reasonable for 23 bytes, with disclosed limits (32-bit MAC, hop outside the MAC, IV-reuse odds D-14) | Show `gradlew :core:test` green with J4–J8 and J14. One architecture slide. Answer the crypto questions in §4 calmly |
+| **Technical Merit (15%)** | **7** (if tests exist) | Layers, doors, append-only logs, journey tests on SimAir, three isolation locks. Crypto is reasonable for 24 bytes, with disclosed limits (32-bit MAC, hop outside the MAC, IV-reuse odds D-14) | Show `gradlew :core:test` green with J4–J8 and J14. One architecture slide. Answer the crypto questions in §4 calmly |
 | **Demo Clarity (10%)** | **7** | Very visual: walk out, phones buzz | **Don't** depend on judges installing a sideloaded APK during the slot (permission prompts and "unknown apps" take minutes). Hand out your own pre-installed phones; keep a real recorded run as backup, labelled as a recording |
 | **Lean Machine award** | **less likely than before** | *"Build close to the metal … What counts is the numbers"* (p.6). A Capacitor WebView app is not close to the metal, and GOALS sets an APK target of ≤ 8 MB | Still report the four numbers the brief asks for (footprint, dependencies, network use, lowest device). Honest numbers can't hurt; missing numbers can |
 | **Indicative weighted total** | **≈ 6.8 / 10** | Most of the downside sits in Functionality | Every hour spent making A–B–C work reliably is worth more than any new screen |
@@ -77,11 +77,11 @@ Say the source when you say the number. **If it isn't on this list, don't say it
 | **~10 dB** | Extra path loss from one human body in the path, 2.4 GHz | Januszkiewicz, *Sensors* 2018 (sensor nodes, not phones) | — |
 | **81% → 65%** | Phone pairs detected, sparse vs crowded room (80 people) | Hsiao et al., arXiv 2011.04322 (Nov 2020) | — |
 | **"10–20 m per hop in a crowd"** | Our planning range | BRIEF §6 + the above | **Never "100 m"**; replace with our measured number on the day |
-| **23 bytes** | One sealed packet: 1 header + 2 tag + 15 encrypted body + 1 hop + 4 MAC | `Packet.kt` [code] | — |
+| **24 bytes** | One sealed packet: 1 header + 2 tag + 15 encrypted body + 1 hop + 1 relayer + 4 MAC. Exactly fills a 31-byte advertisement | `Packet.kt` [code] | — |
 | **5 hops** | Relay limit (TTL) | BRIEF D3 | — |
 | **10 min** | Group-tag rotation | `TagClock.EPOCH_MS` [code] | — |
 | **24 h** | Group auto-expiry | GOALS H7 | — |
-| **36.6 bits** | Spoken code: 3 words from 1,024 + 2 digits | computed | Not as strong as the QR's 128 bits; say so |
+| **≈27.5 bits** | Spoken code: 3 words from the 128-word list + 2 digits = 188.7 million codes. (If the team switches to 1,024 words: ≈36.6 bits) | computed from `Join.kt` | Not as strong as the QR's 128 bits; an attacker who records a packet can try codes offline. Say so |
 | **120,000** | PBKDF2 iterations for the spoken code | `Crypto.kt` [code] | Not 200,000 |
 | **32-bit** | MAC length (filters casual forgeries; a determined attacker can brute-force) | `Packet.kt` [code] | Don't call it "military-grade" |
 
@@ -129,7 +129,7 @@ SimAir: N simulated phones in one JVM with a "who can hear whom" graph, a fake c
 Joining requires physical presence: scan the QR or hear the code. There is no remote invite and no way to add a phone silently. Everyone in the group is listed on every phone, a notification shows while sharing, and pause and leave are on the main screen. The group deletes itself after 24 hours. We don't track tags or phones that didn't join.
 
 **Q12. Can people outside the group see where we are?**
-They see a 2-byte tag that changes every 10 minutes and 21 bytes they can't decrypt. Keys come from a random 16-byte secret made on the phone and never sent anywhere. Our three locks: tag filter → MAC check → group-scoped storage, and a test proves two groups in one room see nothing of each other (J14).
+They see a 2-byte tag that changes every 10 minutes and 22 bytes they can't decrypt (the hop and relayer bytes are readable, but say nothing about who or where). Keys come from a random 16-byte secret made on the phone and never sent anywhere. Our three locks: tag filter → MAC check → group-scoped storage, and a test proves two groups in one room see nothing of each other (J14).
 
 **Q13. How strong is the crypto?**
 AES-CTR for secrecy, HMAC-SHA256 truncated to 4 bytes for authenticity, HKDF to split keys: all from the JDK, no extra library. Honest limits:
@@ -138,10 +138,10 @@ AES-CTR for secrecy, HMAC-SHA256 truncated to 4 bytes for authenticity, HKDF to 
 - There's no forward secrecy; removing someone means a new group.
 - Because the IV comes from the short MAC, there's a small chance per day (under 1% for a family of 12 at one update per 10 s) that two packets leak information about each other.
 
-The 23-byte advertisement is the reason for all of these. Phones with extended advertising can carry full-length tags (after the hackathon).
+The 24-byte advertisement is the reason for all of these. Phones with extended advertising can carry full-length tags (after the hackathon).
 
 **Q14. The spoken code can be overheard.**
-Yes, that's the point of an announcement: anyone who hears it can join, and **everyone sees them in the list**. It's 36.6 bits, so we recommend the QR (128 bits) for families. The code is for a procession loudspeaker.
+Yes, that's the point of an announcement: anyone who hears it can join, and **everyone sees them in the list**. It's about 27.5 bits, so we recommend the QR (128 bits) for families. The code is for a procession loudspeaker.
 
 **Q15. Where is data stored, and for how long?**
 On the phone only: sightings and events, scoped to the group. The group key is wrapped by the Android Keystore, never plaintext on disk. Leaving wipes the key and the rows; 24 h expiry wipes everything. *Proof:* a debug build showing the files before and after Leave.
@@ -217,7 +217,7 @@ The full table is SYSTEM_STUDY §B.
 ## 6. Self-test (answer out loud; the answers are above)
 
 1. Why can't GPS share your position by itself?
-2. What are the 5 parts of the 23-byte packet and their sizes?
+2. What are the 6 parts of the 24-byte packet and their sizes?
 3. Which two of the three isolation locks exist in code today, and in which functions?
 4. Why does the core run in Kotlin when the UI is TypeScript?
 5. What do you say when a judge points at the INTERNET permission?
