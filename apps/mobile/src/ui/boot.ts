@@ -4,7 +4,7 @@ import { api } from '../api.ts';
 import { setLangCode, t, type Lang } from '../i18n.ts';
 import { startHeading } from '../sensors.ts';
 import { loadSaved, route } from './flow.ts';
-import { S, SCREENS, applyLook, go, nameOf, render, renderLive, setState, setTemplates, toast, ui, type Overlay, type Theme } from './core.ts';
+import { S, SCREENS, SIMULATED, applyLook, go, nameOf, render, renderLive, setState, setTemplates, toast, ui, type Overlay, type Theme } from './core.ts';
 
 const PREFS = 'lostlink.prefs';
 
@@ -76,6 +76,8 @@ export async function boot(): Promise<void> {
   api.roster.watch(onState, onAlert);
   await refresh();
   await refreshPermissions();
+  // Hide the home-screen offer up front on launchers that cannot pin (a check only, no dialog).
+  if (!SIMULATED && !ui.pinUnsupported) { const r = await api.device.pinShortcutSupported(); if (r.ok && !r.value.supported) { ui.pinUnsupported = true; savePrefs(); } }
   // Requirement: ages ("heard 12s ago", last frame, countdowns) tick live even when nothing new arrives.
   // Every age is computed from a timestamp at render time, so a 1 s redraw of live screens is enough.
   window.setInterval(() => { if (!document.hidden) renderLive(); }, 1000);

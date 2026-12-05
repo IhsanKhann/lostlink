@@ -29,6 +29,8 @@ export const api = {
     batterySettings: () => done(() => b().openBatterySettings()),
     shareApp: () => safe(() => b().shareApp()),
     pinShortcut: () => safe(() => b().pinShortcut()),
+    /** Only asks whether the launcher can pin; never shows a dialog. */
+    pinShortcutSupported: () => safe(() => b().pinShortcut({ checkOnly: true })),
   },
   group: {
     templates: async (): Promise<TemplateDto[]> => (await b().templates()).templates,

@@ -17,7 +17,7 @@ export function nativeBridge(): LostLinkBridge {
     stopService: () => p.stopService(),
     openBatterySettings: () => p.openBatterySettings(),
     shareApp: () => p.shareApp(),
-    pinShortcut: () => p.pinShortcut(),
+    pinShortcut: (o) => p.pinShortcut(o),
     templates: () => p.templates(),
     createGroup: (o) => p.createGroup(o),
     joinByQr: (o) => p.joinByQr(o),

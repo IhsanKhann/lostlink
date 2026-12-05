@@ -106,7 +106,7 @@ export interface LostLinkBridge {
   openBatterySettings(): Promise<{ ok: boolean }>;
   shareApp(): Promise<Result<number>>;
   /** Ask Android to show its own "Add to Home screen?" dialog (sideloaded apps get no icon). supported=false: hide the offer. */
-  pinShortcut(): Promise<Result<{ supported: boolean; asked: boolean }>>;
+  pinShortcut(o?: { checkOnly?: boolean }): Promise<Result<{ supported: boolean; asked: boolean }>>;
 
   templates(): Promise<{ templates: TemplateDto[] }>;
   createGroup(o: { name: string; template: TemplateKey; myName: string; spokenJoin: boolean }): Promise<Result<InviteDto>>;
