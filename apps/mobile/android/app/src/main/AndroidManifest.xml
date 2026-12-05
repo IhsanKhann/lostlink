@@ -22,6 +22,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- lostlink://join?… (the group QR, scanned with any camera app) and lostlink://sos (the notification
+                 shortcut). Both only OPEN a screen: join asks "Join group 'X'?", SOS still needs the 2 s hold. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="lostlink" android:host="join" />
+                <data android:scheme="lostlink" android:host="sos" />
+            </intent-filter>
+
         </activity>
 
         <service
