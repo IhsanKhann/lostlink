@@ -13,7 +13,7 @@ proven by a journey test (`JOURNEYS.md`) and, where it touches radios, by real p
 | **T2** | Slow data (2G/EDGE) | Batch sealed beacons to `/relay/:groupTag` every 30 s | stretch |
 | **T3** | Good internet | Same as T2, live; cache map tiles for later; encrypted backup | later |
 
-Same 23-byte sealed packet on every rung (door D6). The server only ever sees ciphertext.
+Same 24-byte sealed packet on every rung (door D6). The server only ever sees ciphertext.
 
 ## 2. Product tiers
 
@@ -45,5 +45,5 @@ Same 23-byte sealed packet on every rung (door D6). The server only ever sees ci
 |---|---|---|---|
 | F1 | UI: Capacitor + TS (port prototype) vs pure Kotlin Views | **Capacitor + TS** (D6) | decide now |
 | F2 | Deployment counts as APK on Vercel? | Ask organisers (DEMO_SCRIPT C1) | at hour 0 |
-| F3 | Spoken code word list (1,024 Roman-Urdu words) | Generate + review for offensive words | W5 |
+| F3 | Spoken code word list: **128 Roman-Urdu words** (≈ 27.6 bits with 2 digits) — decided; a larger list is post-hackathon | Review the 128 for offensive or confusable words | W5 |
 | F4 | Extended advertising when supported | Detect at runtime; legacy is the floor | W7 |

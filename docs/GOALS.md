@@ -29,7 +29,7 @@ Every target has a way to prove it. A target without a measurement is not met.
 | H8 | Roll call shows here / delivered-no-reply / not reached | J9 |
 | H9 | Urdu, English, Roman Urdu; Day / Night / Sunlight; contrast pairs pass | Design-system screen |
 | H10 | Deployed: Vercel page serving the APK + SHA-256 | URL |
-| H11 | A non-team user installs and joins without help | Video |
+| H11 | Video shows it working under the constraint (airplane mode, no SIM); a non-team user joins without help (our choice) | Video |
 
 ## 3. Lean Machine metrics (measure, then report)
 

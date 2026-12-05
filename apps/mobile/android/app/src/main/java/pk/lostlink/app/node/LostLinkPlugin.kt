@@ -1,0 +1,140 @@
+package pk.lostlink.app.node
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.app.ActivityCompat
+import com.getcapacitor.JSArray
+import com.getcapacitor.JSObject
+import com.getcapacitor.Plugin
+import com.getcapacitor.PluginCall
+import com.getcapacitor.PluginMethod
+import com.getcapacitor.annotation.CapacitorPlugin
+import pk.lostlink.core.domain.Fix
+import pk.lostlink.core.domain.Templates
+import pk.lostlink.core.services.Alert
+import pk.lostlink.core.services.LostLinkNode
+import pk.lostlink.core.services.Result
+
+/**
+ * Door D1': the TypeScript App API calls in here; events go out as "state" (every tick) and "alert".
+ * No logic: every method is one call to the services door on the core thread, and refusals come back as
+ * { ok: false, code } (never thrown), matching the D1 contract.
+ */
+@CapacitorPlugin(name = "LostLink")
+class LostLinkPlugin : Plugin() {
+
+    override fun load() {
+        NodeHost.init(context)
+        NodeHost.listeners += { if (hasListeners("state")) notifyListeners("state", snapshot(NodeHost.node)) }
+        NodeHost.alertListeners += { a -> notifyListeners("alert", alertJson(a)) }
+    }
+
+    private fun <T> reply(call: PluginCall, r: Result<T>, value: (T) -> Any? = { it }) = when (r) {
+        is Result.Ok -> call.resolve(JSObject().put("ok", true).put("value", value(r.value)))
+        is Result.Refused -> call.resolve(JSObject().put("ok", false).put("code", r.code))
+    }
+
+    private fun guarded(call: PluginCall, block: () -> Unit) =
+        try { block() } catch (t: Throwable) { call.reject("INTERNAL", t.message ?: t.javaClass.simpleName) }
+
+    // ---- service + permissions
+
+    private fun neededPermissions(): List<String> = buildList {
+        if (Build.VERSION.SDK_INT >= 31) { add(Manifest.permission.BLUETOOTH_SCAN); add(Manifest.permission.BLUETOOTH_ADVERTISE); add(Manifest.permission.BLUETOOTH_CONNECT) }
+        add(Manifest.permission.ACCESS_FINE_LOCATION)
+        if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.POST_NOTIFICATIONS)
+    }
+
+    @PluginMethod fun radioPermissions(call: PluginCall) {
+        val o = JSObject()
+        neededPermissions().forEach { o.put(it.substringAfterLast('.'), context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED) }
+        call.resolve(o)
+    }
+
+    /** Shows the system dialogs; the UI then re-reads [radioPermissions]. */
+    @PluginMethod fun askRadioPermissions(call: PluginCall) {
+        val missing = neededPermissions().filter { context.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+        if (missing.isNotEmpty()) ActivityCompat.requestPermissions(activity, missing.toTypedArray(), 7)
+        call.resolve(JSObject().put("asked", JSArray(missing)))
+    }
+
+    @PluginMethod fun startService(call: PluginCall) = guarded(call) { NodeHost.startService(context); call.resolve(JSObject().put("ok", true)) }
+    @PluginMethod fun stopService(call: PluginCall) = guarded(call) { NodeHost.stopService(context); call.resolve(JSObject().put("ok", true)) }
+
+    // ---- group
+
+    @PluginMethod fun createGroup(call: PluginCall) = guarded(call) {
+        val tpl = Templates.byKey(call.getString("template") ?: "trip")
+        val r = NodeHost.call { it.createGroup(call.getString("name") ?: "", tpl, call.getString("myName") ?: "", call.getBoolean("spokenJoin") ?: false) }
+        reply(call, r) { JSObject().put("qr", it.qr).put("spokenCode", it.spokenCode) }
+    }
+    @PluginMethod fun joinByQr(call: PluginCall) = guarded(call) {
+        reply(call, NodeHost.call { it.joinByQr(call.getString("uri") ?: "", call.getString("myName") ?: "") }) { true }
+    }
+    @PluginMethod fun joinByCode(call: PluginCall) = guarded(call) {
+        reply(call, NodeHost.call { it.joinByCode(call.getString("code") ?: "", call.getString("groupName") ?: "", call.getString("myName") ?: "") }) { true }
+    }
+    @PluginMethod fun leave(call: PluginCall) = guarded(call) { NodeHost.call { it.leave() }; call.resolve(JSObject().put("ok", true)) }
+    @PluginMethod fun pause(call: PluginCall) = guarded(call) { reply(call, NodeHost.call { it.pause(call.getBoolean("on") ?: true) }) { true } }
+
+    // ---- events
+
+    @PluginMethod fun raiseSos(call: PluginCall) = guarded(call) { reply(call, NodeHost.call { it.raiseSos() }) }
+    @PluginMethod fun cancelSos(call: PluginCall) = guarded(call) { reply(call, NodeHost.call { it.cancelSos() }) }
+    @PluginMethod fun sendAction(call: PluginCall) = guarded(call) {
+        val lat = call.getInt("latE7"); val lon = call.getInt("lonE7")
+        val point = if (lat != null && lon != null) Fix(lat, lon, Fix.ACCURACY_UNKNOWN) else null
+        reply(call, NodeHost.call { it.sendAction(call.getInt("actionId") ?: -1, call.getInt("param") ?: 0, point) })
+    }
+    @PluginMethod fun ack(call: PluginCall) = guarded(call) {
+        reply(call, NodeHost.call { it.ack(call.getInt("origin") ?: -1, call.getInt("eventSeq") ?: -1, call.getInt("answer") ?: LostLinkNode.ANSWER_HERE) })
+    }
+    @PluginMethod fun startRollcall(call: PluginCall) = guarded(call) { reply(call, NodeHost.call { it.startRollcall() }) }
+    @PluginMethod fun rollcall(call: PluginCall) = guarded(call) {
+        reply(call, NodeHost.call { it.rollcall(call.getInt("eventSeq") ?: -1) }) { m ->
+            JSObject().also { o -> m.forEach { (idx, ans) -> o.put(idx.toString(), ans.name) } }
+        }
+    }
+
+    // ---- views
+
+    @PluginMethod fun state(call: PluginCall) = guarded(call) { call.resolve(NodeHost.call { snapshot(it) }) }
+
+    private fun snapshot(n: LostLinkNode): JSObject {
+        val o = JSObject().put("serviceRunning", LostLinkService.running)
+        val g = n.group() ?: return o.put("group", null)
+        o.put("group", JSObject().put("name", g.name).put("template", g.template.key).put("templateKnown", g.templateKnown)
+            .put("expiresAtMs", g.expiresAtMs).put("myIdx", g.myIdx).put("leaderIdx", g.leaderIdx).put("paused", g.paused)
+            .put("sosActive", n.sosActive()))
+        n.invite()?.let { o.put("invite", JSObject().put("qr", it.qr).put("spokenCode", it.spokenCode)) }
+        o.put("roster", JSArray().also { arr -> n.roster().forEach { m ->
+            arr.put(JSObject().put("idx", m.idx).put("name", m.name).put("status", m.status.name)
+                .put("latE7", m.lastFix?.latE7).put("lonE7", m.lastFix?.lonE7).put("accuracyM", m.lastFix?.accuracyM)
+                .put("fixAgeMin", m.fixAgeMin).put("battery", m.battery0to15).put("hops", m.hops).put("links", m.links)
+                .put("viaIdx", m.viaIdx).put("viaName", m.viaName).put("lastNewSeqAt", m.lastNewSeqAt)
+                .put("distanceM", m.distanceM).put("bearingDeg", m.bearingDeg).put("sos", m.sos).put("leader", m.isLeader))
+        } })
+        o.put("events", JSArray().also { arr -> n.events().forEach { e ->
+            arr.put(JSObject().put("type", e.type.name).put("origin", e.origin).put("eventSeq", e.eventSeq).put("actionId", e.actionId)
+                .put("param", e.param).put("latE7", e.point?.latE7).put("lonE7", e.point?.lonE7).put("rxAt", e.rxAt)
+                .put("hops", e.hops).put("viaIdx", e.viaIdx).put("cancelled", e.cancelled)
+                .put("receipts", JSObject().also { r -> e.receipts.forEach { (k, v) -> r.put(k.toString(), v) } }))
+        } })
+        o.put("alerts", JSArray().also { arr -> n.alerts().takeLast(50).forEach { arr.put(alertJson(it)) } })
+        return o
+    }
+
+    private fun alertJson(a: Alert): JSObject {
+        val o = JSObject().put("kind", a.javaClass.simpleName).put("atMs", a.atMs)
+        when (a) {
+            is Alert.OutOfRange -> o.put("idx", a.idx).put("latE7", a.lastFix?.latE7).put("lonE7", a.lastFix?.lonE7).put("viaIdx", a.viaIdx).put("lastHeardAt", a.lastHeardAt)
+            is Alert.SosIn -> o.put("origin", a.origin).put("eventSeq", a.eventSeq).put("latE7", a.point?.latE7).put("lonE7", a.point?.lonE7)
+            is Alert.SosCancelled -> o.put("origin", a.origin).put("eventSeq", a.eventSeq)
+            is Alert.FarFromGroup -> o.put("idx", a.idx).put("distanceM", a.distanceM)
+            is Alert.ActionIn -> o.put("origin", a.origin).put("eventSeq", a.eventSeq).put("actionId", a.actionId).put("param", a.param).put("priority", a.priority.name)
+            is Alert.IndexChanged -> o.put("from", a.from).put("to", a.to)
+        }
+        return o
+    }
+}

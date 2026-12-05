@@ -6,7 +6,7 @@ param(
   [string]$Root = 'D:\lostlink-toolchain',
   [string]$CmdlineToolsUrl = 'https://dl.google.com/android/repository/commandlinetools-win-13114758_latest.zip',
   [string]$JdkUrl = 'https://api.adoptium.net/v3/binary/latest/21/ga/windows/x64/jdk/hotspot/normal/eclipse',
-  [string[]]$SdkPackages = @('platform-tools', 'platforms;android-36', 'build-tools;36.0.0')
+  [string[]]$SdkPackages = @('platform-tools', 'platforms;android-37.0', 'build-tools;37.0.0')
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'   # Invoke-WebRequest is 10x faster without the progress bar
@@ -46,11 +46,14 @@ $env:ANDROID_SDK_ROOT = $sdk
 
 # ---- 3. Licences + SDK packages -------------------------------------------
 Step 'Accepting SDK licences'
-$yes = ('y' + [Environment]::NewLine) * 30
-$yes | & $sdkmanager --sdk_root=$sdk --licenses | Out-Null
+$yesFile = "$Root\downloads\yes.txt"
+Set-Content -Path $yesFile -Value (@('y') * 40) -Encoding ascii
+cmd /c "`"$sdkmanager`" --sdk_root=`"$sdk`" --licenses < `"$yesFile`"" | Out-Null
+if (-not (Test-Path (Join-Path $sdk 'licenses\android-sdk-license'))) { throw 'SDK licences were not accepted' }
 Step "Installing SDK packages: $($SdkPackages -join ', ')"
 & $sdkmanager --sdk_root=$sdk @SdkPackages
 if ($LASTEXITCODE -ne 0) { throw "sdkmanager failed ($LASTEXITCODE)" }
+foreach ($p in $SdkPackages) { if (-not (Test-Path (Join-Path $sdk ($p.Replace(';', '\'))))) { throw "SDK package missing after install: $p" } }
 
 # ---- 4. Gradle cache on D: (C: is nearly full) -----------------------------
 New-Item -ItemType Directory -Force -Path "$Root\gradle-home" | Out-Null

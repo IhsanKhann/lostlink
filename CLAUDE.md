@@ -37,7 +37,7 @@ one packet everywhere · always encrypted · light · family-safety not messenge
 ## Stack
 
 - Core: Kotlin (JVM module `:core`), kotlinx-coroutines; JUnit 5 for domain + journey tests.
-- Android: Capacitor 7 app, `:app` module with BleAir, GnssPositioner, foreground service, Keystore, SQLite.
+- Android: Capacitor 9.1 app, `:app` module with BleAir, GnssPositioner, foreground service, Keystore, SQLite.
 - UI: TypeScript (Vite) in the Capacitor WebView, ported from prototype v2; POS design tokens.
 - Site: static Vercel page (APK + SHA-256 + guide + trip-log viewer).
 - Toolchain lives on **D:** (`D:\lostlink-toolchain`) — C: is nearly full. Load it with `. .\scripts\env.ps1`.

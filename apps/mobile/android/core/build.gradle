@@ -1,0 +1,15 @@
+// :core — PURE Kotlin/JVM. Domain + services + ports + SimAir (tests).
+// Rule (ARCHITECTURE §3, D2/D3): no android.*, no Capacitor in this module. Gradle enforces it: no Android deps here.
+apply plugin: 'org.jetbrains.kotlin.jvm'
+
+kotlin { jvmToolchain(21) }
+
+dependencies {
+    testImplementation 'org.jetbrains.kotlin:kotlin-test-junit5:2.5.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging { events 'passed', 'failed', 'skipped'; exceptionFormat 'full' }
+}

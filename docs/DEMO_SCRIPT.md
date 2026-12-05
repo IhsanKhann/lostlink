@@ -48,7 +48,7 @@ If C2 = no → hand out **our own 3–5 pre-installed phones** to judges. That a
 | 3:45 | **Relay** | Teammate stands in the doorway → judge reappears "via Bilal · 2 hops" | Real multi-hop | "Every phone is a relay. Range = hops × distance." |
 | 4:15 | **SOS** 🆘 | Judge (outside) holds SOS 2 s → **every phone in the room buzzes**; leader taps "I'm going ✓" → judge's phone shows "Ahmed is coming" | Urgent first + receipts | "No 'sent' without proof." |
 | 4:45 | **Template action** | Leader sends "We are leaving — 5 min" → countdown on every phone | Journeys, not chat | "Trips, processions, schools, rescue, convoys — each has its own buttons." |
-| 5:15 | **Ladder** (only if built) | One phone turns mobile data on → teammate in another building appears "via internet" | Uses any connectivity | "23 bytes — works on 2G, or one SMS." |
+| 5:15 | **Ladder** (only if built) | One phone turns mobile data on → teammate in another building appears "via internet" | Uses any connectivity | "24 bytes — works on 2G, or one SMS." |
 | 5:45 | **Trust** | Show: Pause → "paused by user" (not lost). Leave → data wiped. Group auto-expires | Consent by design | "Nobody can add you. Everyone sees everyone. No hidden watchers." |
 | 6:15 | **Numbers + close** | Slide: APK size, battery/hour, per-hop delay, range measured today, lowest phone tested | Lean Machine | "Measured today on a Rs 15,000 phone." |
 
@@ -59,7 +59,7 @@ If C2 = no → hand out **our own 3–5 pre-installed phones** to judges. That a
 
 ## 4. Name the competitors before the judges do
 
-"Bitchat, MoshGrid, Muster and 20.07 proved phones can relay positions over Bluetooth. LOSTLINK is not another mesh
+"Bitchat (its iOS app shares crew pins over Bluetooth mesh and Nostr; its Android app has no crew map as of 2026-12-04), MoshGrid, Muster and 20.07 proved phones can relay positions over Bluetooth. LOSTLINK is not another mesh
 messenger: it is a consent-only family **headcount** for the shutdowns Pakistan announces every Muharram — it tells you
 who dropped out of range before you notice, in Urdu, on a budget phone."
 
@@ -77,8 +77,9 @@ who dropped out of range before you notice, in Urdu, on a budget phone."
 
 1. 0:00 Problem (30 s, the numbers above, cited on screen)
 2. 0:30 Airplane mode + SIM tray out on camera
-3. 1:00 **Someone who is not on the team** (target-group user: an elder family member or a student volunteer) installs via
-   Quick Share and joins by code **without help** — the brief requires this
+3. 1:00 **Someone who is not on the team** (an elder family member or a student volunteer) installs via Quick Share and
+   joins by code without help. The Jugaad brief requires "showing it working under its constraint" (airplane mode, no
+   SIM, on camera); an outside user is our choice because it makes the constraint believable, not a stated requirement
 4. 3:00 Walk test outdoors: relay A → B → C, separation alert, SOS with receipts
 5. 5:30 Template actions: trip "We are leaving", procession "Child missing" (role play)
 6. 7:00 Metrics on screen + architecture slide + limits slide (no iPhone, range per hop, spoken-code security)

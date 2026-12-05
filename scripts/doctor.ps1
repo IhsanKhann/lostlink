@@ -6,7 +6,7 @@ function Check($name, [scriptblock]$test, $fix) {
   Write-Host "[FAIL] $name  -> $fix" -ForegroundColor Red; $script:ok = $false
 }
 Check 'JDK 21'        { (& "$env:JAVA_HOME\bin\java.exe" -version 2>&1 | Select-Object -First 1) -match '"21' } 'run scripts\setup-toolchain.ps1'
-Check 'Android SDK'   { Test-Path "$env:ANDROID_HOME\platforms\android-36" } 'run scripts\setup-toolchain.ps1'
+Check 'Android SDK'   { (Get-ChildItem "$env:ANDROID_HOME\platforms" -Directory -Filter 'android-37*' -ErrorAction SilentlyContinue | Select-Object -First 1).Name } 'run scripts\setup-toolchain.ps1'
 Check 'adb'           { (& adb version | Select-Object -First 1) } 'run scripts\setup-toolchain.ps1'
 Check 'Node'          { (& node -v) } 'install Node 24'
 $devices = (& adb devices 2>$null) | Select-Object -Skip 1 | Where-Object { $_ -match "\tdevice$" }

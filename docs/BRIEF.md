@@ -30,7 +30,7 @@ plaintext sensitive data; never hardcode keys; never let one user see another's 
 
 ## 4. Competitors and positioning
 
-Core idea exists: Bitchat (BLE mesh, 7 hops, "Crew Radar" pins), MoshGrid, Muster, 20.07, ~10 Devpost projects.
+Core idea exists: Bitchat (BLE mesh, 7 hops; crew pins on iOS over BLE mesh + Nostr, none on Android as of 2026-12-04), MoshGrid, Muster, 20.07, ~10 Devpost projects.
 Our gap: **proactive separation alert + headcount/roll call**, Urdu/large text/Sunlight mode, budget Android without
 Play Services, journey templates, measured numbers. Claims to avoid: see `DEMO_SCRIPT.md §3`.
 
@@ -40,11 +40,11 @@ Play Services, journey templates, measured numbers. Claims to avoid: see `DEMO_S
 |---|---|---|
 | D1 | Track: Jugaad 2.0 (Apna/Agentic plan set aside) | decided |
 | D2 | Android only; no iPhone in v1 | decided |
-| D3 | Transport T0: connectionless BLE advertising of one ≤ 23-byte encrypted beacon + gossip relay (TTL 5, freshest-per-member, SOS first) | decided |
+| D3 | Transport T0: connectionless BLE advertising of one 24-byte encrypted packet + gossip relay (TTL 5, freshest-per-member, SOS first) | decided |
 | D4 | Not Google Nearby Connections as core (no multi-hop, Play Services, unstable ≥ 3 peers) | decided |
 | D5 | **Kotlin core** (radio, GPS, relay, crypto, alerts, storage) in a foreground service — runs with app closed | decided |
 | D6 | **UI: Capacitor + TypeScript web layer, ported from prototype v2** (POS stack and design tokens); React when screens stabilise | recommended — see `ARCHITECTURE.md §6` |
-| D7 | Join: QR (128-bit key) **and** spoken code (3 words + 2 digits, PBKDF2) for announcements | decided |
+| D7 | Join: QR (128-bit key, default) **and** opt-in spoken code (3 of 128 words + 2 digits ≈ 27.6 bits, PBKDF2 salted by group name) for announcements | decided |
 | D8 | Consent: in-person join, symmetric visibility, pause, leave-and-wipe, 24 h auto-expiry, no hidden mode | golden rule |
 | D9 | Templates as data: Trip, Procession/Event, School, Emergency/Rescue, Convoy — each with its own actions | decided |
 | D10 | Connectivity ladder T0 BLE → T1 SMS → T2 slow data → T3 internet; same packet on every rung | decided; T1–T3 stretch |
@@ -56,7 +56,8 @@ Play Services, journey templates, measured numbers. Claims to avoid: see `DEMO_S
 
 ## 6. Range (plan; measure on the day)
 
-Per hop: ~10–30 m indoors / crowds, ~30–100 m open outdoors; BLE 5 Coded PHY more on some phones.
+Per hop: **~10–20 m in dense crowds** (one human body costs ~10 dB — Januszkiewicz 2018; Leith & Farrell 2020 report ~10 m
+decodable range), ~10–30 m indoors, ~30–100 m open outdoors line-of-sight; BLE 5 Coded PHY more on some phones.
 Coverage ≈ hops × hop range. 500 m+: chain of phones, Coded PHY where supported, any connectivity rung, estimated-now.
 Not possible: single-hop 500 m on ordinary BLE; tracking passive objects; LoRa (hardware — banned).
 

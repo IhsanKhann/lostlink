@@ -1,0 +1,4 @@
+include ':app'
+include ':core'
+
+apply from: 'capacitor.settings.gradle'
