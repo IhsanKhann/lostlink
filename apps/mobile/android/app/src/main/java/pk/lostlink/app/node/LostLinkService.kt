@@ -56,8 +56,15 @@ class LostLinkService : Service() {
             running = true
             NodeHost.startPositioning()
             NodeHost.handler.post {
-                air = BleAir(this, onHeard = { bytes, _, _ -> NodeHost.handler.post { NodeHost.node.onHeard(bytes) } }).also {
-                    if (it.isEnabled) it.startScan() else Log.w(BleAir.TAG, "Bluetooth is off")
+                air = BleAir(this,
+                    onHeard = { bytes, rssi, _ -> NodeHost.handler.post {
+                        LiveProof.heard(NodeHost.node.hear(bytes), rssi, System.currentTimeMillis()) } },
+                    onBluetooth = ::onBluetooth,
+                ).also {
+                    LiveProof.air = it
+                    it.watchBluetooth(NodeHost.handler)    // R3: restart listening when Bluetooth comes back
+                    onBluetooth(it.isEnabled)
+                    if (it.isEnabled) it.startScan() else Log.w(BleAir.TAG, "Bluetooth OFF at service start: waiting for it")
                 }
             }
             NodeHost.handler.post(ticker)
@@ -70,6 +77,7 @@ class LostLinkService : Service() {
         override fun run() {
             if (!running) return
             try {
+                air?.keepListening()                                  // R3 safety net (rate-limited)
                 val bytes = NodeHost.node.tick()
                 if (bytes != null) air?.advertise(bytes)
                 val alerts = NodeHost.node.alerts()
@@ -87,7 +95,7 @@ class LostLinkService : Service() {
     override fun onDestroy() {
         running = false
         NodeHost.handler.removeCallbacks(ticker)
-        NodeHost.handler.post { air?.stop(); air = null }
+        NodeHost.handler.post { air?.stop(); air = null; LiveProof.air = null }
         NodeHost.stopPositioning()
         Log.i(BleAir.TAG, "service stopped")
         super.onDestroy()
@@ -103,11 +111,21 @@ class LostLinkService : Service() {
     private fun openApp() = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
-    private fun runNotification(): Notification = NotificationCompat.Builder(this, CH_RUN)
-        .setSmallIcon(android.R.drawable.stat_sys_data_bluetooth)
-        .setContentTitle("LOSTLINK is looking after your group")
-        .setContentText("Offline · Bluetooth only · tap to open")
-        .setOngoing(true).setContentIntent(openApp()).build()
+    /** R1: Bluetooth state changed (core thread). Swap the persistent notification's text, once per change. */
+    private fun onBluetooth(on: Boolean) {
+        if (LiveProof.bluetoothOn == on) return
+        LiveProof.bluetooth(on)
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != 0) return
+        getSystemService(NotificationManager::class.java).notify(NOTIF_RUN, runNotification(on))
+    }
+
+    /** Text is a stop-gap until the catalogues (ur / en / roman-ur) reach the service in W5. */
+    private fun runNotification(bluetoothOn: Boolean = LiveProof.bluetoothOn != false): Notification =
+        NotificationCompat.Builder(this, CH_RUN)
+            .setSmallIcon(if (bluetoothOn) android.R.drawable.stat_sys_data_bluetooth else android.R.drawable.stat_notify_error)
+            .setContentTitle(if (bluetoothOn) "LOSTLINK is looking after your group" else "Bluetooth is off — nobody can see you")
+            .setContentText(if (bluetoothOn) "Offline · Bluetooth only · tap to open" else "Turn Bluetooth on: you are not sending or listening")
+            .setOnlyAlertOnce(true).setOngoing(true).setContentIntent(openApp()).build()
 
     /** Text here is a stop-gap until the UI catalogues (ur / en / roman-ur) reach the service in W5. */
     private fun notifyAlert(a: Alert) {

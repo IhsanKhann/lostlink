@@ -34,6 +34,10 @@ sealed interface Result<out T> {
 data class Position(val fix: Fix, val atMs: Long)
 
 enum class Outcome { NO_GROUP, NOT_OUR_GROUP, BAD_MAC, MALFORMED, ECHO, NEW, BETTER_PATH, DUPLICATE, STALE }
+
+/** [Outcome] plus what the opened packet said (null fields when it did not open). For the live-proof panel. */
+data class Heard(val outcome: Outcome, val type: PacketType? = null, val origin: Int? = null, val seq: Int? = null,
+                 val hop: Int? = null, val relayer: Int? = null)
 enum class Status { OK, STALE, LOST, PAUSED }
 enum class RollcallAnswer { HERE, DELIVERED, NOT_REACHED }
 
@@ -241,19 +245,23 @@ class LostLinkNode(
 
     // ---------------------------------------------------------------- radio in (LOCK 1, LOCK 2, freshness)
 
-    fun onHeard(bytes: ByteArray): Outcome {
-        val grp = g ?: return Outcome.NO_GROUP
+    fun onHeard(bytes: ByteArray): Outcome = hear(bytes).outcome
+
+    /** Same as [onHeard], and says which packet it was (origin, seq, hop, relayer) once it opened. */
+    fun hear(bytes: ByteArray): Heard {
+        val grp = g ?: return Heard(Outcome.NO_GROUP)
         val now = clock()
         val p = when (val r = Sealer.open(grp.keys, bytes, now)) {
-            OpenResult.NotOurGroup -> return Outcome.NOT_OUR_GROUP
-            OpenResult.BadMac -> return Outcome.BAD_MAC
-            OpenResult.Malformed -> return Outcome.MALFORMED
+            OpenResult.NotOurGroup -> return Heard(Outcome.NOT_OUR_GROUP)
+            OpenResult.BadMac -> return Heard(Outcome.BAD_MAC)
+            OpenResult.Malformed -> return Heard(Outcome.MALFORMED)
             is OpenResult.Ok -> r.packet
         }
+        fun heard(o: Outcome) = Heard(o, p.type, p.origin, p.seq, p.hop, p.relayer)
         if (p.origin == grp.myIdx) {
-            if (isIndexCollision(p)) repickIndex(now) else return Outcome.ECHO
+            if (isIndexCollision(p)) repickIndex(now) else return heard(Outcome.ECHO)
         }
-        return if (p.type.isEvent) heardEvent(p, now) else heardState(p, now)
+        return heard(if (p.type.isEvent) heardEvent(p, now) else heardState(p, now))
     }
 
     /** Someone else uses my index: a direct beacon (my own copies come back only relayed), a newer seq, or another name. */

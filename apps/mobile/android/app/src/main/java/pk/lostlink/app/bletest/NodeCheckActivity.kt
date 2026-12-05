@@ -2,6 +2,8 @@ package pk.lostlink.app.bletest
 
 import android.Manifest
 import android.app.Activity
+import android.content.Intent
+import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
@@ -13,20 +15,31 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.core.content.FileProvider
+import pk.lostlink.app.node.LiveProof
 import pk.lostlink.app.node.LostLinkService
 import pk.lostlink.app.node.NodeHost
 import pk.lostlink.core.domain.Geo
+import pk.lostlink.core.domain.PacketType
+import pk.lostlink.core.domain.Payloads
 import pk.lostlink.core.domain.Templates
 import pk.lostlink.core.services.Result
+import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /**
  * FIELD TEST ONLY — wave 2 milestone "A sees B" on the REAL stack: LostLinkNode in the foreground service,
  * BleAir, GnssPositioner. Phone A: "Create" shows a spoken code. Phone B: type that code, "Join". No camera needed.
  * Positions shown are real GNSS (or "no fix"), never simulated.
+ * Live proof panel (field test R2): every number comes from Android or the node's logs, see [LiveProof].
  */
 class NodeCheckActivity : Activity() {
     private val ui = Handler(Looper.getMainLooper())
     private lateinit var info: TextView
+    private lateinit var banner: TextView
+    private lateinit var proof: TextView
     private lateinit var code: EditText
     private lateinit var name: EditText
 
@@ -36,16 +49,23 @@ class NodeCheckActivity : Activity() {
         val pad = (12 * resources.displayMetrics.density).toInt()
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(pad, pad, pad, pad) }
         root.addView(TextView(this).apply { textSize = 20f; text = "LOSTLINK · node check (field test)" })
+        banner = TextView(this).apply { textSize = 16f; setTextColor(Color.WHITE); setBackgroundColor(Color.rgb(190, 30, 30))
+            setPadding(pad, pad / 2, pad, pad / 2); text = "Bluetooth is off — nobody can see you"; visibility = TextView.GONE }
+        root.addView(banner)
         name = EditText(this).apply { hint = "my name"; setText(Build.MODEL.take(12)) }
         code = EditText(this).apply { hint = "spoken code, e.g. aasman chai patang 47"; inputType = InputType.TYPE_CLASS_TEXT }
         root.addView(name); root.addView(code)
         fun row(vararg b: Pair<String, () -> Unit>) = root.addView(LinearLayout(this).apply {
             b.forEach { (t, f) -> addView(Button(this@NodeCheckActivity).apply { text = t; setOnClickListener { f() } }) }
         })
-        row("Create" to ::create, "Join" to ::join, "Leave" to { NodeHost.call { it.leave() }; refresh() })
+        row("Create" to ::create, "Join" to ::join, "Leave" to { NodeHost.call { it.leave() }; LiveProof.reset(); refresh() })
         row("SOS" to { show(NodeHost.call { it.raiseSos() }) }, "Cancel SOS" to { show(NodeHost.call { it.cancelSos() }) },
             "Roll call" to { show(NodeHost.call { it.startRollcall() }) })
-        row("Service ON" to { NodeHost.startService(this) }, "Service OFF" to { NodeHost.stopService(this) })
+        row("Service ON" to { NodeHost.startService(this) }, "Service OFF" to { NodeHost.stopService(this) },
+            "Export trip log" to { exportTripLog() })
+        proof = TextView(this).apply { typeface = Typeface.MONOSPACE; textSize = 12f; setTextIsSelectable(true)
+            setBackgroundColor(Color.rgb(235, 242, 235)); setTextColor(Color.BLACK); setPadding(pad / 2, pad / 2, pad / 2, pad / 2) }
+        root.addView(proof)
         info = TextView(this).apply { typeface = Typeface.MONOSPACE; textSize = 13f; setTextIsSelectable(true) }
         root.addView(info)
         setContentView(ScrollView(this).apply { addView(root) })
@@ -76,6 +96,72 @@ class NodeCheckActivity : Activity() {
 
     private val refresher = object : Runnable { override fun run() { refresh(); ui.postDelayed(this, 1000) } }
 
+    /** Both append-only logs as JSON (format lostlink-triplog/1) → the Android share sheet. Read on the core thread. */
+    private fun exportTripLog() = NodeHost.handler.post {
+        val r = runCatching {
+            val json = LiveProof.tripLogJson(this, NodeHost.node).toString(2)
+            val dir = File(cacheDir, "triplogs").apply { mkdirs() }
+            File(dir, "lostlink-triplog-${SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())}.json").apply { writeText(json) }
+        }
+        ui.post {
+            r.onSuccess { f ->
+                val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", f)
+                val send = Intent(Intent.ACTION_SEND).setType("application/json").putExtra(Intent.EXTRA_STREAM, uri)
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                startActivity(Intent.createChooser(send, "Trip log"))
+                show("exported ${f.name} (${f.length()} B)")
+            }.onFailure { show("export failed: ${it.message}") }
+        }
+    }
+
+    private val clock = SimpleDateFormat("HH:mm:ss", Locale.US)
+    private fun ago(now: Long, t: Long) = "%.1fs".format((now - t) / 1000.0)
+
+    /** R2 live proof, rendered on the core thread. Values only from Android ([LiveProof]) or the node's logs. */
+    private fun proofText(): Pair<String, Boolean> {
+        val now = System.currentTimeMillis()
+        val r = LiveProof.radioJson(this)
+        val air = LiveProof.air
+        val btOn = air?.isEnabled ?: (android.bluetooth.BluetoothAdapter.getDefaultAdapter()?.isEnabled == true)
+        val n = NodeHost.node
+        val text = buildString {
+            append("LIVE PROOF (from Android + logs, since ${clock.format(Date(LiveProof.since))})\n")
+            append("airplane ${if (r.getBoolean("airplaneMode")) "ON" else "off"} · network: ${r.getString("activeNetwork")}\n")
+            val rx = r.opt("uidRxBytes"); val tx = r.opt("uidTxBytes")
+            append("this app's network bytes: rx ${if (rx is Number) rx else "n/a"} · tx ${if (tx is Number) tx else "n/a"}\n")
+            append("bluetooth ${if (btOn) "ON" else "OFF"} · listening ${if (air?.scanning == true) "yes" else "NO"} (scan starts ${r.getInt("scanStarts")})\n")
+            append("broadcasts: started ${r.getInt("advStarts")} · ok ${r.getInt("advOk")} · failed ${r.getInt("advFailed")} · skipped (BT off) ${r.getInt("advSkippedBluetoothOff")}\n")
+            append("frames heard ${r.getInt("framesHeard")} · opened (our group) ${r.getInt("framesOpened")}\n")
+            LiveProof.bluetoothChanges.takeLast(3).forEach { (t, on) -> append("  ${clock.format(Date(t))} bluetooth ${if (on) "ON" else "OFF"}\n") }
+            val g = n.group()
+            if (g != null) {
+                append("\nmember heard     seq   hop via   rssi\n")
+                LiveProof.lastByOrigin.entries.sortedBy { it.key }.forEach { (idx, h) ->
+                    if (idx == g.myIdx) return@forEach
+                    val link = LiveProof.linkByRelayer[h.relayer]
+                    append("#%-5d %-9s %-5d %-3d %-5s %s\n".format(idx, ago(now, h.atMs) + " ago", h.seq, h.hop,
+                        if (h.hop > 0) "#${h.relayer}" else "—",
+                        link?.let { "${it.rssi} dBm (${ago(now, it.atMs)})" } ?: "—"))
+                }
+                if (LiveProof.lastByOrigin.keys.none { it != g.myIdx }) append("(nothing heard from another member yet)\n")
+                // Event timeline straight from the append-only event log: each event, then its receipts with times.
+                val log = n.eventLog()
+                val acks = log.filter { it.type == PacketType.ACK }.map { it to Payloads.readAck(it.payload) }
+                val evs = log.filter { it.type != PacketType.ACK }.takeLast(5)
+                if (evs.isNotEmpty()) append("\nevents (newest last):\n")
+                evs.forEach { e ->
+                    val who = if (e.origin == g.myIdx) "me" else "#${e.origin}"
+                    append("${clock.format(Date(e.rxAt))} ${e.type} from $who seq ${e.eventSeq}${if (e.origin != g.myIdx) " hop ${e.hop}" else ""}\n")
+                    acks.filter { (_, a) -> a.eventOrigin == e.origin && a.eventSeq == e.eventSeq }.forEach { (rec, a) ->
+                        val ans = when (a.answer) { 0 -> "delivered"; 1 -> "here"; 2 -> "coming"; else -> "answer ${a.answer}" }
+                        append("   +%.1fs receipt #%d: %s\n".format((rec.rxAt - e.rxAt) / 1000.0, rec.origin, ans))
+                    }
+                }
+            }
+        }
+        return text to btOn
+    }
+
     /** Renders on the core thread, then posts the text to the UI thread: the screen never waits on PBKDF2. */
     private fun refresh() = NodeHost.handler.post {
         val text = runCatching { NodeHost.node.let { n ->
@@ -94,7 +180,8 @@ class NodeCheckActivity : Activity() {
                 append("\nalerts:\n"); n.alerts().takeLast(8).reversed().forEach { append("  $it\n") }
             }
         } }.getOrElse { "error: ${it.message}" }
-        ui.post { info.text = text }
+        val (p, btOn) = runCatching { proofText() }.getOrElse { "proof error: ${it.message}" to true }
+        ui.post { info.text = text; proof.text = p; banner.visibility = if (btOn) TextView.GONE else TextView.VISIBLE }
     }
 
     override fun onDestroy() { ui.removeCallbacks(refresher); super.onDestroy() }
