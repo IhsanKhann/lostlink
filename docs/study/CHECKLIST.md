@@ -53,7 +53,8 @@ Updated 2026-12-05 06:10. Status comes from the code in `apps/mobile/android`, t
 | A6 | SqliteStore: sightings + events saved | ⬜ CODE (W5) | Kill the app, reopen: roster rebuilt | Replay test (D8) + phone restart |
 | A7 | Heading: rotation-vector compass, declination | ⬜ CODE | Arrow points at the other phone outdoors | Screenshot / video |
 | A8 | Foreground service, 1 s tick, alert notifications | ✅ running | `dumpsys activity services` shows `isForeground=true` | P1 ✅ |
-| A9 | Survives screen off + battery saver | ⏳ **YOU: running now** | Unplug, lock, 10 min, replug | **P3/P6: broadcasts every second the whole time** |
+| A9 | Survives screen off + battery saver | 🟡 **broadcast PASS** (10 min 17 s, 608/608); listening not tested | Unplug, lock, 10 min, replug | P3 log in `evidence/` |
+| A11 | **Listening restarts after Bluetooth off/on, or when the service started with Bluetooth off (R3)** | ⬜ **CODE, top priority: bug found 06:20** | Start with Bluetooth off, turn on; `dumpsys bluetooth_manager` lists pk.lostlink.app as a scanner | Second phone's beacons appear after the toggle |
 | A10 | Permissions flow (Nearby devices, Location, Notifications, by Android version) | 🟡 test screen only | Fresh install on Android 12, 13, 14 | Screenshots of each prompt |
 
 ## D1 Door + L1 UI: TypeScript screens
