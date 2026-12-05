@@ -180,7 +180,8 @@ html[lang=ur] .ticks li::before{inset-block-start:.35em}
 @media (min-width:480px){.role-btns{grid-template-columns:1fr 1fr}}
 
 /* QR card and phone drawing */
-.hero-visual{display:flex;justify-content:center}
+.hero-visual{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:flex-start}
+.qr-small{inline-size:min(100%,220px);font-size:.9em}
 .qr-card{inline-size:min(100%,440px);background:#ffffff;color:#0a0a0a;border:var(--bw) solid var(--border);border-radius:28px;padding:clamp(16px,3vw,28px);box-shadow:var(--shadow);text-align:center}
 .qrbox{display:flex;justify-content:center}
 /* The QR is always black on white, whatever the theme, so every scanner reads it */

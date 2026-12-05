@@ -115,6 +115,7 @@ function renderHero() {
   $('cta-ios').hidden = mode !== 'ios';
   $('link-actions').hidden = mode === 'android';
   $('qr-card').hidden = mode === 'android';
+  $('qr-card-page').hidden = true;
   $('phone-art').hidden = mode !== 'android';
   document.body.dataset.mode = mode;
 
@@ -123,11 +124,21 @@ function renderHero() {
   toggle.textContent = mode === 'android' ? t('viewQr') : t('viewDownload');
 
   if (mode !== 'android') {
-    const url = pageUrl();
-    const box = $('qr');
-    try { box.replaceChildren(qrSvg(url, t('qrLabel'))); }
-    catch { box.replaceChildren(); } // URL longer than the encoder supports: the address below still shows
-    $('qr-url').textContent = url.replace(/^https?:\/\//, '');
+    // With a release, the main QR is the stable /download link (a 302 to the current APK, set by
+    // publish-apk.ps1): scanning it starts the download with no page to tap through. The page QR
+    // sits beside it for people who want the steps and checksums. Without a release, only the page.
+    const drawQr = (box, label, url, urlEl) => {
+      try { $(box).replaceChildren(qrSvg(url, label)); }
+      catch { $(box).replaceChildren(); } // URL longer than the encoder supports: the address still shows
+      $(urlEl).textContent = url.replace(/^https?:\/\//, '');
+    };
+    const page = pageUrl();
+    if (ready) {
+      drawQr('qr', t('qrDlLabel'), location.origin + '/download', 'qr-url');
+      drawQr('qr-page', t('qrLabel'), page, 'qr-page-url');
+    } else drawQr('qr', t('qrLabel'), page, 'qr-url');
+    $('qr-card').querySelector('.qr-cap').textContent = ready ? t('qrDlCaption') : t('qrCaption');
+    $('qr-card-page').hidden = !ready;
     $('no-release-other').hidden = ready;
     $('copy-link-text').textContent = state.linkCopied ? t('linkCopied') : t('copyLink');
     return;

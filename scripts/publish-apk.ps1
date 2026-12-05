@@ -58,7 +58,14 @@ $release = [ordered]@{
 $json = $release | ConvertTo-Json -Depth 5
 [System.IO.File]::WriteAllText((Join-Path $dest 'release.json'), $json, (New-Object System.Text.UTF8Encoding $false))
 
+# The stable short link /download is a 302 to the current APK; point it at this file, never an old one.
+$vj = Join-Path $repo 'apps/site/vercel.json'
+$vtext = [System.IO.File]::ReadAllText($vj)
+$vnew = [regex]::Replace($vtext, '"/downloads/lostlink-[^"]*\.apk"', '"/downloads/' + $name + '"')
+if ($vnew -notmatch [regex]::Escape('"/downloads/' + $name + '"')) { throw 'vercel.json has no /download redirect to update' }
+[System.IO.File]::WriteAllText($vj, $vnew, (New-Object System.Text.UTF8Encoding $false))
+
 Write-Host "Published $name ($('{0:N2}' -f ($item.Length / 1MB)) MB)"
 Write-Host "SHA-256 $sha"
 Write-Host "Signing certificate SHA-256 $certSha"
-Write-Host 'Next: commit apps/site/downloads, then deploy apps/site (vercel deploy --prod from apps/site).'
+Write-Host 'Next: commit apps/site/downloads and apps/site/vercel.json, then deploy apps/site (vercel deploy --prod from apps/site).'
