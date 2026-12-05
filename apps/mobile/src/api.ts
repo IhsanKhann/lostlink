@@ -28,6 +28,7 @@ export const api = {
     stop: () => done(() => b().stopService()),
     batterySettings: () => done(() => b().openBatterySettings()),
     shareApp: () => safe(() => b().shareApp()),
+    pinShortcut: () => safe(() => b().pinShortcut()),
   },
   group: {
     templates: async (): Promise<TemplateDto[]> => (await b().templates()).templates,

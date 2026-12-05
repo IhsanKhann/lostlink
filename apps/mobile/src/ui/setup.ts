@@ -10,7 +10,7 @@ import { S, SIMULATED, TPLS, errText, esc, go, num, on, render, screen, toast, t
 import { chev } from './core.ts';
 import { sbar, topBar } from './parts.ts';
 import { savePrefs, refresh, refreshPermissions } from './boot.ts';
-import { inviteGroup, loadSaved, offAirThen } from './flow.ts';
+import { inviteGroup, loadSaved, offAirThen, pinOfferDue } from './flow.ts';
 
 const themeTiles = (): string => ([['light', icon('sun'), t('day')], ['dark', icon('moon'), t('night')], ['sun', icon('contrast'), t('sun')]] as const)
   .map(([k, ic, lb]) => `<button class="tile ${ui.theme === k ? 'on' : ''}" style="align-items:center" data-on="theme" data-arg="${k}"><span style="font-size:1.4rem">${ic}</span><b>${lb}</b></button>`).join('');
@@ -47,7 +47,7 @@ on('allow', async () => {
   await api.device.start();
   ui.onboarded = true; savePrefs();
   await refreshPermissions();
-  go(ui.guided ? 'groups' : 'guide');
+  go(pinOfferDue() ? 'homeicon' : ui.guided ? 'groups' : 'guide');
 });
 
 screen('templates', { html: () => `${sbar()}${topBar(t('whatFor'), S.group ? 'settings' : 'groups')}
@@ -162,7 +162,7 @@ async function doJoin(): Promise<void> {
   ui.joinedAt = Date.now(); ui.invite = ''; ui.code = '';
   await api.device.start();
   await refresh(); await loadSaved();
-  go('map');
+  go('people');
 }
 
 void SIMULATED;

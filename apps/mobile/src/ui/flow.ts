@@ -10,7 +10,7 @@ import { t } from '../i18n.ts';
 import { TEMPLATE_LOOK } from '../present.ts';
 import { qrSvg } from '../qr.ts';
 import { icon } from './icons.ts';
-import { S, counts, chev, esc, failToast, go, num, on, render, roster, screen, sized, toast, ui } from './core.ts';
+import { S, SIMULATED, counts, chev, esc, failToast, go, num, on, render, roster, screen, sized, toast, ui } from './core.ts';
 import { sbar, stPill, topBar } from './parts.ts';
 import { refresh, savePrefs } from './boot.ts';
 
@@ -64,7 +64,7 @@ export async function route(): Promise<string> {
   ui.startupLine = 'stRestore'; render();
   await loadSaved();
   if (b.ok && !b.value.shelfOk) { ui.startupProblem = true; return 'startup'; }
-  if (S.group) return 'map';
+  if (S.group) return 'people';   // group home: the roster, "is everyone here?"
   if (b.ok && b.value.savedCount > 0) return 'groups';
   return ui.onboarded ? 'groups' : 'welcome';
 }
@@ -117,12 +117,12 @@ on('typeCode', () => { go('join'); document.getElementById('jcode')?.focus(); })
 /** Only one group is on the air: opening another one switches, and says so first. */
 on('openGroup', async (id) => {
   const g = ui.saved.find((x) => x.id === id); if (!g) return;
-  if (g.active && S.group) { go('map'); return; }
+  if (g.active && S.group) { go('people'); return; }
   const open = async () => {
     ui.switching = true;
     const r = await api.groups.open(id);
     if (!r.ok) { ui.switching = false; failToast(r); return; }
-    await api.device.start(); await refresh(); ui.switching = false; await loadSaved(); go('map');
+    await api.device.start(); await refresh(); ui.switching = false; await loadSaved(); go('people');
   };
   if (S.group) confirmThen(t('switchWarn', { group: esc(S.group.name) }), t('switchYes'), open); else await open();
 });
@@ -210,6 +210,23 @@ screen('guide', { html: () => {
 on('guideNext', () => { ui.guideStep++; render(); });
 on('guideDone', () => { ui.guided = true; ui.guideStep = 0; savePrefs(); go('groups'); });
 
+// ---------------------------------------------------------------- home-screen icon (sideloaded apps get none)
+
+/** Offered once after Start, on a phone only; Android asks "Add to Home screen?" itself, nothing is added without a tap. */
+export const pinOfferDue = (): boolean => !SIMULATED && !ui.pinOffered && !ui.pinUnsupported;
+const afterPin = (): void => { ui.pinOffered = true; savePrefs(); go(ui.guided ? 'groups' : 'guide'); };
+screen('homeicon', { html: () => `${sbar()}<div class="body" style="display:flex;flex-direction:column;text-align:center">
+  <div style="flex:1;display:grid;place-items:center"><div><div>${icon('home', 72)}</div><div class="h1" style="margin:12px 0 6px">${t('pinH')}</div><p class="muted">${t('pinD')}</p></div></div>
+  <button class="btn primary big" data-on="pinAsk">${icon('plus')} ${t('pinAdd')}</button>
+  <button class="btn ghost" style="margin-top:10px" data-on="pinLater">${t('notNow')}</button></div>` });
+on('pinAsk', async () => {
+  const r = await api.device.pinShortcut();
+  if (r.ok && !r.value.supported) { ui.pinUnsupported = true; toast(t('pinNo')); }
+  else if (!r.ok) failToast(r);
+  if (ui.screen === 'homeicon') afterPin(); else savePrefs();
+});
+on('pinLater', afterPin);
+
 // ---------------------------------------------------------------- what this app cannot do
 
 screen('limits', { html: () => `${sbar()}${topBar(t('limitsH'), 'settings')}
@@ -218,7 +235,7 @@ screen('limits', { html: () => `${sbar()}${topBar(t('limitsH'), 'settings')}
 
 // ---------------------------------------------------------------- Android back button and lostlink:// links (native only)
 
-const HOME = new Set(['map', 'groups', 'welcome', 'startup']);
+const HOME = new Set(['map', 'people', 'groups', 'welcome', 'startup']);
 export function onBack(): void {
   if (ui.overlays.length) { ui.overlays.shift(); render(); return; }
   if (ui.modal) { ui.modal = null; ui.confirm = null; render(); return; }

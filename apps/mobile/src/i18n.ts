@@ -5,6 +5,7 @@
 export type Lang = 'en' | 'ro' | 'ur';
 
 const en = {
+  pinH: 'Put LOSTLINK on your home screen', pinD: 'Apps sent by Quick Share get no icon. Add one so you can find LOSTLINK fast in an emergency.', pinBtn: 'Add LOSTLINK to your home screen', pinNo: 'This phone cannot add it. Find LOSTLINK in your app list.', notNow: 'Not now', pinAdd: 'Add to home screen',
   stStarting: 'Starting Bluetooth…', stPerms: 'Checking permissions…', stRestore: 'Restoring your groups…',
   stShelfBad: 'Your saved groups could not be read on this phone. They are not deleted. You can still join or create a group.', auto: 'Auto',
   why: 'Why these permissions?', next: 'Next', skip: 'Skip', done: 'Done', stay: 'Stay', closeApp: 'Close app', exitH: 'Close LOSTLINK?',
@@ -146,6 +147,7 @@ export type Key = keyof typeof en;
 type Catalogue = Record<Key, string>;
 
 const ro: Catalogue = {
+  pinH: 'LOSTLINK home screen par rakhein', pinD: 'Quick Share se aayi apps ka icon nahi banta. Icon lagayein taake emergency mein jaldi milay.', pinBtn: 'LOSTLINK home screen par lagayein', pinNo: 'Yeh phone icon nahi laga sakta. Apps ki list mein LOSTLINK dhoondein.', notNow: 'Abhi nahi', pinAdd: 'Home screen par lagayein',
   stStarting: 'Bluetooth shuru ho raha…', stPerms: 'Ijazatein check ho rahi…', stRestore: 'Aap ke groups wapas aa rahe…',
   stShelfBad: 'Is phone par aap ke mehfooz groups parhe nahi ja sake. Woh mitaye nahi gaye. Aap phir bhi group join ya bana sakte hain.',
   auto: 'Auto', why: 'Yeh ijazatein kyun?', next: 'Aage', skip: 'Chhorein', done: 'Ho gaya', stay: 'Rukein', closeApp: 'App band karein',
@@ -272,6 +274,7 @@ const ro: Catalogue = {
 };
 
 const ur: Catalogue = {
+  pinH: 'لاسٹ لنک ہوم اسکرین پر رکھیں', pinD: 'کوئیک شیئر سے آئی ایپس کا آئیکن نہیں بنتا۔ آئیکن لگائیں تاکہ ایمرجنسی میں جلدی ملے۔', pinBtn: 'لاسٹ لنک ہوم اسکرین پر لگائیں', pinNo: 'یہ فون آئیکن نہیں لگا سکتا۔ ایپس کی فہرست میں لاسٹ لنک ڈھونڈیں۔', notNow: 'ابھی نہیں', pinAdd: 'ہوم اسکرین پر لگائیں',
   stStarting: 'بلوٹوتھ شروع ہو رہا ہے…', stPerms: 'اجازتیں دیکھی جا رہی ہیں…', stRestore: 'آپ کے گروپ واپس آ رہے ہیں…',
   stShelfBad: 'اس فون پر آپ کے محفوظ گروپ پڑھے نہیں جا سکے۔ وہ مٹائے نہیں گئے۔ آپ پھر بھی گروپ میں شامل ہو سکتے ہیں یا بنا سکتے ہیں۔',
   auto: 'خودکار', why: 'یہ اجازتیں کیوں؟', next: 'آگے', skip: 'چھوڑیں', done: 'ہو گیا', stay: 'رکیں', closeApp: 'ایپ بند کریں',

@@ -28,6 +28,7 @@ screen('settings', { live: true, tab: 'settings', html: () => {
     <div class="row" style="margin-top:8px"><b class="sp">${t('language')}</b><div class="seg">${([['ur', 'اردو'], ['en', 'EN'], ['ro', 'Roman']] as const).map(([k, lb]) => `<button class="${ui.lang === k ? 'on' : ''}" data-on="lang" data-arg="${k}">${lb}</button>`).join('')}</div></div></div>
    ${row(icon('share'), t('giveApp'), 'data-go="shareapp"', t('quickShareLine'))}
    ${g ? row(icon('plus'), t('invitePeople'), 'data-on="openInvite"') + row(icon('template'), t('tplRow', { name: look.ic + ' ' + L(look.name) }), 'data-go="tpldetail"') + row(icon('radio'), t('meshRow'), 'data-go="mesh"') : ''}
+   ${SIMULATED || ui.pinUnsupported ? '' : row(icon('home'), t('pinBtn'), 'data-on="pinAsk"')}
    ${row(icon('people'), t('myGroups'), 'data-go="groups"')}
    ${row(icon('question'), t('legendH'), 'data-on="legend"')}
    ${row(icon('info'), t('limitsH'), 'data-go="limits"')}

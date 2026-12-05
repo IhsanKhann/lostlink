@@ -9,15 +9,16 @@ import { S, SCREENS, applyLook, go, nameOf, render, renderLive, setState, setTem
 const PREFS = 'lostlink.prefs';
 
 export function savePrefs(): void {
-  localStorage.setItem(PREFS, JSON.stringify({ theme: ui.theme, lang: ui.lang, size: ui.size, onboarded: ui.onboarded, myName: ui.myName, guided: ui.guided }));
+  localStorage.setItem(PREFS, JSON.stringify({ theme: ui.theme, lang: ui.lang, size: ui.size, onboarded: ui.onboarded, myName: ui.myName, guided: ui.guided, pinOffered: ui.pinOffered, pinUnsupported: ui.pinUnsupported }));
 }
 function loadPrefs(): void {
   try {
-    const p = JSON.parse(localStorage.getItem(PREFS) ?? '{}') as Partial<{ theme: Theme; lang: Lang; size: 'normal' | 'large'; onboarded: boolean; myName: string; guided: boolean }>;
+    const p = JSON.parse(localStorage.getItem(PREFS) ?? '{}') as Partial<{ theme: Theme; lang: Lang; size: 'normal' | 'large'; onboarded: boolean; myName: string; guided: boolean; pinOffered: boolean; pinUnsupported: boolean }>;
     if (p.theme) ui.theme = p.theme; if (p.size) ui.size = p.size;
     // First run: the phone's own language (Urdu phones open in Urdu); the dropdown on Welcome changes it.
     ui.lang = p.lang ?? (/^ur\b/i.test(navigator.language) ? 'ur' : 'en');
     ui.onboarded = !!p.onboarded; ui.myName = p.myName ?? ''; ui.guided = !!p.guided;
+    ui.pinOffered = !!p.pinOffered; ui.pinUnsupported = !!p.pinUnsupported;
   } catch { /* first run */ }
   setLangCode(ui.lang);
 }

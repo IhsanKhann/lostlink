@@ -227,6 +227,7 @@ export function demoBridge(opts: { now?: () => number; autoTick?: boolean } = {}
     stopService: async () => ({ ok: true }),
     openBatterySettings: async () => ({ ok: true }),
     shareApp: async () => no('NOT_ON_PHONE'),
+    pinShortcut: async () => ok({ supported: false, asked: false }),   // a browser has no launcher
     templates: async () => ({ templates: DEMO_TEMPLATES }),
 
     createGroup: async ({ name, template, myName, spokenJoin }) => {

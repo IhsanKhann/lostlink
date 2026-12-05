@@ -33,6 +33,7 @@ export const ui = {
   // flow: startup, My groups, invite, guide
   saved: [] as SavedGroupDto[], startupLine: 'stStarting' as Key, startupProblem: false, switching: false, creating: false,
   inviteTab: 'join' as 'app' | 'join', guideStep: 0, guided: false, joinedAt: 0,
+  pinOffered: false, pinUnsupported: false,
   confirm: null as null | { text: string; yes: string; danger: boolean },
 };
 
