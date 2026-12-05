@@ -16,7 +16,7 @@ Owner: Ihsan (tester). Started 2026-12-05. **Only real measurements go in this f
 | Label | Owner | Brand + model | Android version | RAM | Free storage | Bluetooth version (if shown) |
 |---|---|---|---|---|---|---|
 | A | Ihsan | Motorola edge (2021) (berlna) | 12 (API 31) | ≈ 6 GB (5.49 GB reported) | 196 GB of 221 GB | not shown by dumpsys |
-| B | | | | | | |
+| B | (Xiaomi) | Xiaomi Mi Note 10 Lite (toco) | 12 (API 31) | not read | not read | not read |
 | C | | | | | | |
 | D | | | | | | |
 
@@ -82,7 +82,7 @@ The APK has three icons. **Never run "LL BLE test" and "LL node check" at the sa
 
 | ID | App | Test | How | Pass means | Result |
 |---|---|---|---|---|---|
-| P0 | LL BLE test | Raw radio, A sees B | Start on 2 phones, 1 m apart | Each lists the other; **Ok** count rises; no ADV_FAIL | **2026-12-05 05:37, phone A alone:** broadcast works. 23 of 23 `onAdvertisingSetStarted … status=0`, 0 failures, one restart per second (Android BtGatt log). Scan started (low latency, window = interval, LE 1M + Coded PHY configured). Nothing heard yet: no second phone. **A sees B: not done** |
+| P0 | LL BLE test | Raw radio, A sees B | Start on 2 phones, 1 m apart | Each lists the other; **Ok** count rises; no ADV_FAIL | **PASS, 2026-12-05 ~05:48, both directions, phones close together.** Motorola (#5): 95 of 95 broadcast starts status 0. Xiaomi (#198): 16 of 16 status 0. Xiaomi heard #5 on 16 of 16 consecutive beacons (seq 44120 to 44135, no gaps), first one 0.2 s after scan start, hop 0, verdict Ok, RSSI −46 to −42 dBm. Motorola showed #198 at RSSI −50 dBm, verdict Ok (read off its screen). The broadcast address changes on every restart (random address), so there is no stable device address on air. Xiaomi needed "Install via USB" plus an on-screen confirm. **Not yet in airplane mode** |
 | P1 | LL node check | Create and join (H1) | A: type a name, **Create**, read the spoken code. B: type the code, **Join**. Wait 1–5 s for the key | Both rosters show 2 members, status **OK** | |
 | P2 | LL node check | Relay A to B to C | B in the middle. Move C away until it stops hearing A directly (T3 range tells you how far) | C shows A with **2 hops via B**; turn B off and A goes STALE on C | |
 | P3 | LL node check | Separation alert, screen off | A and B in the group. Lock B. Walk A away more than the range, wait over 3 min (template "event") | B gets an **"Out of range"** notification while locked | |
