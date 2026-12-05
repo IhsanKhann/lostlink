@@ -76,12 +76,17 @@ Place: ______ Time: ______ Phones A/B: ______
 
 ---
 
-## Later phases (need the test APK from the code session)
+## App tests (APK from the code session)
 
-| ID | Test | Pass means |
-|---|---|---|
-| P1 | A sees B in the LOSTLINK test app | B lists A's origin with an RSSI, verdict Ok |
-| P2 | Relay: C out of A's range (from T3), B in the middle | C shows A with hop 1, via B; **turn B off and A disappears from C** |
-| P3 | Screen off 10 min, phone in pocket | Packets still sent and received (logcat `LostLink` lines) |
-| P4 | Each brand's battery saver | Note which phones stop after how long |
-| P5 | Demo rehearsal: airplane mode, SIMs out | Android data usage for LOSTLINK = 0 B; APK size; battery % per hour |
+The APK has three icons. **Never run "LL BLE test" and "LL node check" at the same time on one phone:** they fight over the Bluetooth broadcaster. "LOSTLINK" is the empty UI shell for now. The group is forgotten if the app is killed (saving comes later).
+
+| ID | App | Test | How | Pass means | Result |
+|---|---|---|---|---|---|
+| P0 | LL BLE test | Raw radio, A sees B | Start on 2 phones, 1 m apart | Each lists the other; **Ok** count rises; no ADV_FAIL | |
+| P1 | LL node check | Create and join (H1) | A: type a name, **Create**, read the spoken code. B: type the code, **Join**. Wait 1–5 s for the key | Both rosters show 2 members, status **OK** | |
+| P2 | LL node check | Relay A to B to C | B in the middle. Move C away until it stops hearing A directly (T3 range tells you how far) | C shows A with **2 hops via B**; turn B off and A goes STALE on C | |
+| P3 | LL node check | Separation alert, screen off | A and B in the group. Lock B. Walk A away more than the range, wait over 3 min (template "event") | B gets an **"Out of range"** notification while locked | |
+| P4 | LL node check | SOS + roll call | A taps SOS, then Cancel. A taps Roll call | B gets an SOS notification, then the cancel; roll call shows each member's state | |
+| P5 | LL node check | Position, outdoors | Outdoors, airplane mode, wait for a fix | Distance and compass shown; indoors it says **nofix**, never a made-up position | |
+| P6 | both | Battery savers | Leave each phone locked 15 min | Note which brands stop broadcasting and after how long | |
+| P7 | final | Demo rehearsal | Airplane mode, SIMs out | Android data usage for the app = 0 B; APK size; battery % per hour | |
