@@ -75,6 +75,7 @@ const androidMajor = (v) => String(v).replace(/(\.0)+$/, '');
 
 const releaseReady = () => Boolean(state.release && state.release.file && state.release.sha256);
 const pageUrl = () => location.origin + location.pathname;
+const dlUrl = () => location.origin + '/download';
 const apkHref = () => `downloads/${encodeURIComponent(state.release.file)}`;
 function dlLabel() {
   const r = state.release;
@@ -115,7 +116,6 @@ function renderHero() {
   $('cta-ios').hidden = mode !== 'ios';
   $('link-actions').hidden = mode === 'android';
   $('qr-card').hidden = mode === 'android';
-  $('qr-card-page').hidden = true;
   $('phone-art').hidden = mode !== 'android';
   document.body.dataset.mode = mode;
 
@@ -124,21 +124,17 @@ function renderHero() {
   toggle.textContent = mode === 'android' ? t('viewQr') : t('viewDownload');
 
   if (mode !== 'android') {
-    // With a release, the main QR is the stable /download link (a 302 to the current APK, set by
-    // publish-apk.ps1): scanning it starts the download with no page to tap through. The page QR
-    // sits beside it for people who want the steps and checksums. Without a release, only the page.
-    const drawQr = (box, label, url, urlEl) => {
-      try { $(box).replaceChildren(qrSvg(url, label)); }
-      catch { $(box).replaceChildren(); } // URL longer than the encoder supports: the address still shows
-      $(urlEl).textContent = url.replace(/^https?:\/\//, '');
-    };
-    const page = pageUrl();
+    // One QR only: the stable /download link (a 302 to the current APK, set by publish-apk.ps1).
+    // Scanning it starts the download with no page to tap through. The plain link is printed under
+    // it for cameras that can't scan. With no release there is nothing to download, so no QR at all.
     if (ready) {
-      drawQr('qr', t('qrDlLabel'), location.origin + '/download', 'qr-url');
-      drawQr('qr-page', t('qrLabel'), page, 'qr-page-url');
-    } else drawQr('qr', t('qrLabel'), page, 'qr-url');
-    $('qr-card').querySelector('.qr-cap').textContent = ready ? t('qrDlCaption') : t('qrCaption');
-    $('qr-card-page').hidden = !ready;
+      const url = dlUrl();
+      try { $('qr').replaceChildren(qrSvg(url, t('qrDlLabel'))); }
+      catch { $('qr').replaceChildren(); } // URL longer than the encoder supports: the link still shows
+      $('qr-url').textContent = url.replace(/^https?:\/\//, '');
+      $('qr-card').querySelector('.qr-cap').textContent = t('qrDlCaption');
+    }
+    $('qr-card').hidden = !ready;
     $('no-release-other').hidden = ready;
     $('copy-link-text').textContent = state.linkCopied ? t('linkCopied') : t('copyLink');
     return;
@@ -267,7 +263,7 @@ document.addEventListener('click', async (e) => {
   else if (target.closest('#view-toggle')) { state.view = heroMode() === 'android' ? 'qr' : 'android'; render(); }
   else if (target.closest('#dl, #sticky-btn[download]')) { if (releaseReady()) { state.dlStarted = true; render(); } }
   else if (target.closest('#copy-link')) {
-    if (await copyText(pageUrl())) flash('linkCopied');
+    if (await copyText(releaseReady() ? dlUrl() : pageUrl())) flash('linkCopied');
     else { // no clipboard (plain http, old browser): select the address so the visitor can copy it
       const sel = getSelection(); const range = document.createRange();
       range.selectNodeContents($('qr-url')); sel.removeAllRanges(); sel.addRange(range);
