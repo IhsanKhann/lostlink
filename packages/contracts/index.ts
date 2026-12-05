@@ -24,6 +24,15 @@ export interface GroupDto {
   myIdx: number; leaderIdx: number; paused: boolean; sosActive: boolean; myName: string;
 }
 export interface InviteDto { qr: string; spokenCode: string | null }
+
+/** "My groups": one saved group (LostLinkPlugin.groupsList). Only one is on the air at a time: [active]. */
+export interface SavedGroupDto {
+  id: string; name: string; template: TemplateKey; templateKnown: boolean; expiresAt: number; lastOpenedAt: number;
+  myName: string; leaderIdx: number; iAmLeader: boolean; paused: boolean; active: boolean;
+}
+/** What the startup screen routes on: firstRun → Welcome, hasActive → Group home, savedCount > 0 → My groups.
+ *  shelfOk = false: saved groups exist but could not be read (key or file lost); say so, never show "no groups". */
+export interface BootDto { firstRun: boolean; hasActive: boolean; savedCount: number; shelfOk: boolean }
 export interface MeDto { latE7: number; lonE7: number; accuracyM: number; atMs: number }
 
 export interface MemberDto {
@@ -102,6 +111,11 @@ export interface LostLinkBridge {
   joinByQr(o: { uri: string; myName: string }): Promise<Result<true>>;
   joinByCode(o: { code: string; groupName: string; myName: string }): Promise<Result<true>>;
   leave(): Promise<{ ok: boolean }>;
+  bootState(): Promise<Result<BootDto>>;
+  groupsList(): Promise<Result<SavedGroupDto[]>>;
+  groupsOpen(o: { id: string }): Promise<Result<true>>;
+  groupsClose(): Promise<{ ok: boolean }>;
+  groupsForget(o: { id: string }): Promise<Result<true>>;
   pause(o: { on: boolean }): Promise<Result<true>>;
 
   raiseSos(): Promise<Result<number>>;

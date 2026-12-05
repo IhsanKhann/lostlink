@@ -245,6 +245,14 @@ export function demoBridge(opts: { now?: () => number; autoTick?: boolean } = {}
       invite = { qr: 'lostlink://join?v=1&demo', spokenCode: code.toLowerCase().trim() };
       return ok(true);
     },
+    // My groups in the demo: only the group in memory (the browser demo saves nothing). UI session may enrich this.
+    bootState: async () => ok({ firstRun: !group, hasActive: !!group, savedCount: group ? 1 : 0, shelfOk: true }),
+    groupsList: async () => ok(group ? [{ id: 'demo', name: group.name, template: group.template, templateKnown: group.templateKnown,
+      expiresAt: group.expiresAtMs, lastOpenedAt: now(), myName: group.myName, leaderIdx: group.leaderIdx,
+      iAmLeader: group.myIdx === group.leaderIdx, paused: group.paused, active: true }] : []),
+    groupsOpen: async ({ id }) => (group && id === 'demo' ? ok(true as const) : no('NO_SUCH_GROUP')),
+    groupsClose: async () => ({ ok: true }),
+    groupsForget: async () => no('ACTIVE_USE_LEAVE'),
     leave: async () => { group = null; invite = undefined; sims = []; events = []; alerts.length = 0; return { ok: true }; },
     pause: ({ on }) => need(() => { group!.paused = on; return ok(true as const); }),
 

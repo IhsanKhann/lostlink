@@ -8,6 +8,7 @@ import android.os.HandlerThread
 import android.util.Log
 import pk.lostlink.app.air.BleAir
 import pk.lostlink.app.air.GnssPositioner
+import pk.lostlink.core.domain.GroupShelf
 import pk.lostlink.core.services.Alert
 import pk.lostlink.core.services.LostLinkNode
 import java.security.SecureRandom
@@ -21,7 +22,9 @@ import java.util.concurrent.atomic.AtomicReference
  * (the node is not thread-safe by design: one writer, like a POS store transaction).
  * The foreground service drives [tick] and radio input; the Capacitor plugin and debug screen only call [call].
  *
- * Not yet: persistence (Keystore-wrapped key + SQLite logs) is W5. Until then a killed process forgets the group.
+ * Saved groups ("My groups", Gate 4.2): [shelf] is opened on the core thread at [init] and the active group is put back
+ * on the air before any other call runs, so a killed process comes back in its group. Logs are not saved: the roster
+ * refills from beacons within seconds.
  */
 object NodeHost {
     private val thread = HandlerThread("lostlink-core").also { it.start() }
@@ -47,6 +50,24 @@ object NodeHost {
         if (appContext != null) return
         appContext = context.applicationContext
         positioner = GnssPositioner(context.applicationContext)
+        val ctx = context.applicationContext
+        handler.post {   // first job on the core thread: every later call sees the restored group
+            val s = GroupShelf(System::currentTimeMillis, KeystoreShelfStore(ctx))
+            if (!s.loadedCleanly) Log.e(BleAir.TAG, "saved groups could not be read (key or file lost)")
+            shelf = s
+            s.active()?.let { rec -> Log.i(BleAir.TAG, "restore group: ${node.restore(rec)}") }
+        }
+    }
+
+    /** Saved groups. Null until [init] has run its first core-thread job. Core thread only. */
+    @Volatile var shelf: GroupShelf? = null
+        private set
+
+    /** Save the group on the air (counters, paused, leader learnt from INFO). Core thread. Never throws. */
+    fun saveActive() {
+        val s = shelf ?: return
+        val rec = node.record() ?: return
+        runCatching { s.put(rec, activate = true) }.onFailure { Log.e(BleAir.TAG, "save group failed: $it") }
     }
 
     fun startPositioning() = handler.post { runCatching { positioner?.start(thread.looper) }.onFailure { Log.w(BleAir.TAG, "GNSS start failed: $it") } }

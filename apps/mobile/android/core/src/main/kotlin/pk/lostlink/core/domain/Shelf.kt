@@ -58,7 +58,12 @@ class MemShelfStore : ShelfStore {
 
 /** The shelf rules. Every change is saved at once (power cuts: "degrade gracefully, never lose data"). */
 class GroupShelf(private val clock: () -> Long, private val store: ShelfStore) {
-    private val loaded = runCatching { store.load()?.let { ShelfCodec.decode(it) } }
+    private val raw = runCatching { store.load() }
+    private val loaded = raw.mapCatching { it?.let { b -> ShelfCodec.decode(b) } }
+
+    /** True once this phone has ever saved a group (a file exists, even if now empty or unreadable): not a first run. */
+    var everSaved: Boolean = raw.getOrNull() != null || raw.isFailure
+        private set
     private var st: ShelfState = loaded.getOrNull() ?: ShelfState(emptyList(), null)
 
     /** False when the saved bytes could not be read (corrupt file or a key the Keystore lost): say so, never pretend. */
@@ -98,7 +103,7 @@ class GroupShelf(private val clock: () -> Long, private val store: ShelfStore) {
         }
     }
 
-    private fun save() = store.save(ShelfCodec.encode(st))
+    private fun save() { store.save(ShelfCodec.encode(st)); everSaved = true }
 }
 
 /** Versioned binary form; no JSON library (Lean Machine: no extra dependency). */

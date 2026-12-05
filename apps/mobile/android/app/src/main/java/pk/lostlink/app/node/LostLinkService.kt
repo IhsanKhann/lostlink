@@ -73,6 +73,9 @@ class LostLinkService : Service() {
         return START_STICKY
     }
 
+    private var ticksSinceSave = 0
+    private val SAVE_EVERY_TICKS = 30   // ~30 s at the 1 s tick
+
     private val ticker = object : Runnable {
         override fun run() {
             if (!running) return
@@ -86,6 +89,7 @@ class LostLinkService : Service() {
                 alerts.drop(alertsSeen).forEach { a -> notifyAlert(a); NodeHost.alertListeners.forEach { l -> l(a) } }
                 alertsSeen = alerts.size
                 NodeHost.listeners.forEach { it() }
+                if (++ticksSinceSave >= SAVE_EVERY_TICKS) { ticksSinceSave = 0; NodeHost.saveActive() }   // counters + INFO learnt survive a kill
             } catch (t: Throwable) {
                 Log.e(BleAir.TAG, "tick failed", t)
             }

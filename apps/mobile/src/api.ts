@@ -4,7 +4,7 @@
  * a bridge crash becomes { ok: false, code: 'INTERNAL' } so a screen can always say something in plain words.
  */
 import type {
-  AlertDto, InviteDto, LostLinkBridge, Result, RollcallAnswer, StateDto, TemplateDto, TemplateKey, TrailPointDto,
+  AlertDto, BootDto, InviteDto, SavedGroupDto, LostLinkBridge, Result, RollcallAnswer, StateDto, TemplateDto, TemplateKey, TrailPointDto,
 } from '../../../packages/contracts/index.ts';
 
 let bridge: LostLinkBridge | null = null;
@@ -36,6 +36,17 @@ export const api = {
     joinByQr: (uri: string, myName: string) => safe(() => b().joinByQr({ uri, myName })),
     joinByCode: (code: string, groupName: string, myName: string) => safe(() => b().joinByCode({ code, groupName, myName })),
     leave: () => done(() => b().leave()),
+  },
+  /** "My groups": saved groups, most recently opened first; only one is on the air (active). */
+  groups: {
+    boot: (): Promise<Result<BootDto>> => safe(() => b().bootState()),
+    list: (): Promise<Result<SavedGroupDto[]>> => safe(() => b().groupsList()),
+    /** Put a saved group on the air; the one on the air now stays saved. */
+    open: (id: string) => safe(() => b().groupsOpen({ id })),
+    /** Off the air, still saved: call before Create/Join of another group. */
+    close: () => done(() => b().groupsClose()),
+    /** Delete a saved group that is not on the air (the active one is removed with group.leave). */
+    forget: (id: string) => safe(() => b().groupsForget({ id })),
   },
   share: {
     pause: () => safe(() => b().pause({ on: true })),

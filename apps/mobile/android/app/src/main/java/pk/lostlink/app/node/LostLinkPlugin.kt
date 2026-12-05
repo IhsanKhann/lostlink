@@ -70,17 +70,80 @@ class LostLinkPlugin : Plugin() {
 
     @PluginMethod fun createGroup(call: PluginCall) = guarded(call) {
         val tpl = Templates.byKey(call.getString("template") ?: "trip")
-        val r = NodeHost.call { it.createGroup(call.getString("name") ?: "", tpl, call.getString("myName") ?: "", call.getBoolean("spokenJoin") ?: false) }
+        val r = NodeHost.call { n -> n.createGroup(call.getString("name") ?: "", tpl, call.getString("myName") ?: "", call.getBoolean("spokenJoin") ?: false)
+            .also { if (it is Result.Ok) NodeHost.saveActive() } }
         reply(call, r) { JSObject().put("qr", it.qr).put("spokenCode", it.spokenCode) }
     }
     @PluginMethod fun joinByQr(call: PluginCall) = guarded(call) {
-        reply(call, NodeHost.call { it.joinByQr(call.getString("uri") ?: "", call.getString("myName") ?: "") }) { true }
+        reply(call, NodeHost.call { n -> n.joinByQr(call.getString("uri") ?: "", call.getString("myName") ?: "").also { if (it is Result.Ok) NodeHost.saveActive() } }) { true }
     }
     @PluginMethod fun joinByCode(call: PluginCall) = guarded(call) {
-        reply(call, NodeHost.call { it.joinByCode(call.getString("code") ?: "", call.getString("groupName") ?: "", call.getString("myName") ?: "") }) { true }
+        reply(call, NodeHost.call { n -> n.joinByCode(call.getString("code") ?: "", call.getString("groupName") ?: "", call.getString("myName") ?: "")
+            .also { if (it is Result.Ok) NodeHost.saveActive() } }) { true }
     }
-    @PluginMethod fun leave(call: PluginCall) = guarded(call) { NodeHost.call { it.leave() }; call.resolve(JSObject().put("ok", true)) }
-    @PluginMethod fun pause(call: PluginCall) = guarded(call) { reply(call, NodeHost.call { it.pause(call.getBoolean("on") ?: true) }) { true } }
+    /** Leave = forget: off the air AND off the shelf (key and record deleted from the disk). */
+    @PluginMethod fun leave(call: PluginCall) = guarded(call) {
+        NodeHost.call { n -> n.record()?.let { NodeHost.shelf?.forget(it.id) }; n.leave() }; call.resolve(JSObject().put("ok", true))
+    }
+    @PluginMethod fun pause(call: PluginCall) = guarded(call) {
+        reply(call, NodeHost.call { n -> n.pause(call.getBoolean("on") ?: true).also { if (it is Result.Ok) NodeHost.saveActive() } }) { true }
+    }
+
+    // ---- My groups (saved groups; only one on the air at a time)
+
+    /** What the startup screen needs to route: first run → Welcome, active → Group home, saved → My groups. */
+    @PluginMethod fun bootState(call: PluginCall) = guarded(call) {
+        call.resolve(NodeHost.call { n ->
+            val s = NodeHost.shelf
+            val list = s?.list().orEmpty()
+            JSObject().put("ok", true).put("value", JSObject()
+                .put("firstRun", s != null && s.loadedCleanly && list.isEmpty() && n.group() == null && !s.everSaved)
+                .put("hasActive", n.group() != null)
+                .put("savedCount", list.size)
+                .put("shelfOk", s?.loadedCleanly ?: false))
+        })
+    }
+
+    @PluginMethod fun groupsList(call: PluginCall) = guarded(call) {
+        call.resolve(NodeHost.call { n ->
+            val activeId = n.record()?.id
+            val arr = JSArray()
+            NodeHost.shelf?.list().orEmpty().forEach { r ->
+                arr.put(JSObject().put("id", r.id).put("name", r.name).put("template", Templates.byId(r.templateId).key)
+                    .put("templateKnown", r.templateKnown).put("expiresAt", r.expiresAtMs).put("lastOpenedAt", r.lastOpenedAt)
+                    .put("myName", r.myName).put("leaderIdx", r.leaderIdx).put("iAmLeader", r.myIdx == r.leaderIdx)
+                    .put("paused", r.paused).put("active", r.id == activeId))
+            }
+            JSObject().put("ok", true).put("value", arr)
+        })
+    }
+
+    /** Put a saved group on the air. The group on the air now is saved and taken off first (it stays on the shelf). */
+    @PluginMethod fun groupsOpen(call: PluginCall) = guarded(call) {
+        val id = call.getString("id") ?: ""
+        reply(call, NodeHost.call { n ->
+            val s = NodeHost.shelf ?: return@call Result.Refused("NOT_READY")
+            val rec = s.get(id) ?: return@call Result.Refused("NO_SUCH_GROUP")
+            if (n.record()?.id == id) return@call Result.Ok(n.group()!!)
+            n.record()?.let { s.put(it, activate = false) }
+            n.leave()
+            n.restore(rec).also { if (it is Result.Ok) NodeHost.saveActive() }
+        }) { true }
+    }
+
+    /** Take the group off the air but keep it on the shelf (before Create/Join of another group). */
+    @PluginMethod fun groupsClose(call: PluginCall) = guarded(call) {
+        NodeHost.call { n -> n.record()?.let { NodeHost.shelf?.put(it, activate = false) }; NodeHost.shelf?.deactivate(); n.leave() }
+        call.resolve(JSObject().put("ok", true))
+    }
+
+    /** Forget a saved group that is not on the air (the one on the air is forgotten with leave). */
+    @PluginMethod fun groupsForget(call: PluginCall) = guarded(call) {
+        val id = call.getString("id") ?: ""
+        reply(call, NodeHost.call { n ->
+            if (n.record()?.id == id) Result.Refused("ACTIVE_USE_LEAVE") else { NodeHost.shelf?.forget(id); Result.Ok(true) }
+        })
+    }
 
     // ---- events
 

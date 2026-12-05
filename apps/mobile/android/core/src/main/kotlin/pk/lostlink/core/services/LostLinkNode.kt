@@ -9,6 +9,7 @@ import pk.lostlink.core.domain.EventState
 import pk.lostlink.core.domain.Fix
 import pk.lostlink.core.domain.Geo
 import pk.lostlink.core.domain.GroupKeys
+import pk.lostlink.core.domain.GroupRecord
 import pk.lostlink.core.domain.JoinQr
 import pk.lostlink.core.domain.OpenResult
 import pk.lostlink.core.domain.Packet
@@ -176,6 +177,32 @@ class LostLinkNode(
 
     fun invite(): Invite? = g?.let {
         Invite(JoinQr(it.name, it.keys.secret, it.template.id, it.expiresAtMs / 60_000).encode(), it.spokenCode)
+    }
+
+    // ---------------------------------------------------------------- saved groups (Gate 4.2, "My groups")
+
+    /** The current group as a shelf record (secret included: the shelf adapter seals it), or null when in no group. */
+    fun record(): GroupRecord? = g?.let {
+        GroupRecord(GroupRecord.idFor(it.keys.secret), it.name, it.keys.secret.copyOf(), it.template.id, it.templateKnown,
+            it.expiresAtMs, it.myIdx, it.leaderIdx, it.myName, it.spokenCode, it.canInvite, paused,
+            beaconSeq, eventSeq, mySos, lastOpenedAt = 0)
+    }
+
+    /**
+     * Put a saved group back on the air after a restart or a switch. Counters jump ahead by [GroupRecord.SEQ_RESUME_GAP]
+     * so the others take our packets as new (freshness is seq-based). Logs start empty: the roster refills from
+     * beacons within seconds, and nothing heard before is shown as if it were live.
+     */
+    fun restore(rec: GroupRecord): Result<GroupView> {
+        if (g != null) return Result.Refused("ALREADY_IN_GROUP")
+        if (rec.expiresAtMs <= clock()) return Result.Refused("EXPIRED")
+        g = Group(rec.name, GroupKeys.fromSecret(rec.secret), Templates.byId(rec.templateId), rec.templateKnown, rec.expiresAtMs,
+            rec.myIdx, rec.leaderIdx, rec.myName, rec.spokenCode, rec.canInvite)
+        tickNo = 0; lastSent.clear()
+        beaconSeq = (rec.beaconSeq + GroupRecord.SEQ_RESUME_GAP) and 0xFFFF
+        eventSeq = (rec.eventSeq + GroupRecord.SEQ_RESUME_GAP) and 0xFFFF
+        paused = rec.paused; mySos = rec.mySos
+        return Result.Ok(group()!!)
     }
 
     fun group(): GroupView? = g?.let { GroupView(it.name, it.template, it.templateKnown, it.expiresAtMs, it.myIdx, it.leaderIdx, paused, it.myName) }
