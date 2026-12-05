@@ -172,7 +172,7 @@ class LostLinkNode(
     fun leave() {
         g = null; paused = false; mySos = null
         sightingLog.clear(); eventLog.clear(); alertLog.clear(); state.clear(); events = EventState()
-        lastSent.clear(); outAlerted.clear(); farAlerted.clear()
+        lastSent.clear(); outAlerted.clear(); farAlerted.clear(); deafSpans.clear()
     }
 
     private fun resetCounters() {
@@ -183,6 +183,36 @@ class LostLinkNode(
     // ---------------------------------------------------------------- sharing
 
     fun pause(on: Boolean): Result<Unit> { g ?: return Result.Refused("NO_GROUP"); paused = on; return Result.Ok(Unit) }
+
+    // ---------------------------------------------------------------- my own radio (field test R8)
+
+    private var deafSince: Long? = null
+    private val deafSpans = ArrayList<LongArray>()   // [from, to) spans when THIS phone could not hear
+
+    /**
+     * The radio adapter says whether THIS phone can hear right now (Bluetooth on and a scan running).
+     * Silence caused by our own deafness is not the others' separation (R8): while deaf no OutOfRange is raised,
+     * and deaf time never counts toward anyone's silence window, also after hearing resumes.
+     */
+    fun setListening(on: Boolean) {
+        val now = clock()
+        val since = deafSince
+        if (!on && since == null) deafSince = now
+        else if (on && since != null) {
+            deafSpans += longArrayOf(since, now); deafSince = null
+            while (deafSpans.size > 64) deafSpans.removeAt(0)
+        }
+    }
+
+    fun listening(): Boolean = deafSince == null
+
+    /** How long [since]..[now] was spent able to hear: wall time minus every deaf span inside it. */
+    private fun silenceMs(since: Long, now: Long): Long {
+        fun overlap(a: Long, b: Long) = (minOf(b, now) - maxOf(a, since)).coerceAtLeast(0)
+        var deaf = deafSpans.sumOf { overlap(it[0], it[1]) }
+        deafSince?.let { deaf += overlap(it, now) }
+        return (now - since - deaf).coerceAtLeast(0)
+    }
 
     // ---------------------------------------------------------------- events (J8–J10)
 
@@ -388,7 +418,8 @@ class LostLinkNode(
         val me = myFix()
         for (m in roster()) {
             if (m.status == Status.LOST) {
-                if (outAlerted.add(m.idx)) alertLog += Alert.OutOfRange(m.idx, m.lastFix, m.viaIdx, m.lastNewSeqAt, now)
+                // R8: never blame others while WE cannot hear
+                if (deafSince == null && outAlerted.add(m.idx)) alertLog += Alert.OutOfRange(m.idx, m.lastFix, m.viaIdx, m.lastNewSeqAt, now)
             } else if (m.status == Status.OK) outAlerted.remove(m.idx)
             val d = if (me != null && m.lastFix != null && m.status != Status.PAUSED) Geo.distanceM(me, m.lastFix) else null
             if (grp.template.radiusM > 0 && d != null && d > grp.template.radiusM) {
@@ -419,7 +450,7 @@ class LostLinkNode(
                 val s = c.sighting
                 val b = Payloads.readBeacon(s.payload)
                 val pausedNow = b.flags and Payloads.FLAG_PAUSED != 0
-                val age = now - c.newSeqAt
+                val age = silenceMs(c.newSeqAt, now)   // R8: our own deaf time is not their silence
                 val status = when {
                     pausedNow -> Status.PAUSED
                     age <= OK_WINDOW_MS -> Status.OK

@@ -89,6 +89,25 @@ class MeshJourneysTest {
         assertEquals(a.node.roster(), a.node.rebuildRoster())
     }
 
+    @Test fun `R8 deaf is not separation - no alert while my Bluetooth is off, and deaf time does not count`() {
+        val air = SimAir()
+        air.group(Templates.EVENT, "A", "B"); air.all("A", "B"); air.warmUp("A", "B")
+        val a = air["A"]; val b = air["B"]
+        val sepS = Templates.EVENT.separationMin * 60
+        // A's Bluetooth goes off (airplane mode): A hears nothing, B is still right there.
+        a.node.setListening(false); air.isolate("A")
+        air.step(sepS * 2)
+        assertFalse(a.node.listening())
+        assertTrue(a.node.alerts().none { it is Alert.OutOfRange }, "silence from my own deafness is not B walking off")
+        assertEquals(Status.OK, a.member(b).status, "B's silence clock is frozen while A is deaf")
+        // Bluetooth back on, but B really is gone now: the full window must run on LISTENING time before any alert.
+        a.node.setListening(true)
+        air.step(sepS - 10)
+        assertTrue(a.node.alerts().none { it is Alert.OutOfRange }, "deaf time was not counted toward B's window")
+        air.step(15)
+        assertEquals(1, a.node.alerts().filterIsInstance<Alert.OutOfRange>().count { it.idx == b.idx })
+    }
+
     @Test fun `J7 paused is not lost - paused member shows PAUSED, never an out-of-range alert`() {
         val air = SimAir()
         air.group(Templates.EVENT, "A", "B", "C"); air.all("A", "B", "C"); air.warmUp("A", "B", "C")

@@ -78,6 +78,7 @@ class LostLinkService : Service() {
             if (!running) return
             try {
                 air?.keepListening()                                  // R3 safety net (rate-limited)
+                air?.let { NodeHost.node.setListening(it.isEnabled && it.scanning) }   // R8: our deafness is not their separation
                 val bytes = NodeHost.node.tick()
                 if (bytes != null) air?.advertise(bytes)
                 val alerts = NodeHost.node.alerts()
@@ -128,14 +129,19 @@ class LostLinkService : Service() {
             .setOnlyAlertOnce(true).setOngoing(true).setContentIntent(openApp()).build()
 
     /** Text here is a stop-gap until the UI catalogues (ur / en / roman-ur) reach the service in W5. */
+    /** R8: the member's name as they set it (NAME packet), "Member #n" only until it has been heard. Core thread. */
+    private fun who(idx: Int): String =
+        runCatching { NodeHost.node.roster().firstOrNull { it.idx == idx }?.name }.getOrNull()?.takeIf { it.isNotBlank() } ?: "Member #$idx"
+
     private fun notifyAlert(a: Alert) {
         val (title, text) = when (a) {
-            is Alert.OutOfRange -> "Out of range" to "Member #${a.idx} not heard for a while — last known position kept"
-            is Alert.SosIn -> "SOS" to "Member #${a.origin} needs help"
-            is Alert.SosCancelled -> "SOS cancelled" to "Member #${a.origin} cancelled the SOS"
-            is Alert.FarFromGroup -> "Far from the group" to "Member #${a.idx} is ${a.distanceM.toInt()} m away"
+            is Alert.OutOfRange -> "Out of range" to "${who(a.idx)} not heard for a while — " +
+                if (a.lastFix != null) "last known position kept" else "no position received"   // R8: never claim a position we never had
+            is Alert.SosIn -> "SOS" to "${who(a.origin)} needs help"
+            is Alert.SosCancelled -> "SOS cancelled" to "${who(a.origin)} cancelled the SOS"
+            is Alert.FarFromGroup -> "Far from the group" to "${who(a.idx)} is ${a.distanceM.toInt()} m away"
             is Alert.ActionIn -> if (a.priority == pk.lostlink.core.domain.Priority.INFO) return
-                else "Group message" to "Action ${a.actionId} from #${a.origin}"
+                else "Group message" to "Action ${a.actionId} from ${who(a.origin)}"
             is Alert.IndexChanged -> return
         }
         val nm = getSystemService(NotificationManager::class.java)
