@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: the field-test screens. Release builds (judges, the download page) have one launcher icon. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- FIELD TEST ONLY: BLE radio test screen (separate launcher icon). Debug builds only (this manifest is not in release). -->
+        <activity
+            android:name=".bletest.BleTestActivity"
+            android:label="LL BLE test"
+            android:theme="@style/AppTheme"
+            android:screenOrientation="portrait"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- FIELD TEST ONLY: the real node + service with a spoken-code join (wave 2 "A sees B"). Debug builds only (this manifest is not in release). -->
+        <activity
+            android:name=".bletest.NodeCheckActivity"
+            android:label="LL node check"
+            android:theme="@style/AppTheme"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

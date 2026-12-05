@@ -24,31 +24,6 @@
 
         </activity>
 
-        <!-- FIELD TEST ONLY: BLE radio test screen (separate launcher icon). Remove before release. -->
-        <activity
-            android:name=".bletest.BleTestActivity"
-            android:label="LL BLE test"
-            android:theme="@style/AppTheme"
-            android:screenOrientation="portrait"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
-        <!-- FIELD TEST ONLY: the real node + service with a spoken-code join (wave 2 "A sees B"). Remove before release. -->
-        <activity
-            android:name=".bletest.NodeCheckActivity"
-            android:label="LL node check"
-            android:theme="@style/AppTheme"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
         <service
             android:name=".node.LostLinkService"
             android:exported="false"
