@@ -15,9 +15,12 @@ export const stPill = (s: Status, m?: { lastNewSeqAt: number }): string => ({
   PAUSED: `<span class="pill mute">‖ ${t('paused')}</span>`,
 })[s];
 
-/** "via Sara" or "direct". Hop counts and sequence numbers stay on the node-check screen, not on user screens (spec). */
+/** "via Sara · 2 hops" or "direct". Field test 0.1.1: on 3 phones nobody could tell whether the middle phone forwarded,
+ *  so a relayed member shows who carried it and how many links (hops + 1), with the relay icon. Sequence numbers stay off. */
 export const route = (m: { viaIdx: number | null; viaName: string | null; links: number }): string =>
-  m.viaIdx !== null ? `${t('via')} ${m.viaName ? m.viaName.replace(/[<>&"']/g, '') : num(m.viaIdx)}` : t('direct');
+  m.viaIdx !== null
+    ? `${icon('relay', 14)} ${t('viaHops', { name: m.viaName ? esc(m.viaName) : num(m.viaIdx), n: num(m.links) })}`
+    : t('direct');
 
 export const av = (m: { idx: number; status: Status }, size = 44): string =>
   `<div class="av" style="${tintCss(tintOf(m.idx))};width:${size}px;height:${size}px">${initials(m.idx)}<span class="sd" style="background:${stColor(m.status)}"></span></div>`;
