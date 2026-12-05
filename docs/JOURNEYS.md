@@ -42,7 +42,7 @@ The same journeys are then smoke-tested by hand on real phones (BleAir).
 
 ## Device smoke checklist (record results with time + phone models)
 
-- [ ] J4 A sees B, airplane mode, < 10 s
+- [x] J4 A sees B, < 10 s — 2026-12-05 05:48, raw radio app, Motorola edge 2021 ↔ Mi Note 10 Lite, both ways, first packet 0.2 s after scan start, RSSI -42..-50 dBm (airplane mode not yet confirmed; repeat on the node-check app)
 - [ ] J5 C sees A via B (distance or range limiter, say which)
 - [ ] J6 alert after walking out
 - [ ] J8 SOS + ACK across a hop

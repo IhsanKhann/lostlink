@@ -117,7 +117,8 @@ class BleTestActivity : Activity() {
     private fun toggle() {
         if (running) { stopAll(); return }
         if (keys == null) { log("wait: key not ready"); return }
-        val a = BleAir(this, ::onHeard) { msg -> ui.post { log(msg) } }
+        // BleAir already wrote msg to logcat: show it on screen only (one logcat line per event).
+        val a = BleAir(this, ::onHeard) { msg -> ui.post { log(msg, toLogcat = false) } }
         if (!a.isEnabled) { log("Bluetooth is OFF — turn it on"); return }
         air = a; running = true
         a.startScan()
@@ -174,8 +175,8 @@ class BleTestActivity : Activity() {
 
     private fun bump(k: String) { counts.getOrPut(k) { AtomicInteger() }.incrementAndGet() }
 
-    private fun log(msg: String) {
-        Log.i(BleAir.TAG, msg)
+    private fun log(msg: String, toLogcat: Boolean = true) {
+        if (toLogcat) Log.i(BleAir.TAG, msg)
         logLines.addFirst("%tT %s".format(System.currentTimeMillis(), msg))
         while (logLines.size > 40) logLines.removeLast()
         if (::logView.isInitialized) logView.text = logLines.joinToString("\n")
