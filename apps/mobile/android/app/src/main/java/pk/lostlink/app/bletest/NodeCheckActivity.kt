@@ -91,7 +91,14 @@ class NodeCheckActivity : Activity() {
     private fun join() {
         info.text = "deriving key…"
         val c = code.text.toString(); val n = name.text.toString()
-        Thread { val r = NodeHost.call { it.joinByCode(c, "fieldtest", n) }; ui.post { show(r); NodeHost.startService(this) } }.start()
+        Thread { val r = NodeHost.call { it.joinByCode(c, "fieldtest", n) }; ui.post {
+            // R7: say WHICH word is not on the list and the closest one, instead of a bare BAD_CODE.
+            if (r is Result.Refused && r.code == "BAD_CODE") {
+                val bad = pk.lostlink.core.domain.SpokenCode.unknownWords(c)
+                show(if (bad.isEmpty()) "BAD_CODE: need 3 words and 2 digits, e.g. aasman chai patang 47"
+                    else "BAD_CODE: " + bad.joinToString("; ") { (w, near) -> "\"$w\" is not a code word" + (near?.let { " — did you mean \"$it\"?" } ?: "") })
+            } else show(r)
+            NodeHost.startService(this) } }.start()
     }
 
     private val refresher = object : Runnable { override fun run() { refresh(); ui.postDelayed(this, 1000) } }
@@ -147,12 +154,14 @@ class NodeCheckActivity : Activity() {
             LiveProof.bluetoothChanges.takeLast(3).forEach { (t, on) -> append("  ${clock.format(Date(t))} bluetooth ${if (on) "ON" else "OFF"}\n") }
             val g = n.group()
             if (g != null) {
-                append("\nmember heard     seq   hop via   rssi\n")
+                // R7: seq is the BEACON seq (it rises every few s); "last" names the type of the newest packet of any kind.
+                append("\nmember heard     bcn seq hop via   last  rssi\n")
                 LiveProof.lastByOrigin.entries.sortedBy { it.key }.forEach { (idx, h) ->
                     if (idx == g.myIdx) return@forEach
+                    val b = LiveProof.lastBeaconByOrigin[idx]
                     val link = LiveProof.linkByRelayer[h.relayer]
-                    append("#%-5d %-9s %-5d %-3d %-5s %s\n".format(idx, ago(now, h.atMs) + " ago", h.seq, h.hop,
-                        if (h.hop > 0) "#${h.relayer}" else "—",
+                    append("#%-5d %-9s %-7s %-3s %-5s %-5s %s\n".format(idx, ago(now, h.atMs) + " ago", b?.seq?.toString() ?: "none",
+                        b?.hop?.toString() ?: "—", if (b != null && b.hop > 0) "#${b.relayer}" else "—", h.type.name.take(5),
                         link?.let { "${it.rssi} dBm (${ago(now, it.atMs)})" } ?: "—"))
                 }
                 if (LiveProof.lastByOrigin.keys.none { it != g.myIdx }) append("(nothing heard from another member yet)\n")

@@ -36,6 +36,8 @@ object LiveProof {
     @Volatile var framesOpened = 0; private set
     /** origin → last packet of that member we opened. */
     val lastByOrigin = ConcurrentHashMap<Int, LastHeard>()
+    /** origin → last BEACON (its seq rises every beacon; INFO / NAME seqs barely move, field test R7). */
+    val lastBeaconByOrigin = ConcurrentHashMap<Int, LastHeard>()
     /** direct neighbour (relayer index) → last RSSI. */
     val linkByRelayer = ConcurrentHashMap<Int, Link>()
 
@@ -54,11 +56,15 @@ object LiveProof {
         framesHeard++
         if (h.origin == null || h.type == null) return
         framesOpened++
-        if (h.outcome != Outcome.ECHO) lastByOrigin[h.origin!!] = LastHeard(now, h.type!!, h.seq!!, h.hop!!, h.relayer!!)
+        if (h.outcome != Outcome.ECHO) {
+            val l = LastHeard(now, h.type!!, h.seq!!, h.hop!!, h.relayer!!)
+            lastByOrigin[h.origin!!] = l
+            if (l.type == PacketType.BEACON) lastBeaconByOrigin[h.origin!!] = l
+        }
         linkByRelayer[h.relayer!!] = Link(rssi, now)
     }
 
-    fun reset() { lastByOrigin.clear(); linkByRelayer.clear() }
+    fun reset() { lastByOrigin.clear(); lastBeaconByOrigin.clear(); linkByRelayer.clear() }
 
     /** Bytes this app moved over ANY network since the process started (UNSUPPORTED = -1 on some kernels). */
     fun uidBytes(): Pair<Long, Long>? {

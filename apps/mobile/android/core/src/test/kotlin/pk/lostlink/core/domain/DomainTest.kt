@@ -113,6 +113,15 @@ class SealingTest {
 }
 
 class SpokenCodeTest {
+    @Test fun `R7 - a one-letter typo gets the nearest list word, a far or tied word gets no guess`() {
+        assertEquals("gaon", SpokenCode.nearest("goan"))      // swapped letters (field test)
+        assertEquals("patang", SpokenCode.nearest("patng"))   // dropped letter
+        assertEquals("chai", SpokenCode.nearest("chai"))      // already right
+        assertNull(SpokenCode.nearest("xyzzyq"))              // nothing close: never invent a word
+        assertEquals(listOf("goan" to "gaon"), SpokenCode.unknownWords("aasman goan chai 47"))
+        assertEquals(emptyList(), SpokenCode.unknownWords("aasman gaon chai 47"))
+    }
+
     @Test fun `word list is 128 unique words - 3 words + 2 digits is about 27_6 bits`() {
         assertEquals(128, SpokenCode.WORDS.size)
         val bits = 3 * Math.log(128.0) / Math.log(2.0) + Math.log(100.0) / Math.log(2.0)

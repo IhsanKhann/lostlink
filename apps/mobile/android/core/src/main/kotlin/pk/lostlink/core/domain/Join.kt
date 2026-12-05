@@ -40,6 +40,36 @@ object SpokenCode {
         if (!parts[3].matches(Regex("\\d{2}"))) return null
         return parts.joinToString(" ")
     }
+
+    /**
+     * Field test R7: a one-letter typo ("goan" for "gaon") must get a hint, not a bare BAD_CODE.
+     * The closest list word within 2 edits, or null when none is that close or two words tie (never guess).
+     */
+    fun nearest(word: String): String? {
+        val w = word.lowercase().trim()
+        if (w in WORDS) return w
+        val scored = WORDS.map { it to editDistance(w, it) }.filter { it.second <= 2 }.sortedBy { it.second }
+        if (scored.isEmpty()) return null
+        return if (scored.size > 1 && scored[1].second == scored[0].second) null else scored[0].first
+    }
+
+    /** The first three words that are NOT list words, each with its hint (null = no close word). */
+    fun unknownWords(input: String): List<Pair<String, String?>> =
+        input.lowercase().replace(Regex("[·.,\\-_/]"), " ").trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.take(3)
+            .filter { it !in WORDS }.map { it to nearest(it) }
+
+    /** Levenshtein with adjacent transposition (optimal string alignment): "goan" → "gaon" is 1 edit. */
+    internal fun editDistance(a: String, b: String): Int {
+        val d = Array(a.length + 1) { IntArray(b.length + 1) }
+        for (i in 0..a.length) d[i][0] = i
+        for (j in 0..b.length) d[0][j] = j
+        for (i in 1..a.length) for (j in 1..b.length) {
+            val cost = if (a[i - 1] == b[j - 1]) 0 else 1
+            d[i][j] = minOf(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost)
+            if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) d[i][j] = minOf(d[i][j], d[i - 2][j - 2] + 1)
+        }
+        return d[a.length][b.length]
+    }
 }
 
 /** QR payload: lostlink://join?v=1&g=<group name>&k=<secret b64url>&t=<template id>&x=<expires epoch min> */
