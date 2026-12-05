@@ -1,0 +1,182 @@
+/**
+ * UI kernel (L1): the screen state, navigation, rendering and the small helpers every screen uses.
+ * Screens are functions that return HTML (the prototype v2 approach, kept for a 1:1 port).
+ * Data comes only from the core's state snapshot (StateDto) through api.ts — no geo maths here.
+ */
+import { icon } from './icons.ts';
+import type { EventDto, MemberDto, Result, StateDto, TemplateDto, TrailPointDto } from '../../../../packages/contracts/index.ts';
+import { getLang, t, type Key, type Lang } from '../i18n.ts';
+
+export type Theme = 'light' | 'dark' | 'sun';
+export type Overlay =
+  | { kind: 'lost'; idx: number; atMs: number }
+  | { kind: 'sosin'; origin: number; seq: number }
+  | { kind: 'action'; origin: number; seq: number; actionId: number; param: number; priority: string }
+  | { kind: 'ring'; origin: number; seq: number }
+  | { kind: 'rollcall'; origin: number; seq: number };
+
+/** Screen state: what is shown. Not domain state (that is [S], pushed by the core). */
+export const ui = {
+  screen: 'welcome', theme: 'light' as Theme, lang: 'en' as Lang, size: 'normal' as 'normal' | 'large', onboarded: false,
+  sel: null as number | null, q: '', filter: 'all' as 'all' | 'lost' | 'relayed' | 'pause',
+  headingUp: false, fitAll: false, layersOpen: false, heading: null as number | null, sheetOpen: true,
+  // setup
+  tplKey: 'trip', groupName: '', myName: '', spoken: false, code: '', codeGroup: '', invite: '', busy: false, scanning: false, cam: '' as '' | 'denied' | 'none',
+  permMissing: [] as string[],
+  // actions
+  actionId: 0, minutes: 15, count: 1, rollSeq: null as number | null, rollResult: null as Record<string, string> | null,
+  ringSeq: null as number | null, actFilter: 'all' as 'all' | 'alerts' | 'actions', activitySeenAt: 0,
+  trail: null as { idx: number; points: TrailPointDto[] } | null, findSamples: [] as { at: number; d: number }[],
+  // chrome
+  overlays: [] as Overlay[], modal: null as null | 'leave' | 'demo', toast: '' , holding: false,
+};
+
+/** Latest snapshot from the core, and the templates (data from :core Templates.kt). */
+export let S: StateDto = { serviceRunning: false, group: null };
+export let TPLS: TemplateDto[] = [];
+export let SIMULATED = false;
+export function setState(s: StateDto): void { S = s; }
+export function setTemplates(x: TemplateDto[]): void { TPLS = x; }
+export function setSimulated(v: boolean): void { SIMULATED = v; }
+
+// ---------------------------------------------------------------- helpers
+
+export const esc = (s: string): string => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+/** Digits always in .num: Inter, tabular, LTR-isolated, never mirrored (POS rule). */
+export const num = (x: string | number): string => `<span class="num">${x}</span>`;
+export const fmtDist = (m: number | null | undefined): string =>
+  m === null || m === undefined ? '—' : m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(1)} km`;
+export const dir8 = (b: number | null | undefined): string =>
+  b === null || b === undefined ? '' : ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round((((b % 360) + 360) % 360) / 45) % 8]!;
+export function ago(atMs: number): string {
+  const s = Math.max(0, Math.round((Date.now() - atMs) / 1000));
+  if (s < 5) return t('now');
+  return s < 60 ? `${num(s + t('sec'))} ${t('ago')}` : `${num(Math.round(s / 60))} ${t('min')} ${t('ago')}`;
+}
+export const isUr = (): boolean => getLang() === 'ur';
+/** "Go into" chevron, mirrored for Urdu (RTL). */
+export const chev = (): string => `<span class="flip">${icon('chevron', 18)}</span>`;
+/** Re-size an icon() SVG (look.ic is drawn at 22 px). */
+export const sized = (svg: string, n: number): string => svg.replace(/width="\d+" height="\d+"/, `width="${n}" height="${n}"`);
+
+export const tpl = (): TemplateDto | undefined => TPLS.find((x) => x.key === (S.group?.template ?? ui.tplKey));
+export const roster = (): MemberDto[] => S.roster ?? [];
+export const member = (idx: number | null): MemberDto | undefined => roster().find((m) => m.idx === idx);
+export const myIdx = (): number => S.group?.myIdx ?? -1;
+export function nameOf(idx: number | null | undefined): string {
+  if (idx === null || idx === undefined) return '';
+  if (idx === myIdx()) return esc(S.group?.myName || t('you'));
+  const n = member(idx)?.name;
+  return n ? esc(n) : t('unknownMember', { n: num(idx) });
+}
+export const firstName = (idx: number): string => nameOf(idx).split(' ')[0] ?? '';
+export const initials = (idx: number): string => {
+  const n = member(idx)?.name ?? (idx === myIdx() ? S.group?.myName : null);
+  if (!n) return '#';
+  const w = n.trim().split(/\s+/);
+  return esc(w.length > 1 ? (w[0]![0]! + w[1]![0]!).toUpperCase() : [...n.trim()].slice(0, 2).join(''));
+};
+export const myEvents = (type: EventDto['type']): EventDto[] => (S.events ?? []).filter((e) => e.origin === myIdx() && e.type === type);
+export const eventOf = (origin: number, seq: number): EventDto | undefined => (S.events ?? []).find((e) => e.origin === origin && e.eventSeq === seq);
+
+export function counts() {
+  const o = roster();
+  return {
+    here: o.filter((m) => m.status === 'OK').length + 1, total: o.length + 1,
+    lost: o.filter((m) => m.status === 'LOST').length, stale: o.filter((m) => m.status === 'STALE').length,
+    direct: o.filter((m) => m.status === 'OK' && m.hops === 0).length + 1, relayed: o.filter((m) => m.status !== 'LOST' && m.hops > 0).length,
+  };
+}
+
+/** A refusal in plain words (POS U5), never the code. */
+export function errText(r: Result<unknown>): string {
+  if (r.ok) return '';
+  const k = `err_${r.code}` as Key;
+  return t(k) === k ? t('err_INTERNAL') : t(k);
+}
+
+// ---------------------------------------------------------------- screens, handlers, rendering
+
+export type Screen = { html: () => string; live?: boolean; tab?: string };
+export const SCREENS: Record<string, Screen> = {};
+const HANDLERS: Record<string, (arg: string, el: HTMLElement) => void | Promise<void>> = {};
+export function screen(id: string, s: Screen): void { SCREENS[id] = s; }
+export function on(name: string, fn: (arg: string, el: HTMLElement) => void | Promise<void>): void { HANDLERS[name] = fn; }
+
+let overlayHtml: () => string = () => '';
+let modalHtml: () => string = () => '';
+export function setLayers(o: () => string, m: () => string): void { overlayHtml = o; modalHtml = m; }
+
+/** Screens that make sense before joining a group; every other screen needs one. */
+const NO_GROUP_OK = new Set(['welcome', 'consent', 'templates', 'tpldetail', 'join', 'design']);
+
+const root = (): HTMLElement => document.getElementById('app')!;
+
+export function applyLook(): void {
+  const h = document.documentElement;
+  h.dataset.theme = ui.theme; h.dataset.size = ui.size; h.lang = ui.lang === 'ur' ? 'ur' : 'en';
+  h.dir = ui.lang === 'ur' ? 'rtl' : 'ltr';
+}
+
+/** Redraw, keeping focus, caret and scroll positions (the prototype's renderKeep, generalised). */
+export function render(): void {
+  if (ui.holding) return;
+  applyLook();
+  const r = root();
+  const active = document.activeElement as HTMLInputElement | null;
+  const focusId = active && r.contains(active) ? active.id : '';
+  const caret = focusId && 'selectionStart' in active! ? active!.selectionStart : null;
+  const scrolls = [...r.querySelectorAll<HTMLElement>('[data-keep-scroll]')].map((el) => [el.dataset.keepScroll!, el.scrollTop] as const);
+  if (!S.group && !NO_GROUP_OK.has(ui.screen)) ui.screen = ui.onboarded ? 'templates' : 'welcome';   // left, expired or fresh start
+  const sc = SCREENS[ui.screen] ?? SCREENS.welcome!;
+  r.innerHTML = sc.html() + overlayHtml() + modalHtml() + (ui.toast ? `<div class="toast" role="status">${ui.toast}</div>` : '');
+  for (const [k, top] of scrolls) { const el = r.querySelector<HTMLElement>(`[data-keep-scroll="${k}"]`); if (el) el.scrollTop = top; }
+  if (focusId) {
+    const n = document.getElementById(focusId) as HTMLInputElement | null;
+    if (n) { n.focus(); if (caret !== null && caret !== undefined) try { n.setSelectionRange(caret, caret); } catch { /* not a text input */ } }
+  }
+}
+
+/** Ticks from the core redraw only screens that show live data, and never mid-typing on a setup form. */
+export function renderLive(): void {
+  if (ui.overlays.length || SCREENS[ui.screen]?.live) render();
+}
+
+export function go(id: string, push = true): void {
+  ui.screen = id;
+  if (id === 'activity') ui.activitySeenAt = Date.now();
+  if (push) history.pushState({ s: id }, '', `#${id}`);
+  render();
+  root().querySelector('.body')?.scrollTo(0, 0);
+}
+
+let toastTimer = 0;
+export function toast(msg: string): void {
+  ui.toast = msg; render();
+  clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => { ui.toast = ''; render(); }, 3200);
+}
+
+/** One delegated listener: data-go="screen", data-on="handler" data-arg="…", data-model="field" (inputs). */
+export function wire(): void {
+  const r = root();
+  r.addEventListener('click', (ev) => {
+    const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-go],[data-on]');
+    if (!el || !r.contains(el) || (el as HTMLButtonElement).disabled) return;
+    if (el.dataset.on) { void HANDLERS[el.dataset.on]?.(el.dataset.arg ?? '', el); return; }
+    if (el.dataset.go) go(el.dataset.go);
+  });
+  r.addEventListener('input', (ev) => {
+    const el = ev.target as HTMLInputElement;
+    const f = el.dataset.model as keyof typeof ui | undefined;
+    if (!f) return;
+    (ui as Record<string, unknown>)[f] = el.type === 'range' ? Number(el.value) : el.value;
+    if (el.dataset.redraw !== undefined) render();
+  });
+  window.addEventListener('popstate', () => {
+    const id = location.hash.slice(1).split('&')[0] ?? '';
+    if (ui.overlays.length) { ui.overlays.shift(); render(); return; }
+    if (ui.modal) { ui.modal = null; render(); return; }
+    if (SCREENS[id]) go(id, false); else go(S.group ? 'map' : 'templates', false);
+  });
+}

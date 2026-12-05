@@ -1,0 +1,62 @@
+/*
+ * DESIGN TOKENS — monochrome (the user's black-and-white direction, 2026-12-05). Role names kept from POS / prototype v2
+ * so no screen changes its classes. Rules:
+ *   - Black and white carry everything. Red (--out) is the ONLY colour and means danger: SOS, out of range, LOST.
+ *   - Status never depends on colour: a text pill + a shape (filled = heard, ring = relayed, dashed = last known).
+ *   - --warn is the neutral "unknown / could not read" style: outlined, never red, never looks like proof.
+ *   - Member tints are grey steps for identity only; initials tell people apart, not hue.
+ * Targets: body text >= 7:1, nothing < 4.5:1 — tests/contrast.test.ts checks every pair in all three themes.
+ */
+:root{
+  --bg:#f4f4f4;--surface:#ffffff;--surface-2:#ececec;--sidebar:#e6e6e6;--border:#dedede;--border-strong:#6e6e6e;
+  --ink:#0a0a0a;--ink-2:#383838;--ink-3:#595959;
+  --primary:#0a0a0a;--on-primary:#ffffff;--primary-soft:#ebebeb;--primary-ink:#0a0a0a;
+  --secondary:#e0e0e0;--on-secondary:#0a0a0a;--secondary-soft:#f2f2f2;
+  --tertiary:#4a4a4a;--on-tertiary:#ffffff;--tertiary-soft:#efefef;
+  --in:#0a0a0a;--in-ink:#0a0a0a;--in-soft:#ebebeb;--on-in:#ffffff;
+  --out:#c8102e;--out-ink:#b0001e;--out-soft:#fdecee;--on-out:#ffffff;
+  --warn:#0a0a0a;--warn-soft:#ffffff;--warn-line:#0a0a0a;
+  --invert:#0a0a0a;--on-invert:#ffffff;
+  --m-sell:#0a0a0a;--m-sell-bg:#e8e8e8;--m-khata:#0a0a0a;--m-khata-bg:#dcdcdc;--m-galla:#0a0a0a;--m-galla-bg:#f0f0f0;
+  --m-stock:#0a0a0a;--m-stock-bg:#d2d2d2;--m-buy:#0a0a0a;--m-buy-bg:#e8e8e8;--m-exp:#0a0a0a;--m-exp-bg:#dcdcdc;
+  --m-loan:#0a0a0a;--m-loan-bg:#f0f0f0;--m-rep:#0a0a0a;--m-rep-bg:#d2d2d2;
+  --map-bg:#f4f4f4;--map-ring:#c4c4c4;--map-grid:#e2e2e2;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.06);
+  --r:16px;--r-sm:10px;--fs:17px;--lh:1.5;
+  --font-latin:'Inter',system-ui,'Segoe UI',sans-serif;--font-urdu:'Noto Nastaliq Urdu',var(--font-latin);--font:var(--font-latin);
+}
+html[data-theme=dark]{
+  --bg:#000000;--surface:#121212;--surface-2:#1c1c1c;--sidebar:#0b0b0b;--border:#2a2a2a;--border-strong:#8a8a8a;
+  --ink:#fafafa;--ink-2:#cfcfcf;--ink-3:#a6a6a6;
+  --primary:#fafafa;--on-primary:#000000;--primary-soft:#262626;--primary-ink:#fafafa;
+  --secondary:#2e2e2e;--on-secondary:#fafafa;--secondary-soft:#1c1c1c;
+  --tertiary:#bdbdbd;--on-tertiary:#000000;--tertiary-soft:#1f1f1f;
+  --in:#fafafa;--in-ink:#fafafa;--in-soft:#262626;--on-in:#000000;
+  --out:#ff5a67;--out-ink:#ff7a85;--out-soft:#2a0d10;--on-out:#000000;
+  --warn:#fafafa;--warn-soft:#000000;--warn-line:#fafafa;
+  --invert:#fafafa;--on-invert:#000000;
+  --m-sell:#fafafa;--m-sell-bg:#262626;--m-khata:#fafafa;--m-khata-bg:#333333;--m-galla:#fafafa;--m-galla-bg:#1f1f1f;
+  --m-stock:#fafafa;--m-stock-bg:#3a3a3a;--m-buy:#fafafa;--m-buy-bg:#262626;--m-exp:#fafafa;--m-exp-bg:#333333;
+  --m-loan:#fafafa;--m-loan-bg:#1f1f1f;--m-rep:#fafafa;--m-rep-bg:#3a3a3a;
+  --map-bg:#0b0b0b;--map-ring:#3a3a3a;--map-grid:#1a1a1a;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 6px 18px rgba(0,0,0,.4);
+}
+/* Sunlight = maximum contrast for bright outdoor screens (pure white, pure black, heavy borders) */
+html[data-theme=sun]{
+  --bg:#ffffff;--surface:#ffffff;--surface-2:#f0f0f0;--sidebar:#ececec;--border:#000000;--border-strong:#000000;
+  --ink:#000000;--ink-2:#1a1a1a;--ink-3:#333333;
+  --primary:#000000;--on-primary:#ffffff;--primary-soft:#e6e6e6;--primary-ink:#000000;
+  --secondary:#ffffff;--on-secondary:#000000;--secondary-soft:#f0f0f0;
+  --tertiary:#000000;--on-tertiary:#ffffff;--tertiary-soft:#f0f0f0;
+  --in:#000000;--in-ink:#000000;--in-soft:#e6e6e6;--on-in:#ffffff;
+  --out:#b00020;--out-ink:#9a001c;--out-soft:#ffe8ea;--on-out:#ffffff;
+  --warn:#000000;--warn-soft:#ffffff;--warn-line:#000000;
+  --invert:#000000;--on-invert:#ffffff;
+  --map-bg:#ffffff;--map-ring:#000000;--map-grid:#cfcfcf;
+  --shadow:none;
+}
+html[lang=ur]{--font:var(--font-urdu);--fs:19px;--lh:2.05}
+html[data-size=large]{--fs:20px}
+html[lang=ur][data-size=large]{--fs:22px}
+html[data-theme=sun] .card,html[data-theme=sun] .tile,html[data-theme=sun] .btn{border-width:2px}
+
