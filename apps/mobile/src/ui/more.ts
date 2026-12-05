@@ -24,7 +24,8 @@ screen('settings', { live: true, tab: 'settings', html: () => {
    <div class="grid g3" style="margin-bottom:10px">${([['light', icon('sun'), t('day')], ['dark', icon('moon'), t('night')], ['sun', icon('contrast'), t('sun')]] as const).map(([k, ic, lb]) => `<button class="tile ${ui.theme === k ? 'on' : ''}" style="align-items:center" data-on="theme" data-arg="${k}"><span style="font-size:1.3rem">${ic}</span><b>${lb}</b></button>`).join('')}</div>
    <div class="card pad"><div class="row"><b class="sp">${t('textSize')}</b><div class="seg">${([['normal', t('normal')], ['large', t('large')]] as const).map(([k, lb]) => `<button class="${ui.size === k ? 'on' : ''}" data-on="size" data-arg="${k}">${lb}</button>`).join('')}</div></div>
     <div class="row" style="margin-top:8px"><b class="sp">${t('language')}</b><div class="seg">${([['ur', 'اردو'], ['en', 'EN'], ['ro', 'Roman']] as const).map(([k, lb]) => `<button class="${ui.lang === k ? 'on' : ''}" data-on="lang" data-arg="${k}">${lb}</button>`).join('')}</div></div></div>
-   ${([[icon('template'), 'rep', t('tplRow', { name: look.ic + ' ' + L(look.name) }), 'tpldetail'], [icon('megaphone'), 'sell', t('tellEveryone'), 'announce'], [icon('radio'), 'buy', t('meshRow'), 'mesh'], [icon('globe'), 'sell', t('bridgeRow'), 'bridge'], [icon('share'), 'galla', t('shareRow'), 'shareapp'], [icon('palette'), 'khata', t('designRow'), 'design']] as const)
+   <div class="card list-row" data-go="shareapp"><span class="ico-sq">${icon('share')}</span><div class="sp"><b>${t('giveApp')}</b><div class="faint" style="font-size:.8em;margin-top:4px">${t('quickShareLine')}</div></div>${chev()}</div>
+   ${([[icon('template'), 'rep', t('tplRow', { name: look.ic + ' ' + L(look.name) }), 'tpldetail'], [icon('megaphone'), 'sell', t('tellEveryone'), 'announce'], [icon('radio'), 'buy', t('meshRow'), 'mesh'], [icon('globe'), 'sell', t('bridgeRow'), 'bridge'], [icon('palette'), 'khata', t('designRow'), 'design']] as const)
      .map(([ic, tn, lb, to]) => `<div class="card list-row" data-go="${to}"><span class="ico-sq" style="${tintCss(tn)}">${ic}</span><b class="sp">${lb}</b>${chev()}</div>`).join('')}
    ${SIMULATED ? `<div class="card list-row" data-on="openDemo"><span class="ico-sq" style="background:var(--secondary-soft);color:var(--warn)">${icon('bolt')}</span><b class="sp">${t('demoControls')}</b>${chev()}</div>` : ''}
    <div class="card pad row"><div class="sp"><b>${t('endsIn')}</b></div><span class="pill pri">${t('hm', { h: num(Math.floor(left / 3600000)), m: num(Math.floor((left % 3600000) / 60000)) })}</span></div>
@@ -94,7 +95,7 @@ screen('bridge', { html: () => `${sbar()}${topBar(t('bridgeTitle'), 'mesh')}
    <div class="card pad"><b>${t('fallback')}</b><div class="tl" style="margin-top:6px">${(['f1', 'f2', 'f3', 'f4'] as const).map((k) => `<div class="ev"><span style="font-size:.88em">${t(k)}</span></div>`).join('')}</div></div>
    <div class="card pad"><b>${t('serverSees')}</b><div class="faint" style="font-size:.82em">${t('serverSeesD')}</div></div></div>` });
 
-screen('shareapp', { html: () => `${sbar()}${topBar(t('shareTitle'), 'settings')}
+screen('shareapp', { html: () => `${sbar()}${topBar(t('shareTitle'), S.group ? 'settings' : 'welcome')}
   <div class="body"><div class="card pad" style="text-align:center"><div>${icon('phone', 40)} <span class="flip">${icon('forward', 28)}</span> ${icon('phone', 40)}</div><b>${t('shareH')}</b></div>
    <div class="card pad"><div class="tl">${(['s1', 's2', 's3', 's4'] as const).map((k) => `<div class="ev"><span style="font-size:.9em">${t(k)}</span></div>`).join('')}</div></div></div>
   <div class="foot"><button class="btn primary big" data-on="shareApp">${t('shareBtn')}</button></div>` });

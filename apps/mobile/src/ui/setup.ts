@@ -25,7 +25,8 @@ screen('welcome', { html: () => `${sbar()}<div class="body" style="display:flex;
   <div class="grid g3">${langTiles()}</div>
   <div class="h2" style="margin-top:16px">${t('screen')}</div>
   <div class="grid g3">${themeTiles()}</div>
-  <button class="btn primary big" style="margin-top:18px" data-go="consent">${t('start')}</button></div>` });
+  <button class="btn primary big" style="margin-top:18px" data-go="consent">${t('start')}</button>
+  <button class="btn ghost" style="margin-top:12px" data-go="shareapp">${icon('share')} ${t('giveApp')}</button><div class="faint" style="font-size:.8em;margin-top:4px">${t('quickShareLine')}</div></div>` });
 
 screen('consent', { html: () => `${sbar()}${topBar(t('beforeStart'), 'welcome')}
   <div class="body">${([[icon('gps'), 'sell', t('locH'), t('locD')], [icon('bluetooth'), 'buy', t('bleH'), t('bleD')], [icon('bell'), 'galla', t('notifH'), t('notifD')]] as const)
@@ -101,6 +102,7 @@ screen('announce', { live: true, html: () => {
     <div class="grid g2"><button class="btn" data-on="speak">${t('readAloud')}</button><button class="btn" data-on="copyInvite">${icon('link')} ${t('inviteLink').split(' ')[0]}</button></div>
     <div class="note-box" style="text-align:start;margin-top:10px">${t('crowdNote', { code: `<b>${esc(inv!.spokenCode!.toUpperCase())}</b>`, group: `<b>${esc(S.group?.name ?? '')}</b>` })}</div>`
     : `<div class="note-box" style="text-align:start;margin-top:10px">${t('qrOnly')}</div>`}
+   <button class="btn ghost" style="width:100%;margin-top:4px;justify-content:flex-start;text-align:start" data-go="shareapp">${icon('share')} ${t('noAppYet')}</button>
   </div><div class="foot"><button class="btn primary big" data-go="map">${t('doneMap')}</button></div>`;
 } });
 

@@ -108,7 +108,7 @@ let modalHtml: () => string = () => '';
 export function setLayers(o: () => string, m: () => string): void { overlayHtml = o; modalHtml = m; }
 
 /** Screens that make sense before joining a group; every other screen needs one. */
-const NO_GROUP_OK = new Set(['welcome', 'consent', 'templates', 'tpldetail', 'join', 'design']);
+const NO_GROUP_OK = new Set(['welcome', 'consent', 'templates', 'tpldetail', 'join', 'design', 'shareapp']);
 
 const root = (): HTMLElement => document.getElementById('app')!;
 
