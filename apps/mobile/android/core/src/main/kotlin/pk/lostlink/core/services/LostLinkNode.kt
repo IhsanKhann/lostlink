@@ -43,7 +43,7 @@ enum class RollcallAnswer { HERE, DELIVERED, NOT_REACHED }
 
 data class Invite(val qr: String, val spokenCode: String?)
 data class GroupView(val name: String, val template: Template, val templateKnown: Boolean, val expiresAtMs: Long,
-                     val myIdx: Int, val leaderIdx: Int, val paused: Boolean)
+                     val myIdx: Int, val leaderIdx: Int, val paused: Boolean, val myName: String)
 
 data class MemberView(
     val idx: Int, val name: String?, val status: Status, val lastFix: Fix?, val fixAgeMin: Int, val battery0to15: Int,
@@ -60,12 +60,24 @@ sealed interface Alert {
     data class FarFromGroup(val idx: Int, val distanceM: Double, override val atMs: Long) : Alert
     data class ActionIn(val origin: Int, val eventSeq: Int, val actionId: Int, val param: Int, val priority: Priority, override val atMs: Long) : Alert
     data class IndexChanged(val from: Int, val to: Int, override val atMs: Long) : Alert
+    /** Someone rang THIS phone over the mesh (the offline substitute for a call). */
+    data class RingIn(val origin: Int, val eventSeq: Int, override val atMs: Long) : Alert
+    /** A roll call / headcount reached this phone: the UI asks "I am here". */
+    data class RollcallIn(val origin: Int, val eventSeq: Int, override val atMs: Long) : Alert
 }
+
+/** One beacon of a member as it arrived (from the append-only sightings log) — the person's history and trail. */
+data class TrailPoint(val rxAt: Long, val fix: Fix?, val hops: Int, val viaIdx: Int?, val viaName: String?,
+                      val paused: Boolean, val distanceM: Double?, val bearingDeg: Double?)
 
 data class EventView(val type: PacketType, val origin: Int, val eventSeq: Int, val actionId: Int, val param: Int,
                      val point: Fix?, val rxAt: Long, val hops: Int, val viaIdx: Int?, val cancelled: Boolean,
                      /** acker → answer (0 delivered, 1 here, 2 coming). */
-                     val receipts: Map<Int, Int>)
+                     val receipts: Map<Int, Int>,
+                     /** RING: the member being rung (0xFF = nobody in particular). */
+                     val target: Int,
+                     /** From my current fix to the event's point (null if either is unknown). */
+                     val distanceM: Double?, val bearingDeg: Double?)
 
 /**
  * L3 SERVICES — the one door the Capacitor plugin and the journey tests both use (D1').
@@ -166,7 +178,10 @@ class LostLinkNode(
         Invite(JoinQr(it.name, it.keys.secret, it.template.id, it.expiresAtMs / 60_000).encode(), it.spokenCode)
     }
 
-    fun group(): GroupView? = g?.let { GroupView(it.name, it.template, it.templateKnown, it.expiresAtMs, it.myIdx, it.leaderIdx, paused) }
+    fun group(): GroupView? = g?.let { GroupView(it.name, it.template, it.templateKnown, it.expiresAtMs, it.myIdx, it.leaderIdx, paused, it.myName) }
+
+    /** My own position as the Positioner reports it (shown on my screen; while paused it is NOT sent). */
+    fun me(): Position? = if (g == null) null else position()
 
     /** Wipe keys, logs and projections. Afterwards every packet of the old group stops at LOCK 1 (no keys). */
     fun leave() {
@@ -246,6 +261,13 @@ class LostLinkNode(
         g ?: return Result.Refused("NO_GROUP")
         if (!events.byId.containsKey(EventProjection.id(origin, eventSeq))) return Result.Refused("UNKNOWN_EVENT")
         return Result.Ok(emitEvent(PacketType.ACK, Payloads.ack(origin, eventSeq, answer)))
+    }
+
+    /** Ring one member's phone over the mesh. Receipts: relays and the target say "delivered" (0); the target's "I heard it" = 1. */
+    fun ring(target: Int): Result<Int> {
+        g ?: return Result.Refused("NO_GROUP")
+        if (target !in members()) return Result.Refused("UNKNOWN_MEMBER")
+        return Result.Ok(emitEvent(PacketType.RING, Payloads.event(myFix(), 0, 0, target)))
     }
 
     fun startRollcall(): Result<Int> {
@@ -333,6 +355,8 @@ class LostLinkNode(
         when (p.type) {
             PacketType.SOS -> alertLog += Alert.SosIn(p.origin, p.seq, Payloads.readEvent(p.payload).point, now)
             PacketType.CANCEL -> alertLog += Alert.SosCancelled(p.origin, Payloads.readEvent(p.payload).param, now)
+            PacketType.RING -> if (Payloads.readEvent(p.payload).target == grp.myIdx) alertLog += Alert.RingIn(p.origin, p.seq, now)
+            PacketType.ROLLCALL -> alertLog += Alert.RollcallIn(p.origin, p.seq, now)
             PacketType.ACTION -> {
                 val ev = Payloads.readEvent(p.payload)
                 val pr = grp.template.action(ev.actionId)?.priority ?: Priority.INFO
@@ -468,10 +492,31 @@ class LostLinkNode(
 
     fun alerts(): List<Alert> = alertLog.toList()
 
-    fun events(): List<EventView> = events.byId.values.filter { it.type != PacketType.ACK }.map { e ->
-        val ev = Payloads.readEvent(e.payload)
-        EventView(e.type, e.origin, e.eventSeq, ev.actionId, ev.param, ev.point, e.rxAt, e.hop,
-            if (e.hop > 0) e.relayer else null, e.id in events.cancelled, events.receipts[e.id]?.toMap() ?: emptyMap())
+    fun events(): List<EventView> {
+        val me = myFix()
+        return events.byId.values.filter { it.type != PacketType.ACK }.map { e ->
+            val ev = Payloads.readEvent(e.payload)
+            EventView(e.type, e.origin, e.eventSeq, ev.actionId, ev.param, ev.point, e.rxAt, e.hop,
+                if (e.hop > 0) e.relayer else null, e.id in events.cancelled, events.receipts[e.id]?.toMap() ?: emptyMap(),
+                ev.target,
+                if (me != null && ev.point != null) Geo.distanceM(me, ev.point) else null,
+                if (me != null && ev.point != null) Geo.bearingDeg(me, ev.point) else null)
+        }
+    }
+
+    /** A member's beacons as heard (newest first, at most [limit]) — read straight from the append-only sightings log. */
+    fun trail(idx: Int, limit: Int = 60): List<TrailPoint> {
+        val grp = g ?: return emptyList()
+        val me = myFix()
+        fun nameOf(i: Int) = state[RosterProjection.key(PacketType.NAME, i)]?.let { Payloads.readName(it.sighting.payload) }
+            ?: if (i == grp.myIdx) grp.myName else null
+        return sightingLog.asReversed().asSequence().filter { it.type == PacketType.BEACON && it.origin == idx }.take(limit).map { s ->
+            val b = Payloads.readBeacon(s.payload)
+            val via = if (s.hop > 0) s.relayer else null
+            TrailPoint(s.rxAt, b.fix, s.hop, via, via?.let { nameOf(it) }, b.flags and Payloads.FLAG_PAUSED != 0,
+                if (me != null && b.fix != null) Geo.distanceM(me, b.fix) else null,
+                if (me != null && b.fix != null) Geo.bearingDeg(me, b.fix) else null)
+        }.toList()
     }
 
     fun receipts(origin: Int, eventSeq: Int): Map<Int, Int> = events.receipts[EventProjection.id(origin, eventSeq)]?.toMap() ?: emptyMap()

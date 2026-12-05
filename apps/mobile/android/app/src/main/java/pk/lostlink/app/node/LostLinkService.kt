@@ -143,6 +143,8 @@ class LostLinkService : Service() {
             is Alert.ActionIn -> if (a.priority == pk.lostlink.core.domain.Priority.INFO) return
                 else "Group message" to "Action ${a.actionId} from ${who(a.origin)}"
             is Alert.IndexChanged -> return
+            is Alert.RingIn -> "Ringing" to "Member #${a.origin} is ringing your phone"
+            is Alert.RollcallIn -> "Headcount" to "Member #${a.origin} asks: are you here? Tap to answer"
         }
         val nm = getSystemService(NotificationManager::class.java)
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != 0) return

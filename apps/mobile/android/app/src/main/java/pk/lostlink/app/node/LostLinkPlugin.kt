@@ -1,6 +1,10 @@
 package pk.lostlink.app.node
 
 import android.Manifest
+import android.content.Intent
+import android.provider.Settings
+import androidx.core.content.FileProvider
+import java.io.File
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.ActivityCompat
@@ -90,6 +94,7 @@ class LostLinkPlugin : Plugin() {
     @PluginMethod fun ack(call: PluginCall) = guarded(call) {
         reply(call, NodeHost.call { it.ack(call.getInt("origin") ?: -1, call.getInt("eventSeq") ?: -1, call.getInt("answer") ?: LostLinkNode.ANSWER_HERE) })
     }
+    @PluginMethod fun ring(call: PluginCall) = guarded(call) { reply(call, NodeHost.call { it.ring(call.getInt("target") ?: -1) }) }
     @PluginMethod fun startRollcall(call: PluginCall) = guarded(call) { reply(call, NodeHost.call { it.startRollcall() }) }
     @PluginMethod fun rollcall(call: PluginCall) = guarded(call) {
         reply(call, NodeHost.call { it.rollcall(call.getInt("eventSeq") ?: -1) }) { m ->
@@ -101,24 +106,70 @@ class LostLinkPlugin : Plugin() {
 
     @PluginMethod fun state(call: PluginCall) = guarded(call) { call.resolve(NodeHost.call { snapshot(it) }) }
 
+    /** A member's history (sightings log, newest first). */
+    @PluginMethod fun trail(call: PluginCall) = guarded(call) {
+        val pts = NodeHost.call { it.trail(call.getInt("idx") ?: -1) }
+        call.resolve(JSObject().put("ok", true).put("value", JSArray().also { arr -> pts.forEach { p ->
+            arr.put(JSObject().put("rxAt", p.rxAt).put("latE7", p.fix?.latE7).put("lonE7", p.fix?.lonE7).put("accuracyM", p.fix?.accuracyM)
+                .put("hops", p.hops).put("links", p.hops + 1).put("viaIdx", p.viaIdx).put("viaName", p.viaName).put("paused", p.paused)
+                .put("distanceM", p.distanceM).put("bearingDeg", p.bearingDeg))
+        } }))
+    }
+
+    /** Templates are data in :core (Templates.kt); the UI only adds icons and labels keyed by action key. */
+    @PluginMethod fun templates(call: PluginCall) = guarded(call) {
+        call.resolve(JSObject().put("templates", JSArray().also { arr -> Templates.ALL.forEach { t ->
+            arr.put(JSObject().put("id", t.id).put("key", t.key).put("separationMin", t.separationMin).put("radiusM", t.radiusM)
+                .put("actions", JSArray().also { a -> t.actions.forEach { x ->
+                    a.put(JSObject().put("id", x.id).put("key", x.key).put("kind", x.kind.name).put("priority", x.priority.name)) } }))
+        } }))
+    }
+
+    /** OEM battery savers (Infinix / Tecno / Xiaomi) kill the service: open the system list so the user can exempt us. */
+    @PluginMethod fun openBatterySettings(call: PluginCall) = guarded(call) {
+        activity.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+        call.resolve(JSObject().put("ok", true))
+    }
+
+    /** Share our own APK (Quick Share / Bluetooth) so someone with no internet can install it. */
+    @PluginMethod fun shareApp(call: PluginCall) = guarded(call) {
+        val src = File(context.applicationInfo.sourceDir)
+        val out = File(context.cacheDir, "lostlink.apk")
+        src.copyTo(out, overwrite = true)
+        val uri = FileProvider.getUriForFile(context, context.packageName + ".fileprovider", out)
+        val send = Intent(Intent.ACTION_SEND).setType("application/vnd.android.package-archive")
+            .putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        activity.startActivity(Intent.createChooser(send, "LOSTLINK"))
+        call.resolve(JSObject().put("ok", true).put("value", out.length()))
+    }
+
     private fun snapshot(n: LostLinkNode): JSObject {
         val o = JSObject().put("serviceRunning", LostLinkService.running)
+        // Live proof strip (R2): every value from Android or the node's logs — airplane, network, bytes, radio, last packet.
+        runCatching {
+            o.put("proof", JSObject.fromJSONObject(LiveProof.radioJson(context))
+                .put("lastPacketAtMs", LiveProof.lastByOrigin.values.maxOfOrNull { it.atMs }))
+        }
         val g = n.group() ?: return o.put("group", null)
         o.put("group", JSObject().put("name", g.name).put("template", g.template.key).put("templateKnown", g.templateKnown)
             .put("expiresAtMs", g.expiresAtMs).put("myIdx", g.myIdx).put("leaderIdx", g.leaderIdx).put("paused", g.paused)
-            .put("sosActive", n.sosActive()))
+            .put("sosActive", n.sosActive()).put("myName", g.myName))
+        n.me()?.let { p -> o.put("me", JSObject().put("latE7", p.fix.latE7).put("lonE7", p.fix.lonE7).put("accuracyM", p.fix.accuracyM).put("atMs", p.atMs)) }
         n.invite()?.let { o.put("invite", JSObject().put("qr", it.qr).put("spokenCode", it.spokenCode)) }
         o.put("roster", JSArray().also { arr -> n.roster().forEach { m ->
             arr.put(JSObject().put("idx", m.idx).put("name", m.name).put("status", m.status.name)
                 .put("latE7", m.lastFix?.latE7).put("lonE7", m.lastFix?.lonE7).put("accuracyM", m.lastFix?.accuracyM)
                 .put("fixAgeMin", m.fixAgeMin).put("battery", m.battery0to15).put("hops", m.hops).put("links", m.links)
                 .put("viaIdx", m.viaIdx).put("viaName", m.viaName).put("lastNewSeqAt", m.lastNewSeqAt)
-                .put("distanceM", m.distanceM).put("bearingDeg", m.bearingDeg).put("sos", m.sos).put("leader", m.isLeader))
+                .put("distanceM", m.distanceM).put("bearingDeg", m.bearingDeg).put("sos", m.sos).put("leader", m.isLeader)
+                // RSSI of this member's own radio, only when they were heard directly as a relayer in the last 30 s (LiveProof).
+                .put("rssi", LiveProof.linkByRelayer[m.idx]?.takeIf { System.currentTimeMillis() - it.atMs < 30_000 }?.rssi))
         } })
         o.put("events", JSArray().also { arr -> n.events().forEach { e ->
             arr.put(JSObject().put("type", e.type.name).put("origin", e.origin).put("eventSeq", e.eventSeq).put("actionId", e.actionId)
                 .put("param", e.param).put("latE7", e.point?.latE7).put("lonE7", e.point?.lonE7).put("rxAt", e.rxAt)
-                .put("hops", e.hops).put("viaIdx", e.viaIdx).put("cancelled", e.cancelled)
+                .put("hops", e.hops).put("links", e.hops + 1).put("viaIdx", e.viaIdx).put("cancelled", e.cancelled)
+                .put("target", e.target).put("distanceM", e.distanceM).put("bearingDeg", e.bearingDeg)
                 .put("receipts", JSObject().also { r -> e.receipts.forEach { (k, v) -> r.put(k.toString(), v) } }))
         } })
         o.put("alerts", JSArray().also { arr -> n.alerts().takeLast(50).forEach { arr.put(alertJson(it)) } })
@@ -134,6 +185,8 @@ class LostLinkPlugin : Plugin() {
             is Alert.FarFromGroup -> o.put("idx", a.idx).put("distanceM", a.distanceM)
             is Alert.ActionIn -> o.put("origin", a.origin).put("eventSeq", a.eventSeq).put("actionId", a.actionId).put("param", a.param).put("priority", a.priority.name)
             is Alert.IndexChanged -> o.put("from", a.from).put("to", a.to)
+            is Alert.RingIn -> o.put("origin", a.origin).put("eventSeq", a.eventSeq)
+            is Alert.RollcallIn -> o.put("origin", a.origin).put("eventSeq", a.eventSeq)
         }
         return o
     }
