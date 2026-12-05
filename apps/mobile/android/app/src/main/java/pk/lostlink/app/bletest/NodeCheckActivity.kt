@@ -130,8 +130,19 @@ class NodeCheckActivity : Activity() {
             append("airplane ${when (apm) { true -> "ON"; false -> "off"; else -> "unknown" }} · network: ${r.getString("activeNetwork")}\n")
             val rx = r.opt("uidRxBytes"); val tx = r.opt("uidTxBytes")
             append("this app's network bytes: rx ${if (rx is Number) rx else "n/a"} · tx ${if (tx is Number) tx else "n/a"}\n")
-            append("bluetooth ${if (btOn) "ON" else "OFF"} · listening ${if (air?.scanning == true) "yes" else "NO"} (scan starts ${r.getInt("scanStarts")})\n")
-            append("broadcasts: started ${r.getInt("advStarts")} · ok ${r.getInt("advOk")} · failed ${r.getInt("advFailed")} · skipped (BT off) ${r.getInt("advSkippedBluetoothOff")}\n")
+            // Android never confirms a scan: "scan requested" is only our side; a frame heard is the proof (R6).
+            val lastFrame = air?.lastFrameAtMs ?: 0L
+            val scanAt = air?.scanStartedAtMs ?: 0L
+            append("bluetooth ${if (btOn) "ON" else "OFF"} · scan ${if (air?.scanning == true) "requested ${clock.format(Date(scanAt))}" else "NOT running"}" +
+                " (starts ${r.getInt("scanStarts")}, failed ${r.getInt("scanFailures")})\n")
+            append("  last frame heard: ${when {
+                lastFrame == 0L -> "none yet"
+                lastFrame < scanAt -> "${ago(now, lastFrame)} ago, NONE since this scan started"
+                else -> "${ago(now, lastFrame)} ago"
+            }}\n")
+            val dup = r.getInt("advDuplicateCallbacks")
+            append("broadcasts: started ${r.getInt("advStarts")} · ok ${r.getInt("advOk")} · failed ${r.getInt("advFailed")} · skipped (BT off) ${r.getInt("advSkippedBluetoothOff")}" +
+                (if (dup > 0) " · duplicate answers $dup" else "") + "\n")
             append("frames heard ${r.getInt("framesHeard")} · opened (our group) ${r.getInt("framesOpened")}\n")
             LiveProof.bluetoothChanges.takeLast(3).forEach { (t, on) -> append("  ${clock.format(Date(t))} bluetooth ${if (on) "ON" else "OFF"}\n") }
             val g = n.group()

@@ -105,7 +105,11 @@ object LiveProof {
             .put("uidRxBytes", bytes?.first ?: JSONObject.NULL).put("uidTxBytes", bytes?.second ?: JSONObject.NULL)
             .put("bluetoothOn", a?.isEnabled ?: JSONObject.NULL)
             .put("listening", a?.scanning ?: false)
-            .put("scanStarts", a?.scanStarts ?: 0)
+            .put("scanStarts", a?.scanStarts ?: 0).put("scanFailures", a?.scanFailures ?: 0)
+            // Android never confirms a scan; the only proof of listening is a frame actually heard (0 → null).
+            .put("scanStartedAtMs", a?.scanStartedAtMs?.takeIf { it > 0 } ?: JSONObject.NULL)
+            .put("lastFrameAtMs", a?.lastFrameAtMs?.takeIf { it > 0 } ?: JSONObject.NULL)
+            .put("advDuplicateCallbacks", a?.advDuplicateCallbacks ?: 0)
             .put("advStarts", a?.advStarts ?: 0).put("advOk", a?.advOk ?: 0).put("advFailed", a?.advFailures ?: 0)
             .put("advSkippedBluetoothOff", a?.advSkippedOff ?: 0)
             .put("framesHeard", framesHeard).put("framesOpened", framesOpened)

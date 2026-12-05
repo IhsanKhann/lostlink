@@ -54,48 +54,71 @@ class BleAir(
 
     private val adapter = (context.getSystemService(Context.BLUETOOTH_SERVICE) as BluetoothManager).adapter
     private var advertising = false
+    /** A scan start was accepted and no failure has come back. Android never confirms a scan: see [lastFrameAtMs]. */
     @Volatile var scanning = false; private set
     @Volatile var advFailures = 0; private set
     @Volatile var advStarts = 0; private set
     @Volatile var advOk = 0; private set
+    /** Second answers for one start (should stay 0; counted, not trusted, see field test R6). */
+    @Volatile var advDuplicateCallbacks = 0; private set
     /** Ticks with something to send while Bluetooth was off: nothing went on air. */
     @Volatile var advSkippedOff = 0; private set
     @Volatile var scanStarts = 0; private set
+    @Volatile var scanFailures = 0; private set
     @Volatile var lastAdvError: Int? = null; private set
+    /** Wall clock of the current scan start / of the last frame with our company ID (0 = none yet). */
+    @Volatile var scanStartedAtMs = 0L; private set
+    @Volatile var lastFrameAtMs = 0L; private set
     private var lastScanAttempt = 0L
     private var scanStartedAt = 0L
     private var receiver: BroadcastReceiver? = null
 
     val isEnabled: Boolean get() = adapter?.isEnabled == true
 
-    private val advCallback = object : AdvertiseCallback() {
-        override fun onStartSuccess(settingsInEffect: AdvertiseSettings) { advOk++; lastAdvError = null }
+    /*
+     * One callback object per start (field test R6). Android keeps the callback in a client-side map until
+     * stop*(callback) is called. Bluetooth OFF kills the scan in the stack but leaves that entry behind, so a
+     * restart with the SAME object fails with ALREADY_STARTED while nothing is scanning. A fresh object can't
+     * collide; the old one is still stopped first (best effort) so the map does not grow.
+     */
+    private var advCb: AdvertiseCallback? = null
+    private var scanCb: ScanCallback? = null
+
+    private fun newAdvCallback() = object : AdvertiseCallback() {
+        private var answered = false
+        override fun onStartSuccess(settingsInEffect: AdvertiseSettings) {
+            if (answered) { advDuplicateCallbacks++; return }
+            answered = true; advOk++; lastAdvError = null
+        }
         override fun onStartFailure(errorCode: Int) {
-            advFailures++; lastAdvError = errorCode
+            if (answered) { advDuplicateCallbacks++; return }
+            answered = true; advFailures++; lastAdvError = errorCode
             log("ADV_FAIL code=$errorCode (${advErrorName(errorCode)})")
         }
     }
 
-    private val scanCallback = object : ScanCallback() {
+    private fun newScanCallback(): ScanCallback = object : ScanCallback() {
         override fun onScanResult(callbackType: Int, result: ScanResult) = deliver(result)
         override fun onBatchScanResults(results: MutableList<ScanResult>) = results.forEach(::deliver)
         override fun onScanFailed(errorCode: Int) {
-            // 1 = SCAN_FAILED_ALREADY_STARTED: the stack still holds our callback, so we ARE listening.
-            scanning = errorCode == SCAN_FAILED_ALREADY_STARTED
-            log("SCAN_FAIL code=$errorCode${if (scanning) " (already started: still listening)" else ""}")
+            scanFailures++
+            // Any failure, ALREADY_STARTED included, means "not listening": keepListening retries with a new callback.
+            if (this === scanCb) scanning = false
+            log("SCAN_FAIL code=$errorCode (${scanErrorName(errorCode)})${if (this === scanCb) "" else " (old callback)"}")
         }
     }
 
     private fun deliver(r: ScanResult) {
         val bytes = r.scanRecord?.getManufacturerSpecificData(COMPANY_ID) ?: return
+        lastFrameAtMs = System.currentTimeMillis()
         onHeard(bytes, r.rssi, r.device?.address ?: "?")
     }
 
-    /** Replace what this phone is advertising (stop + start: works on every Android 8+ stack). */
+    /** Replace what this phone is advertising (stop + start with a new callback: works on every Android 8+ stack). */
     fun advertise(bytes: ByteArray) {
         if (!isEnabled) { advertising = false; advSkippedOff++; return }   // logged once by the state receiver
         val adv = adapter?.bluetoothLeAdvertiser ?: run { advFailures++; log("ADV_FAIL no advertiser (Bluetooth unsupported?)"); return }
-        if (advertising) adv.stopAdvertising(advCallback)
+        advCb?.let { old -> runCatching { adv.stopAdvertising(old) } }
         val settings = AdvertiseSettings.Builder()
             .setAdvertiseMode(AdvertiseSettings.ADVERTISE_MODE_LOW_LATENCY)
             .setTxPowerLevel(AdvertiseSettings.ADVERTISE_TX_POWER_HIGH)
@@ -107,8 +130,10 @@ class BleAir(
             .setIncludeTxPowerLevel(false)
             .addManufacturerData(COMPANY_ID, bytes)
             .build()
+        val cb = newAdvCallback(); advCb = cb
         advStarts++
-        adv.startAdvertising(settings, data, advCallback)
+        val r = runCatching { adv.startAdvertising(settings, data, cb) }
+        if (r.isFailure) { advFailures++; advertising = false; log("ADV_FAIL ${r.exceptionOrNull()}"); return }
         advertising = true
     }
 
@@ -117,6 +142,7 @@ class BleAir(
         lastScanAttempt = SystemClock.elapsedRealtime()
         if (!isEnabled) return
         val scanner = adapter?.bluetoothLeScanner ?: run { log("SCAN_FAIL no scanner"); return }
+        scanCb?.let { old -> runCatching { scanner.stopScan(old) } }   // clears an entry left by a Bluetooth restart
         val filter = ScanFilter.Builder().setManufacturerData(COMPANY_ID, ByteArray(0)).build()
         val settings = ScanSettings.Builder()
             .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
@@ -125,9 +151,11 @@ class BleAir(
             .setNumOfMatches(ScanSettings.MATCH_NUM_MAX_ADVERTISEMENT)
             .setReportDelay(0)
             .build()
-        val r = runCatching { scanner.startScan(listOf(filter), settings, scanCallback) }
-        if (r.isFailure) { log("SCAN_FAIL ${r.exceptionOrNull()}"); return }
-        scanning = true; scanStarts++; scanStartedAt = lastScanAttempt
+        val cb = newScanCallback(); scanCb = cb
+        // Set before the call: a failure may come back before startScan returns, and must win.
+        scanning = true; scanStarts++; scanStartedAt = lastScanAttempt; scanStartedAtMs = System.currentTimeMillis()
+        val r = runCatching { scanner.startScan(listOf(filter), settings, cb) }
+        if (r.isFailure) { scanning = false; scanFailures++; log("SCAN_FAIL ${r.exceptionOrNull()}"); return }
         log("scan started (company 0x%04X, low latency, start #$scanStarts)".format(COMPANY_ID))
     }
 
@@ -139,8 +167,7 @@ class BleAir(
         if (!isEnabled) return
         val now = SystemClock.elapsedRealtime()
         if (scanning && now - scanStartedAt >= SCAN_REFRESH_MS && now - lastScanAttempt >= SCAN_RETRY_MS) {
-            runCatching { adapter?.bluetoothLeScanner?.stopScan(scanCallback) }
-            scanning = false
+            scanning = false   // startScan stops the current callback first
             log("scan refresh after ${(now - scanStartedAt) / 60_000} min")
         }
         if (!scanning && now - lastScanAttempt >= SCAN_RETRY_MS) startScan()
@@ -152,13 +179,18 @@ class BleAir(
         val r = object : BroadcastReceiver() {
             override fun onReceive(c: Context, i: Intent) {
                 when (i.getIntExtra(BluetoothAdapter.EXTRA_STATE, -1)) {
-                    BluetoothAdapter.STATE_TURNING_OFF -> { scanning = false; advertising = false }
+                    BluetoothAdapter.STATE_TURNING_OFF -> {
+                        // Best effort while the adapter may still accept it; Android throws once it is off.
+                        scanCb?.let { cb -> runCatching { adapter?.bluetoothLeScanner?.stopScan(cb) } }
+                        advCb?.let { cb -> runCatching { adapter?.bluetoothLeAdvertiser?.stopAdvertising(cb) } }
+                        scanning = false; advertising = false
+                    }
                     BluetoothAdapter.STATE_OFF -> {
-                        scanning = false; advertising = false   // Android dropped both; nothing to stop
+                        scanning = false; advertising = false   // Android dropped both
                         log("Bluetooth OFF: not broadcasting, not listening"); onBluetooth(false)
                     }
                     BluetoothAdapter.STATE_ON -> {
-                        log("Bluetooth ON: listening again")
+                        log("Bluetooth ON: starting the scan again")
                         scanning = false; lastScanAttempt = 0L   // a fresh adapter: start now, not after the retry wait
                         startScan(); onBluetooth(true)
                     }
@@ -172,13 +204,23 @@ class BleAir(
 
     fun stop() {
         receiver?.let { runCatching { appContext.unregisterReceiver(it) } }; receiver = null
-        runCatching { if (advertising) adapter?.bluetoothLeAdvertiser?.stopAdvertising(advCallback) }
-        runCatching { if (scanning) adapter?.bluetoothLeScanner?.stopScan(scanCallback) }
+        advCb?.let { cb -> runCatching { adapter?.bluetoothLeAdvertiser?.stopAdvertising(cb) } }
+        scanCb?.let { cb -> runCatching { adapter?.bluetoothLeScanner?.stopScan(cb) } }
         advertising = false; scanning = false
         log("stopped")
     }
 
     private fun log(msg: String) { Log.i(TAG, msg); onLog(msg) }
+
+    private fun scanErrorName(code: Int) = when (code) {
+        ScanCallback.SCAN_FAILED_ALREADY_STARTED -> "ALREADY_STARTED"
+        ScanCallback.SCAN_FAILED_APPLICATION_REGISTRATION_FAILED -> "APP_REGISTRATION_FAILED"
+        ScanCallback.SCAN_FAILED_INTERNAL_ERROR -> "INTERNAL_ERROR"
+        ScanCallback.SCAN_FAILED_FEATURE_UNSUPPORTED -> "FEATURE_UNSUPPORTED"
+        5 -> "OUT_OF_HARDWARE_RESOURCES"
+        6 -> "SCANNING_TOO_FREQUENTLY"
+        else -> "?"
+    }
 
     private fun advErrorName(code: Int) = when (code) {
         AdvertiseCallback.ADVERTISE_FAILED_DATA_TOO_LARGE -> "DATA_TOO_LARGE"
