@@ -6,11 +6,12 @@
  */
 import type { SavedGroupDto } from '../../../../packages/contracts/index.ts';
 import { api } from '../api.ts';
-import { t } from '../i18n.ts';
+import { L, t } from '../i18n.ts';
 import { TEMPLATE_LOOK } from '../present.ts';
+import { parseCode } from '../../../../packages/contracts/spoken.ts';
 import { qrSvg } from '../qr.ts';
 import { icon } from './icons.ts';
-import { S, SIMULATED, counts, chev, esc, failToast, go, num, on, render, roster, screen, sized, toast, ui } from './core.ts';
+import { S, SIMULATED, TPLS, tpl, counts, chev, esc, failToast, go, num, on, render, roster, screen, sized, toast, ui } from './core.ts';
 import { sbar, stPill, topBar } from './parts.ts';
 import { refresh, savePrefs } from './boot.ts';
 
@@ -149,15 +150,32 @@ export const inviteGroup = (uri: string): string | null => {
   return new URLSearchParams(m[1]).get('g');
 };
 
+/** The code as people say it: lowercase words in separate chips, then the number (field test 0.1.1). */
+export const codeChips = (words: string[], digits: string | null, big = false): string =>
+  `<div class="codechips${big ? ' big' : ''}" dir="ltr" lang="ur-Latn">${words.map((w) => `<span>${esc(w)}</span>`).join('')}${digits ? `<span class="num">${esc(digits)}</span>` : ''}</div>`;
+
+/** What the invite itself carries before joining: name, type, end time. Never a leader or a head count it cannot know. */
+function inviteFacts(uri: string): { name: string; type: string; endsH: number | null } {
+  const m = /^lostlink:\/\/join\?(.*)$/.exec(uri.trim()); const q = new URLSearchParams(m?.[1] ?? '');
+  const tp = TPLS.find((x) => String(x.id) === q.get('t'));
+  const x = Number(q.get('x'));
+  return { name: q.get('g') ?? '', type: tp ? L(TEMPLATE_LOOK[tp.key]!.name) : '', endsH: x > 0 ? Math.max(0, Math.round((x * 60000 - Date.now()) / 3600000)) : null };
+}
+
 screen('joinconfirm', { html: () => {
-  const name = ui.invite.trim() ? inviteGroup(ui.invite) ?? '' : ui.codeGroup.trim();
+  const byQr = !!ui.invite.trim();
+  const f = byQr ? inviteFacts(ui.invite) : { name: ui.codeGroup.trim(), type: '', endsH: null };
+  const pc = parseCode(ui.code);
+  const facts = [f.type, f.endsH !== null ? t('endsInH', { h: num(f.endsH) }) : ''].filter(Boolean).join(' · ');
   return `${sbar()}${topBar(t('jcTitle'), 'join')}
   <div class="body"><div class="card pad" style="text-align:center;border:2px solid var(--ink)">
     <div>${icon('people', 48)}</div>
-    <div class="h1" style="margin:8px 0">${t('jcGroup', { group: `<span dir="auto">${esc(name)}</span>` })}</div>
-    ${ui.code.trim() && !ui.invite.trim() ? `<div class="code" style="margin:8px 0">${esc(ui.code.trim().toUpperCase())}</div>` : ''}
-    <p class="muted">${t('jcYou', { name: `<b>${esc(ui.myName.trim())}</b>` })}</p></div>
-   <div class="note-box">${t('jcCheck')}</div>
+    <div class="h1" style="margin:8px 0">${t('jcGroup', { group: `<span dir="auto">${esc(f.name)}</span>` })}</div>
+    ${facts ? `<div class="muted">${facts}</div>` : ''}
+    ${!byQr && pc.canonical ? codeChips(pc.words, pc.digits) : ''}
+    <p class="muted">${t('jcYou', { name: `<b>${esc(ui.myName.trim())}</b>` })}</p>
+    <div class="faint" style="font-size:.84em">${t('jcLater')}</div></div>
+   <div class="note-box">${byQr ? t('jcCheck') : t('jcCheckCode')}</div>
   </div><div class="foot"><button class="btn" style="flex:1" data-go="join">${t('back')}</button><button class="btn primary big" style="flex:2" data-on="joinYes" ${ui.busy ? 'disabled' : ''}>${ui.busy ? t('checking') : t('jcYes')}</button></div>`;
 } });
 
@@ -165,28 +183,34 @@ screen('joinconfirm', { html: () => {
 
 function inviteHtml(): string {
   const inv = S.invite;
-  const code = inv?.spokenCode?.toUpperCase().split(' ').join(' · ');
-  const others = roster();
-  const seg = `<div class="seg" role="tablist" style="width:100%;margin-bottom:12px">${(['app', 'join'] as const).map((k) =>
+  const pc = inv?.spokenCode ? parseCode(inv.spokenCode) : null;
+  const others = roster().slice().sort((a, b) => b.lastNewSeqAt - a.lastNewSeqAt);
+  const look = TEMPLATE_LOOK[tpl()?.key ?? 'trip']!;
+  const seg = `<div class="seg" role="tablist" style="width:100%;margin-bottom:10px">${(['app', 'join'] as const).map((k) =>
     `<button role="tab" aria-selected="${ui.inviteTab === k}" class="${ui.inviteTab === k ? 'on' : ''}" style="flex:1" data-on="inviteTab" data-arg="${k}">${k === 'app' ? `${icon('share', 18)} ${t('tabApp')}` : `${icon('qr', 18)} ${t('tabJoin')}`}</button>`).join('')}</div>`;
   const body = ui.inviteTab === 'app'
-    ? `<div class="card pad"><div class="h2" style="margin-top:0">${t('tabApp')}</div>
+    ? `<div class="card pad"><div class="h2" style="margin-top:0">${t('tabAppH')}</div>
         <ol style="padding-inline-start:20px;margin:6px 0 12px;line-height:1.6"><li>${t('sendApp1')}</li><li>${t('sendApp2')}</li><li>${t('sendApp3')}</li></ol>
         <button class="btn primary big" style="width:100%" data-on="shareNow">${icon('share')} ${t('shareBtn')}</button>
         <div class="faint" style="font-size:.8em;margin-top:6px;text-align:center">${t('quickShareLine')}</div></div>
        <button class="btn ghost" style="width:100%" data-on="inviteTab" data-arg="join">${t('thenJoin')} ${chev()}</button>`
-    : `<div style="text-align:center">
-        <div class="card pad" role="status" aria-live="polite" style="border:2px solid var(--ink)"><div style="font-size:2em;font-weight:900" class="num">${num(others.length)}</div>
-         <div class="muted">${others.length ? t('joinedN', { n: num(others.length) }) : t('joinedNone')}</div>
-         ${others.length ? `<div class="chips" style="flex-wrap:wrap;justify-content:center;padding:8px 0 0">${others.slice().sort((a, b) => b.lastNewSeqAt - a.lastNewSeqAt).map((m) => `<span class="pill mute">${esc(m.name ?? '#' + m.idx)}</span>`).join('')}</div>` : ''}</div>
-        ${inv ? qrSvg(inv.qr) : ''}<div class="faint" style="font-size:.82em">${t('qrHint')}</div>
-        ${code ? `<div class="faint" style="margin-top:8px">${t('orSay')}</div><div class="code">${esc(code)}</div>
-          <div class="grid g2"><button class="btn" data-on="speak">${icon('speaker')} ${t('readAloud')}</button><button class="btn" data-on="copyInvite">${icon('link')} ${t('inviteLink').split(' ')[0]}</button></div>
-          <div class="note-box" style="text-align:start;margin-top:10px">${t('crowdNote', { code: `<b>${esc(inv!.spokenCode!.toUpperCase())}</b>`, group: `<b>${esc(S.group?.name ?? '')}</b>` })}</div>` : `<div class="note-box" style="text-align:start;margin-top:10px">${t('qrOnly')}</div>`}
-        <button class="btn ghost" style="width:100%;margin-top:10px;justify-content:flex-start;text-align:start" data-on="inviteTab" data-arg="app">${icon('share')} ${t('noAppYet')}</button></div>`;
-  return `${sbar()}${topBar(t('invitePeople'), 'map')}
+    : `<div class="joinline" role="status" aria-live="polite">${others.length
+          ? `<b class="num">${num(others.length)}</b> ${t('joinedK')} <span class="names">${others.slice(0, 6).map((m) => esc(m.name ?? '#' + m.idx)).join(', ')}${others.length > 6 ? ' …' : ''}</span>`
+          : `<span class="dotw" aria-hidden="true"></span> ${t('joinedNone')}`}</div>
+       <div class="card pad invcard">
+        <div class="faint" style="font-size:.78em">${t('groupLbl')} · ${L(look.name)}</div>
+        <div class="h1" dir="auto" style="margin:2px 0 6px;font-size:1.6em">${esc(S.group?.name ?? '')}</div>
+        ${inv ? qrSvg(inv.qr) : ''}<div class="faint" style="font-size:.8em;margin-bottom:4px">${t('qrHint')} · ${t('orSay')}</div>
+        ${pc ? `${codeChips(pc.words, pc.digits, true)}
+          <div class="faint" style="font-size:.82em;text-align:start">${t('codeHowTo', { group: `<b dir="auto">${esc(S.group?.name ?? '')}</b>` })}</div>
+          <button class="btn" style="width:100%;margin-top:8px;min-height:48px" data-on="speak">${icon('speaker')} ${t('readAloud')}</button>`
+          : `<div class="note-box" style="text-align:start;margin-top:8px">${t('qrOnly')}</div>`}
+       </div>
+       <button class="btn ghost" style="width:100%;justify-content:flex-start;text-align:start" data-on="inviteTab" data-arg="app">${icon('share')} ${t('noAppYet')}</button>
+       ${inv ? `<button class="btn ghost" style="width:100%;min-height:44px;font-size:.85em;margin-top:6px" data-on="copyInvite">${icon('link', 18)} ${t('copyLink')}</button>` : ''}`;
+  return `${sbar()}${topBar(t('invitePeople'), 'people')}
   <div class="body">${seg}${body}</div>
-  <div class="foot"><button class="btn primary big" data-go="map">${t('doneMap')}</button></div>`;
+  <div class="foot"><button class="btn primary big" style="flex:1" data-go="people">${t('done')}</button></div>`;
 }
 screen('invite', { live: true, html: inviteHtml });
 screen('announce', { live: true, html: inviteHtml });   // old name, kept for links

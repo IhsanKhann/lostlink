@@ -38,3 +38,19 @@ test('nearest code word mirrors SpokenCode.nearest (R7): ≤2 edits, no ties, ne
   assert.deepEqual(looksLikeCode('aasman goan patang 47').unknown, [{ word: 'goan', near: 'gaon' }]);
   assert.deepEqual(looksLikeCode('aasman cha').unknown, [], 'the word being typed is not judged yet');
 });
+
+test('field test 0.1.1: the code is accepted with any separator, any case, or none (sent to the core as "w w w nn")', async () => {
+  const { parseCode, looksLikeCode, SPOKEN_WORDS } = await import('../../../packages/contracts/spoken.ts');
+  for (const x of ['laal.aath.sarak.79', 'LAAL AATH SARAK 79', 'laalaathsarak79', 'laal-aath-sarak-79', 'Laal Aath Sarak79', 'LAAL · AATH · SARAK · 79', ' laal  aath sarak 79 ']) {
+    assert.equal(parseCode(x).canonical, 'laal aath sarak 79', x);
+    assert.ok(looksLikeCode(x).complete, x);
+  }
+  assert.equal(parseCode('laal aath sarak 7').canonical, null, 'two digits');
+  assert.equal(parseCode('laal aath').canonical, null, 'incomplete');
+  // Every 3-word code typed with no separator cuts back to exactly itself (2 097 152 codes; checked in full once, sampled here).
+  for (let i = 0; i < 4000; i++) {
+    const w = () => SPOKEN_WORDS[(i * 7919 + Math.floor(Math.random() * 1e6)) % SPOKEN_WORDS.length]!;
+    const [a, b, c] = [w(), w(), w()];
+    assert.equal(parseCode(a + b + c + '05').canonical, `${a} ${b} ${c} 05`, a + b + c);
+  }
+});

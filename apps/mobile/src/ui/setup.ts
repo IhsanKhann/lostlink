@@ -1,7 +1,7 @@
 /** Setup flow (prototype v2 §1): welcome · consent · templates · template detail · announce (QR + spoken code) · join. */
 import { icon } from './icons.ts';
 import { failToast, sized } from './core.ts';
-import { looksLikeCode } from '../../../../packages/contracts/spoken.ts';
+import { looksLikeCode, parseCode } from '../../../../packages/contracts/spoken.ts';
 import { api } from '../api.ts';
 import { L, setLangCode, t, type Lang } from '../i18n.ts';
 import { TEMPLATE_LOOK, actionLook, tintCss } from '../present.ts';
@@ -10,7 +10,7 @@ import { S, SIMULATED, TPLS, errText, esc, go, num, on, render, screen, toast, t
 import { chev } from './core.ts';
 import { sbar, topBar } from './parts.ts';
 import { savePrefs, refresh, refreshPermissions } from './boot.ts';
-import { inviteGroup, loadSaved, offAirThen, pinOfferDue } from './flow.ts';
+import { codeChips, inviteGroup, loadSaved, offAirThen, pinOfferDue } from './flow.ts';
 
 const themeTiles = (): string => ([['light', icon('sun'), t('day')], ['dark', icon('moon'), t('night')], ['sun', icon('contrast'), t('sun')]] as const)
   .map(([k, ic, lb]) => `<button class="tile ${ui.theme === k ? 'on' : ''}" style="align-items:center" data-on="theme" data-arg="${k}"><span style="font-size:1.4rem">${ic}</span><b>${lb}</b></button>`).join('');
@@ -102,12 +102,13 @@ async function doCreate(): Promise<void> {
 
 on('speak', () => {
   const c = S.invite?.spokenCode; if (!c) return;
-  try { const u = new SpeechSynthesisUtterance(c.split(' ').join('. ')); u.rate = 0.8; speechSynthesis.speak(u); } catch { /* no TTS */ }
+  try { const u = new SpeechSynthesisUtterance(`${S.group?.name ?? ''}. ${c.split(' ').join('. ')}`); u.rate = 0.8; speechSynthesis.speak(u); } catch { /* no TTS */ }
 });
 on('copyInvite', async () => { try { await navigator.clipboard.writeText(S.invite?.qr ?? ''); toast(t('copied')); } catch { toast(esc(S.invite?.qr ?? '')); } });
 
 screen('join', { html: () => {
   const h = looksLikeCode(ui.code);
+  const pc = parseCode(ui.code);
   return `${sbar()}${topBar(t('joinTitle'), 'groups')}
   <div class="body">
    ${ui.scanning ? `<div class="card pad"><video class="scan" id="scanv" playsinline muted></video><div class="faint" style="margin-top:6px">${t('scanning')}</div><button class="btn" style="margin-top:8px" data-on="stopScan">${t('stopScan')}</button></div>`
@@ -116,7 +117,8 @@ screen('join', { html: () => {
    ${ui.invite ? `<div class="note-box">${t('qrFound', { group: esc(inviteGroup(ui.invite) ?? '') })}</div>` : ''}
    <div class="card pad"><b>${t('orType')}</b>
     <input class="input num" style="margin-top:8px;text-align:start" id="jcode" data-model="code" data-redraw value="${esc(ui.code)}" placeholder="${t('codePh')}" autocomplete="off" autocapitalize="none" spellcheck="false">
-    ${ui.code.trim() ? `<div class="${h.complete ? 'in' : 'warn-ink'}" style="font-size:.8em;margin-top:6px">${h.complete ? t('wordsOk') : t('wordsSome', { n: num(h.known) })}</div>` : ''}
+    <div class="faint" style="font-size:.8em;margin-top:4px">${t('codeAnySep')}</div>
+    ${ui.code.trim() ? `${pc.words.length ? codeChips(pc.words, pc.digits) : ''}<div class="${h.complete ? 'in' : 'warn-ink'}" style="font-size:.8em;margin-top:4px" role="status">${h.complete ? t('wordsOk') : pc.ambiguous ? t('codeAmbig') : t('wordsSome', { n: num(pc.words.length) })}</div>` : ''}
     ${h.unknown.map((u) => u.near
       ? `<button class="btn ghost" style="width:100%;margin-top:6px;min-height:48px;justify-content:flex-start;text-align:start" data-on="useWord" data-arg="${esc(u.word)}|${esc(u.near)}">${icon('check')} ${t('didYouMean', { word: esc(u.word), near: `<b>${esc(u.near)}</b>` })}</button>`
       : `<div class="warn-box" style="margin:6px 0 0">${t('notCodeWord', { word: esc(u.word) })}</div>`).join('')}
@@ -155,7 +157,7 @@ async function doJoin(): Promise<void> {
   ui.busy = true; render();
   const r = ui.invite.trim()
     ? await api.group.joinByQr(ui.invite.trim(), ui.myName.trim())
-    : await api.group.joinByCode(ui.code, ui.codeGroup, ui.myName.trim());
+    : await api.group.joinByCode(parseCode(ui.code).canonical ?? ui.code, ui.codeGroup, ui.myName.trim());
   ui.busy = false;
   if (!r.ok) { failToast(r); render(); return; }
   stopScan(); ui.scanning = false; savePrefs();

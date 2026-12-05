@@ -76,7 +76,7 @@ export function headStrip(): string {
   const look = TEMPLATE_LOOK[tpl()?.key ?? 'trip']!;
   return `<div class="card" style="margin-bottom:8px;background:var(--invert);color:var(--on-invert);border-color:var(--invert)"><div class="row pad" style="padding:10px 14px">
     <div class="num" style="font-size:1.9em;font-weight:900;line-height:1">${c.here}/${c.total}</div>
-    <div class="sp">${t('here')} · ${L(look.name)}<div style="font-size:.74em;opacity:.8">${look.ic} ${t('directRelayed', { d: num(c.direct), r: num(c.relayed) })}</div></div>
+    <div class="sp">${t('here')} · <b dir="auto">${esc(S.group?.name ?? '')}</b><div style="font-size:.74em;opacity:.8">${look.ic} ${L(look.name)} · ${t('directRelayed', { d: num(c.direct), r: num(c.relayed) })}</div></div>
     ${c.lost ? `<span class="pill out">${num(c.lost)} ${icon('cross', 14)}</span>` : ''}${c.stale ? `<span class="pill warn">${num(c.stale)} ◐</span>` : ''}</div></div>`;
 }
 

@@ -19,7 +19,10 @@ export type Overlay =
 export const ui = {
   screen: 'startup', theme: 'auto' as Theme, lang: 'en' as Lang, size: 'normal' as 'normal' | 'large', onboarded: false,
   sel: null as number | null, q: '', filter: 'all' as 'all' | 'lost' | 'relayed' | 'pause',
-  headingUp: false, fitAll: false, layersOpen: false, heading: null as number | null, sheetOpen: true,
+  headingUp: false, fitAll: true, layersOpen: false, heading: null as number | null, sheetOpen: true,
+  sheet: 'min' as 'min' | 'half' | 'full', sheetDragH: null as number | null,
+  /** The map's real drawing box, measured after each render: size, and the band left between the top overlay and the sheet. */
+  mapBox: { w: 360, h: 600, top: 230, bottom: 540 },
   // setup
   tplKey: 'trip', groupName: '', myName: '', spoken: false, code: '', codeGroup: '', invite: '', busy: false, scanning: false, cam: '' as '' | 'denied' | 'none',
   permMissing: [] as string[],
@@ -125,6 +128,13 @@ export function applyLook(): void {
 }
 
 /** Redraw, keeping focus, caret and scroll positions (the prototype's renderKeep, generalised). */
+let lastHtml = '';
+let lastScreen = '';
+/** True while a finger is down or a scroll is still moving (cleared 800 ms after): timer redraws wait. */
+let touching = false;
+let touchTimer = 0;
+const touchEnd = (): void => { clearTimeout(touchTimer); touchTimer = window.setTimeout(() => { touching = false; }, 800); };
+
 export function render(): void {
   if (ui.holding) return;
   applyLook();
@@ -133,9 +143,17 @@ export function render(): void {
   const focusId = active && r.contains(active) ? active.id : '';
   const caret = focusId && 'selectionStart' in active! ? active!.selectionStart : null;
   const scrolls = [...r.querySelectorAll<HTMLElement>('[data-keep-scroll]')].map((el) => [el.dataset.keepScroll!, el.scrollTop] as const);
+  // Same screen: every scrollable area keeps its place, not only the ones marked data-keep-scroll (field test 0.1.1).
+  const sameScreen = lastScreen === ui.screen;
+  const areas = sameScreen ? [...r.querySelectorAll<HTMLElement>('.body,.scroll')].map((el) => el.scrollTop) : [];
   if (!S.group && !NO_GROUP_OK.has(ui.screen)) ui.screen = ui.onboarded ? 'groups' : 'welcome';   // left, expired or fresh start
   const sc = SCREENS[ui.screen] ?? SCREENS.welcome!;
-  r.innerHTML = sc.html() + overlayHtml() + modalHtml() + (ui.toast ? `<div class="toast" role="status">${ui.toast}${ui.toastFix ? ` <button class="btn" style="min-height:40px;margin-inline-start:8px" ${ui.toastFix.attrs}>${ui.toastFix.label}</button>` : ''}</div>` : '');
+  const html = sc.html() + overlayHtml() + modalHtml() + (ui.toast ? `<div class="toast" role="status">${ui.toast}${ui.toastFix ? ` <button class="btn" style="min-height:40px;margin-inline-start:8px" ${ui.toastFix.attrs}>${ui.toastFix.label}</button>` : ''}</div>` : '');
+  if (html === lastHtml && sameScreen) return;   // nothing changed: leave the DOM (and touch momentum) alone
+  lastHtml = html; lastScreen = ui.screen;
+  r.innerHTML = html;
+  for (const f of afterRender) f();
+  if (sameScreen) r.querySelectorAll<HTMLElement>('.body,.scroll').forEach((el, i) => { if (areas[i] !== undefined) el.scrollTop = areas[i]!; });
   for (const [k, top] of scrolls) { const el = r.querySelector<HTMLElement>(`[data-keep-scroll="${k}"]`); if (el) el.scrollTop = top; }
   if (focusId) {
     const n = document.getElementById(focusId) as HTMLInputElement | null;
@@ -144,7 +162,11 @@ export function render(): void {
 }
 
 /** Ticks from the core redraw only screens that show live data, and never mid-typing on a setup form. */
+/** Screens may measure the drawn DOM and ask for one more render (the map fits itself to the visible band). */
+export const afterRender: (() => void)[] = [];
+
 export function renderLive(): void {
+  if (touching) return;   // a timer redraw mid-scroll kills the momentum; alerts call render() directly and are not held
   if (ui.overlays.length || SCREENS[ui.screen]?.live) render();
 }
 
@@ -181,6 +203,9 @@ export function wire(): void {
     if (el.dataset.on) { void HANDLERS[el.dataset.on]?.(el.dataset.arg ?? '', el); return; }
     if (el.dataset.go) go(el.dataset.go);
   });
+  for (const ev of ['touchstart', 'pointerdown'] as const) r.addEventListener(ev, () => { touching = true; clearTimeout(touchTimer); }, { passive: true });
+  for (const ev of ['touchend', 'touchcancel', 'pointerup', 'pointercancel'] as const) r.addEventListener(ev, touchEnd, { passive: true });
+  r.addEventListener('scroll', () => { touching = true; touchEnd(); }, { passive: true, capture: true });
   r.addEventListener('input', (ev) => {
     const el = ev.target as HTMLInputElement;
     if (el.dataset.oninput) { void HANDLERS[el.dataset.oninput]?.(el.value, el); return; }

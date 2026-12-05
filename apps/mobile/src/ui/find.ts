@@ -1,7 +1,7 @@
 /** Find people (prototype v2 §2): map · people · person + history · find arrow · call · ring. All from the roster projection. */
 import { icon } from './icons.ts';
 import { leaderTag } from './parts.ts';
-import { failToast, sized } from './core.ts';
+import { afterRender, failToast, sized } from './core.ts';
 import type { MemberDto } from '../../../../packages/contracts/index.ts';
 import { api } from '../api.ts';
 import { L, t } from '../i18n.ts';
@@ -20,14 +20,19 @@ const matches = (m: MemberDto): boolean => !ui.q.trim() || (m.name ?? '').toLowe
 // ---------------------------------------------------------------- MAP — offline radial "GPS view", no tiles
 
 function mapSVG(): string {
-  const W = 350, H = 560, cx = W / 2, cy = 250;
-  const far = Math.max(250, ...roster().map((m) => m.distanceM ?? 0));
-  const scale = ui.fitAll ? far : 250;
-  const R = (d: number) => Math.min(165, 150 * Math.sqrt(d / scale));
+  // Drawn at the map area's real size (no cropping), centred in the band the overlays and the sheet leave visible,
+  // and fitted to the farthest person with a position (field test 0.1.1). One person alone → centred.
+  const { w: W, h: H, top, bottom } = ui.mapBox;
+  const cx = W / 2, cy = (top + bottom) / 2;
+  const room = Math.max(40, Math.min((bottom - top) / 2 - 34, W / 2 - 64));
+  const placed = roster().filter((m) => m.status !== 'PAUSED' && m.distanceM !== null && m.bearingDeg !== null);
+  const far = Math.max(20, ...placed.map((m) => m.distanceM!));
+  const scale = ui.fitAll ? far * 1.1 : 250;
+  const R = (d: number) => Math.min(room, room * Math.sqrt(d / scale));
   const rot = ui.headingUp && ui.heading !== null ? -ui.heading : 0;
   const pos = (d: number, b: number) => { const a = (b + rot - 90) * Math.PI / 180; return [cx + R(d) * Math.cos(a), cy + R(d) * Math.sin(a)] as const; };
   const q = ui.q.trim().toLowerCase();
-  const ringsAt = ui.fitAll ? [scale / 5, scale / 2, scale].map((x) => Math.round(x / 10) * 10) : [50, 100, 250];
+  const ringsAt = ui.fitAll ? [...new Set([scale / 4, scale / 2, scale].map((x) => Math.max(5, Math.round(x / 5) * 5)))] : [50, 100, 250];
   let g = `<rect width="${W}" height="${H}" fill="var(--map-bg)"/>`;
   for (let x = 0; x < W; x += 35) g += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="var(--map-grid)" stroke-width="1"/>`;
   for (let y = 0; y < H; y += 35) g += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--map-grid)" stroke-width="1"/>`;
@@ -54,7 +59,8 @@ function mapSVG(): string {
     const [x, y] = pos(m.distanceM, m.bearingDeg);
     const hit = !!q && (m.name ?? '').toLowerCase().includes(q); const dim = !!q && !hit; const sel = ui.sel === m.idx;
     const tn = `var(--m-${['sell', 'khata', 'galla', 'stock', 'buy', 'exp', 'loan', 'rep'][m.idx % 8]}`;
-    g += `<g class="marker" data-on="pick" data-arg="${m.idx}" opacity="${dim ? 0.25 : m.status === 'OK' ? 1 : 0.85}">
+    g += `<g class="marker" data-on="pick" data-arg="${m.idx}" role="button" aria-label="${esc(m.name ?? '#' + m.idx)}" opacity="${dim ? 0.25 : m.status === 'OK' ? 1 : 0.85}">
+      <circle cx="${x}" cy="${y + 8}" r="26" fill="transparent"/>
       ${sel || hit ? `<circle cx="${x}" cy="${y}" r="24" fill="none" stroke="var(--primary)" stroke-width="3"/>` : ''}
       <circle cx="${x}" cy="${y}" r="17" fill="${tn}-bg)" stroke="${stColor(m.status)}" stroke-width="3.5" ${m.status !== 'OK' ? 'stroke-dasharray="5 3"' : ''}/>
       <text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="${tn})" font-family="Inter,sans-serif">${esc((m.name ?? '#').slice(0, 2))}</text>
@@ -64,7 +70,7 @@ function mapSVG(): string {
   const meRot = ui.headingUp ? 0 : ui.heading ?? 0;
   g += `${ui.heading !== null ? `<g transform="rotate(${meRot} ${cx} ${cy})"><path d="M${cx} ${cy - 26} L${cx + 11} ${cy - 4} L${cx - 11} ${cy - 4} Z" fill="var(--primary)" opacity=".85"/></g>` : ''}
      <circle cx="${cx}" cy="${cy}" r="11" fill="var(--primary)" stroke="var(--surface)" stroke-width="4"/>`;
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${t('map')}">${g}</svg>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${t('map')}">${g}</svg>`;
 }
 
 screen('map', { live: true, tab: 'map', html: () => {
@@ -72,11 +78,11 @@ screen('map', { live: true, tab: 'map', html: () => {
   const list = roster().filter(matches);
   const empty = roster().length === 0;
   return `${sbar()}
-  <div class="mapwrap">${mapSVG()}
+  <div class="mapwrap sh-${ui.sheet}">${mapSVG()}
    <div class="mapover">
     <div class="search" style="box-shadow:var(--shadow)">${icon('search')}<input id="mq" data-model="q" data-redraw placeholder="${t('search')}" value="${esc(ui.q)}" autocomplete="off"></div>
     ${headStrip()}
-    <div class="row" style="gap:6px"><button class="btn" style="min-height:44px;box-shadow:var(--shadow)" data-on="openInvite">${icon('plus')} ${t('invitePeople')}</button><button class="btn" style="min-height:44px;box-shadow:var(--shadow)" data-on="legend">${icon('question')} ${t('legendShort')}</button></div>
+    <div class="row" style="gap:6px"><button class="btn" style="min-height:44px;box-shadow:var(--shadow);flex:1;white-space:nowrap;padding:0 10px" data-on="openInvite">${icon('plus')} ${t('invitePeople')}</button><button class="btn" style="min-height:44px;box-shadow:var(--shadow);white-space:nowrap;padding:0 12px" data-on="legend">${icon('question')} ${t('legendShort')}</button></div>
    </div>
    <div class="mapbtns">
     <button class="iconbtn" title="${t('layers')}" aria-label="${t('layers')}" aria-expanded="${ui.layersOpen}" data-on="layers">${icon('layers')}</button>
@@ -87,26 +93,83 @@ screen('map', { live: true, tab: 'map', html: () => {
      <button class="row lrow" data-on="fitAll"><span class="sp">${t('fitAll')}</span><span class="toggle ${ui.fitAll ? 'on' : ''}" aria-hidden="true"></span></button>
      <button class="row lrow" data-on="headingUp"><span class="sp">${t('headingUpL')}</span><span class="toggle ${ui.headingUp ? 'on' : ''}" aria-hidden="true"></span></button>
      <div class="faint" style="font-size:.78em">${ui.headingUp && ui.heading === null ? t('noCompass') : t('ringsNote')}</div></div>` : ''}
-   <div class="sheet"><div class="grab"></div>
+   <div class="sheet mapsheet snap-${ui.sheet}" style="${ui.sheetDragH !== null ? `height:${ui.sheetDragH}px;transition:none` : ''}">
+    <button class="grabbtn" data-on="sheetTap" aria-expanded="${ui.sheet !== 'min'}" aria-controls="maplist" aria-label="${t('sheetLabel', { n: String(roster().length + 1) })}. ${t('sheetState_' + ui.sheet as 'sheetState_min')}. ${t('sheetHint')}">
+     <span class="grab" aria-hidden="true"></span><span class="grablbl">${icon('people', 18)} ${t('peopleN', { n: num(roster().length + 1) })}<span class="faint"> · ${t('sheetState_' + ui.sheet as 'sheetState_min')}</span></span></button>
+    <span class="sr" role="status" aria-live="polite">${t('sheetState_' + ui.sheet as 'sheetState_min')}</span>
+    <div class="sheetbody" id="maplist" ${ui.sheet === 'min' ? 'hidden' : ''}>
     ${empty ? `<div class="pad" style="text-align:center"><b>${t('lookingTitle')}</b><div class="faint" style="font-size:.84em;margin-top:4px">${ui.joinedAt && Date.now() - ui.joinedAt > 20000 ? t('searchAdvice') : t('lookingSub')}</div>${ui.joinedAt && Date.now() - ui.joinedAt > 20000 ? `<button class="btn" style="margin-top:8px" data-on="openInvite">${icon('qr')} ${t('showCode')}</button>` : ''}</div>` : ''}
     ${s ? `<div class="row" style="padding:4px 12px 8px">${av(s)}<div class="sp"><b>${nameOf(s.idx)}</b> ${s.leader ? leaderTag() : ''}<div style="font-size:.8em">${stPill(s.status, s)} <span class="muted">${lastHeard(s)}</span></div></div>
       <div style="text-align:end"><div class="num" style="font-weight:900;font-size:1.2em">${fmtDist(s.distanceM)}</div><div class="faint num" style="font-size:.75em">${dir8(s.bearingDeg)}</div></div></div>
       <div class="ract">${roundBtn('compass', t('find'), 'data-go="find"', true)}${roundBtn('text', t('details'), `data-on="profile" data-arg="${s.idx}"`)}${roundBtn('phone', t('call'), 'data-go="call"')}${roundBtn('bell-ring', t('ringShort'), `data-on="ring" data-arg="${s.idx}"`)}</div>` : ''}
-    <div class="scroll" style="border-top:1px solid var(--border)" data-keep-scroll="maplist">${list.map((m) => `<div class="list-row" data-on="pick" data-arg="${m.idx}" style="${ui.sel === m.idx ? 'background:var(--primary-soft)' : ''}">${av(m, 38)}<div class="sp"><b>${nameOf(m.idx)}</b><div class="faint" style="font-size:.76em">${m.status === 'PAUSED' ? t('paused') : lastHeard(m) + ' · ' + route(m)}</div></div>${m.status === 'PAUSED' || m.distanceM === null ? '' : `<span class="num" style="font-weight:800">${fmtDist(m.distanceM)}</span>${arrow(rel(m.bearingDeg), stColor(m.status), 32)}`}</div>`).join('')}</div>
-   </div>
+    <div class="scroll" style="border-top:1px solid var(--border)" data-keep-scroll="maplist">${list.map((m) => `<div class="list-row" data-on="pick" data-arg="${m.idx}" style="${ui.sel === m.idx ? 'background:var(--primary-soft)' : ''}">${av(m, 38)}<div class="sp"><b>${nameOf(m.idx)}</b><div class="faint" style="font-size:.76em">${m.status === 'PAUSED' ? t('paused') : lastHeard(m) + ' · ' + route(m)}</div></div>${m.status === 'PAUSED' ? '' : m.distanceM === null ? `<span class="pill mute">${t('noPosShort')}</span>` : `<span class="num" style="font-weight:800">${fmtDist(m.distanceM)}</span>${arrow(rel(m.bearingDeg), stColor(m.status), 32)}`}</div>`).join('')}</div>
+   </div></div>
   </div>${tabs('map')}`;
 } });
 
 on('headingUp', () => { ui.headingUp = !ui.headingUp; render(); });
 on('layers', () => { ui.layersOpen = !ui.layersOpen; render(); });
 /** Locate me: back to the rings around me, nobody selected (the map is always centred on this phone). */
-on('locate', () => { ui.fitAll = false; ui.sel = null; ui.layersOpen = false; render(); });
+on('locate', () => { ui.fitAll = true; ui.sel = null; ui.layersOpen = false; render(); });
+
+/** Measure the map's real box and the visible band; re-render once when it changed (rotation, sheet moved, fonts). */
+afterRender.push(() => {
+  if (ui.screen !== 'map') return;
+  const wrap = document.querySelector<HTMLElement>('.mapwrap'); if (!wrap) return;
+  const wr = wrap.getBoundingClientRect();
+  const over = document.querySelector<HTMLElement>('.mapover')?.getBoundingClientRect();
+  const sheet = document.querySelector<HTMLElement>('.mapsheet')?.getBoundingClientRect();
+  const box = { w: Math.round(wr.width), h: Math.round(wr.height), top: Math.round((over?.bottom ?? wr.top) - wr.top) + 8, bottom: Math.round((sheet?.top ?? wr.bottom) - wr.top) - 8 };
+  if (box.w < 50 || box.h < 50) return;
+  const b = ui.mapBox;
+  if (Math.abs(b.w - box.w) + Math.abs(b.h - box.h) + Math.abs(b.top - box.top) + Math.abs(b.bottom - box.bottom) > 4) { ui.mapBox = box; requestAnimationFrame(() => render()); }
+});
 /** Round action under the selected person (brief: round action row); the label is always visible. */
 function roundBtn(ic: string, label: string, attrs: string, primary = false): string {
   return `<button class="rbtn${primary ? ' on' : ''}" ${attrs}><span class="rc">${icon(ic, 24)}</span><span class="rl">${label}</span></button>`;
 }
 on('fitAll', () => { ui.fitAll = !ui.fitAll; render(); });
-on('pick', async (arg) => { ui.sel = Number(arg); ui.findSamples = []; render(); await loadTrail(); });
+on('pick', async (arg) => { ui.sel = Number(arg); ui.findSamples = []; if (ui.sheet === 'min') ui.sheet = 'half'; render(); await loadTrail(); });
+
+// ---------------------------------------------------------------- people sheet on the map: handle · half · full (field test 0.1.1)
+// Drag the handle (snaps to the nearest), tap it to show/hide, or use the arrow keys on it. Renders keep the dragged height.
+const SNAPS = ['min', 'half', 'full'] as const;
+let drag: { y: number; h: number; moved: boolean } | null = null;
+let swallowTap = false;
+on('sheetTap', () => { if (swallowTap) { swallowTap = false; return; } ui.sheet = ui.sheet === 'min' ? 'half' : 'min'; render(); });
+const sheetEl = (): HTMLElement | null => document.querySelector<HTMLElement>('.mapsheet');
+const wrapH = (): number => document.querySelector<HTMLElement>('.mapwrap')?.clientHeight ?? 600;
+document.addEventListener('pointerdown', (e) => {
+  const h = (e.target as HTMLElement).closest('.grabbtn'); const el = sheetEl();
+  if (!h || !el) return;
+  drag = { y: e.clientY, h: el.getBoundingClientRect().height, moved: false };
+});
+document.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const dy = drag.y - e.clientY;
+  if (!drag.moved && Math.abs(dy) < 6) return;
+  drag.moved = true;
+  ui.sheetDragH = Math.max(56, Math.min(wrapH() - 8, drag.h + dy));
+  const el = sheetEl(); if (el) { el.style.transition = 'none'; el.style.height = `${ui.sheetDragH}px`; }
+  e.preventDefault();
+}, { passive: false });
+const endDrag = (): void => {
+  if (!drag) return;
+  const moved = drag.moved; drag = null;
+  if (!moved || ui.sheetDragH === null) return;
+  const f = ui.sheetDragH / wrapH();
+  ui.sheet = f < 0.25 ? 'min' : f < 0.72 ? 'half' : 'full';
+  ui.sheetDragH = null; swallowTap = true; setTimeout(() => { swallowTap = false; }, 350);
+  render();
+};
+document.addEventListener('pointerup', endDrag);
+document.addEventListener('pointercancel', endDrag);
+document.addEventListener('keydown', (e) => {
+  if (!(e.target as HTMLElement).closest?.('.grabbtn')) return;
+  const i = SNAPS.indexOf(ui.sheet);
+  if (e.key === 'ArrowUp' && i < 2) { ui.sheet = SNAPS[i + 1]!; render(); e.preventDefault(); (document.querySelector('.grabbtn') as HTMLElement | null)?.focus(); }
+  if (e.key === 'ArrowDown' && i > 0) { ui.sheet = SNAPS[i - 1]!; render(); e.preventDefault(); (document.querySelector('.grabbtn') as HTMLElement | null)?.focus(); }
+});
 on('profile', async (arg) => { ui.sel = Number(arg); go('profile'); await loadTrail(); });
 
 async function loadTrail(): Promise<void> {

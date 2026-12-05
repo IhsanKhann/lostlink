@@ -32,6 +32,7 @@ for (const [theme, vars] of Object.entries(THEMES)) {
     });
   }
 }
-test('text floor from DONE_PLAN: >= 17 px, Urdu >= 19 px', () => {
-  assert.match(CSS, /--fs:17px/); assert.match(CSS, /html\[lang=ur\]\{[^}]*--fs:19px/);
+// Field test 0.1.1 on 3 phones (Ihsan): 17/19 px was too big; the floor is now 15 px, Urdu 17 px (Large: 17 / 19).
+test('text floor: >= 15 px, Urdu >= 17 px', () => {
+  assert.match(CSS, /--fs:15px/); assert.match(CSS, /html\[lang=ur\]\{[^}]*--fs:17px/);
 });

@@ -55,3 +55,28 @@ video.scan{width:100%;border-radius:12px;background:#000;aspect-ratio:1/1;object
 .seg>button+button{border-inline-start:1.5px solid var(--ink)}
 .seg>button.on{background:var(--ink);color:var(--surface)}
 .seg>button:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
+
+/* Map people sheet: handle only · half · full; stays inside .mapwrap, so the proof strip and red banners stay visible */
+.mapsheet{max-height:none;transition:height .22s ease;touch-action:none}
+.mapsheet.snap-min{height:60px}.mapsheet.snap-half{height:46%}.mapsheet.snap-full{height:calc(100% - 8px)}
+.mapsheet .sheetbody{display:flex;flex-direction:column;flex:1;min-height:0}.mapsheet .sheetbody[hidden]{display:none}
+.mapsheet .scroll{flex:1;min-height:0;touch-action:pan-y}
+.grabbtn{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;min-height:52px;border:0;background:none;color:var(--ink);font:inherit;cursor:grab;padding:0 0 6px;touch-action:none}
+.grabbtn .grab{margin:8px auto 2px}.grablbl{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.85em}
+.grabbtn:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:24px 24px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Invite: one-line joined counter, the group's card, the code as spoken chips */
+.joinline{display:flex;align-items:center;gap:8px;font-weight:700;padding:2px 4px 8px;white-space:nowrap;min-width:0}
+.joinline .names{font-weight:400;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;min-width:0}
+.joinline .dotw{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink-3);animation:llpulse 1.6s ease-in-out infinite}
+@keyframes llpulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.joinline .dotw{animation:none}.mapsheet{transition:none}}
+.invcard{text-align:center;border:2px solid var(--ink)}.invcard .qr{width:160px;height:160px;margin:4px auto}
+.codechips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0}
+.codechips span{font:800 1.05em var(--font-latin);letter-spacing:.5px;padding:6px 12px;border:2px dashed var(--warn-line);border-radius:10px;background:var(--secondary-soft);color:var(--ink);text-transform:lowercase}
+.codechips{flex-wrap:nowrap}.codechips span{white-space:nowrap}.codechips.big span{font-size:1.15em;padding:6px 10px}
+.body{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+
+/* Map buttons ride above the people sheet, whatever its position */
+.mapwrap.sh-min .mapbtns{bottom:76px}.mapwrap.sh-half .mapbtns{bottom:calc(46% + 12px)}.mapwrap.sh-full .mapbtns{display:none}
+.marker{-webkit-tap-highlight-color:transparent}

@@ -6,6 +6,7 @@ export type Lang = 'en' | 'ro' | 'ur';
 
 const en = {
   pinH: 'Put LOSTLINK on your home screen', pinD: 'Apps sent by Quick Share get no icon. Add one so you can find LOSTLINK fast in an emergency.', pinBtn: 'Add LOSTLINK to your home screen', pinNo: 'This phone cannot add it. Find LOSTLINK in your app list.', notNow: 'Not now', pinAdd: 'Add to home screen',
+  joinedK: 'joined:', noPosShort: 'No position yet', groupLbl: 'Group', copyLink: 'Copy invite link', codeHowTo: 'They type the group name {group}, then these 3 words and the number. Spaces and capitals don’t matter.', codeAnySep: 'Spaces, dots and capitals don’t matter.', codeAmbig: 'Put spaces between the words.', jcLater: 'The leader and the others appear as soon as your phone hears them.', jcCheckCode: 'The group name must be exactly what the leader said, or you join an empty group of your own.', peopleN: '{n} people', sheetLabel: 'People list, {n} people', sheetState_min: 'hidden', sheetState_half: 'half open', sheetState_full: 'full screen', sheetHint: 'Tap to show or hide, or drag',
   stStarting: 'Starting Bluetooth…', stPerms: 'Checking permissions…', stRestore: 'Restoring your groups…',
   stShelfBad: 'Your saved groups could not be read on this phone. They are not deleted. You can still join or create a group.', auto: 'Auto',
   why: 'Why these permissions?', next: 'Next', skip: 'Skip', done: 'Done', stay: 'Stay', closeApp: 'Close app', exitH: 'Close LOSTLINK?',
@@ -17,10 +18,10 @@ const en = {
   switchYes: 'Switch', forgetConfirm: 'Forget “{group}”? Its data is deleted from this phone.', forgetYes: 'Forget', jcTitle: 'Check the group',
   jcGroup: 'Join group “{group}”?', jcYou: 'You will appear as {name}.',
   jcCheck: 'Make sure this is the group your leader just showed you. In a crowd, other groups may be nearby.', jcYes: 'Join',
-  invitePeople: 'Invite people', tabApp: '1. Send the app', tabJoin: '2. Let them join',
+  invitePeople: 'Invite people', tabApp: 'Send app', tabJoin: 'Show code', tabAppH: '1. Send the app',
   sendApp1: 'Tap Share this app and choose Quick Share (no internet needed).', sendApp2: 'Their phone asks “Receive?” — they tap Accept.',
   sendApp3: 'Then it asks to “Install unknown app”. That is normal: allow it once.', thenJoin: 'When they have the app: let them join',
-  joinedNone: 'Nobody has joined yet. Show this code.', joinedN: '{n} joined', showCode: 'Show code again',
+  joinedNone: '0 joined · waiting…', joinedN: '{n} joined', showCode: 'Show code again',
   searchAdvice: 'Still searching. Stand next to the person who read the code, and keep Bluetooth on.', legendShort: 'Labels',
   legendH: 'What do the labels mean?', lgOk: 'Heard in the last minute. Close enough to reach by Bluetooth, directly or through someone.',
   lgStale: 'Not heard for over a minute. Often just a pocket or a wall. Keep an eye out.',
@@ -148,6 +149,7 @@ type Catalogue = Record<Key, string>;
 
 const ro: Catalogue = {
   pinH: 'LOSTLINK home screen par rakhein', pinD: 'Quick Share se aayi apps ka icon nahi banta. Icon lagayein taake emergency mein jaldi milay.', pinBtn: 'LOSTLINK home screen par lagayein', pinNo: 'Yeh phone icon nahi laga sakta. Apps ki list mein LOSTLINK dhoondein.', notNow: 'Abhi nahi', pinAdd: 'Home screen par lagayein',
+  joinedK: 'join hue:', noPosShort: 'Abhi jagah nahi', groupLbl: 'Group', copyLink: 'Invite link copy karein', codeHowTo: 'Woh group ka naam {group} likhein, phir yeh 3 alfaaz aur number. Spaces aur capital se farq nahi parta.', codeAnySep: 'Spaces, dots aur capital se farq nahi parta.', codeAmbig: 'Alfaaz ke beech space dein.', jcLater: 'Leader aur baqi log jaise hi aap ka phone unhein sune, nazar aa jayenge.', jcCheckCode: 'Group ka naam bilkul wohi ho jo leader ne bataya, warna aap apne khaali group mein chale jayenge.', peopleN: '{n} log', sheetLabel: 'Logon ki list, {n} log', sheetState_min: 'chhupi hui', sheetState_half: 'aadhi khuli', sheetState_full: 'poori screen', sheetHint: 'Dikhane ya chhupane ke liye dabayein, ya khinchein',
   stStarting: 'Bluetooth shuru ho raha…', stPerms: 'Ijazatein check ho rahi…', stRestore: 'Aap ke groups wapas aa rahe…',
   stShelfBad: 'Is phone par aap ke mehfooz groups parhe nahi ja sake. Woh mitaye nahi gaye. Aap phir bhi group join ya bana sakte hain.',
   auto: 'Auto', why: 'Yeh ijazatein kyun?', next: 'Aage', skip: 'Chhorein', done: 'Ho gaya', stay: 'Rukein', closeApp: 'App band karein',
@@ -161,11 +163,11 @@ const ro: Catalogue = {
   forgetConfirm: '“{group}” bhool jayein? Is ka data is phone se mit jayega.', forgetYes: 'Bhool jayein', jcTitle: 'Group check karein',
   jcGroup: 'Group “{group}” join karein?', jcYou: 'Aap {name} ke naam se nazar ayenge.',
   jcCheck: 'Yaqeen karein ke yeh wohi group hai jo leader ne abhi dikhaya. Hujoom mein doosre groups bhi qareeb ho sakte hain.',
-  jcYes: 'Join karein', invitePeople: 'Logon ko bulayein', tabApp: '1. App bhejein', tabJoin: '2. Join karwayein',
+  jcYes: 'Join karein', invitePeople: 'Logon ko bulayein', tabApp: 'App bhejein', tabJoin: 'Code dikhayein', tabAppH: '1. App bhejein',
   sendApp1: 'Yeh app share karein dabayein aur Quick Share chunein (internet ki zaroorat nahi).',
   sendApp2: 'Un ka phone poochega “Receive?” — woh Accept dabayein.',
   sendApp3: 'Phir “Install unknown app” poochega. Yeh aam baat hai: ek dafa ijazat dein.', thenJoin: 'Jab app aa jaye: join karwayein',
-  joinedNone: 'Abhi koi join nahi hua. Yeh code dikhayein.', joinedN: '{n} join ho gaye', showCode: 'Code dobara dikhayein',
+  joinedNone: '0 join hue · intezar…', joinedN: '{n} join ho gaye', showCode: 'Code dobara dikhayein',
   searchAdvice: 'Abhi dhoond rahe hain. Code sunane wale ke paas khare hon aur Bluetooth on rakhein.', legendShort: 'Nishaniyan',
   legendH: 'Nishaniyon ka matlab kya hai?', lgOk: 'Pichle minute mein suna gaya. Bluetooth se pohanch mein, seedha ya kisi ke zariye.',
   lgStale: 'Ek minute se zyada nahi suna. Aksar sirf jeb ya deewar. Nazar rakhein.',
@@ -275,6 +277,7 @@ const ro: Catalogue = {
 
 const ur: Catalogue = {
   pinH: 'لاسٹ لنک ہوم اسکرین پر رکھیں', pinD: 'کوئیک شیئر سے آئی ایپس کا آئیکن نہیں بنتا۔ آئیکن لگائیں تاکہ ایمرجنسی میں جلدی ملے۔', pinBtn: 'لاسٹ لنک ہوم اسکرین پر لگائیں', pinNo: 'یہ فون آئیکن نہیں لگا سکتا۔ ایپس کی فہرست میں لاسٹ لنک ڈھونڈیں۔', notNow: 'ابھی نہیں', pinAdd: 'ہوم اسکرین پر لگائیں',
+  joinedK: 'شامل ہوئے:', noPosShort: 'ابھی جگہ نہیں', groupLbl: 'گروپ', copyLink: 'دعوت کا لنک کاپی کریں', codeHowTo: 'وہ گروپ کا نام {group} لکھیں، پھر یہ 3 الفاظ اور نمبر۔ اسپیس اور بڑے چھوٹے حروف سے فرق نہیں پڑتا۔', codeAnySep: 'اسپیس، نقطے اور بڑے چھوٹے حروف سے فرق نہیں پڑتا۔', codeAmbig: 'الفاظ کے بیچ اسپیس دیں۔', jcLater: 'لیڈر اور باقی لوگ جیسے ہی آپ کا فون انہیں سنے، نظر آ جائیں گے۔', jcCheckCode: 'گروپ کا نام بالکل وہی ہو جو لیڈر نے بتایا، ورنہ آپ اپنے خالی گروپ میں چلے جائیں گے۔', peopleN: '{n} لوگ', sheetLabel: 'لوگوں کی فہرست، {n} لوگ', sheetState_min: 'چھپی ہوئی', sheetState_half: 'آدھی کھلی', sheetState_full: 'پوری اسکرین', sheetHint: 'دکھانے یا چھپانے کے لیے دبائیں، یا کھینچیں',
   stStarting: 'بلوٹوتھ شروع ہو رہا ہے…', stPerms: 'اجازتیں دیکھی جا رہی ہیں…', stRestore: 'آپ کے گروپ واپس آ رہے ہیں…',
   stShelfBad: 'اس فون پر آپ کے محفوظ گروپ پڑھے نہیں جا سکے۔ وہ مٹائے نہیں گئے۔ آپ پھر بھی گروپ میں شامل ہو سکتے ہیں یا بنا سکتے ہیں۔',
   auto: 'خودکار', why: 'یہ اجازتیں کیوں؟', next: 'آگے', skip: 'چھوڑیں', done: 'ہو گیا', stay: 'رکیں', closeApp: 'ایپ بند کریں',
@@ -287,10 +290,10 @@ const ur: Catalogue = {
   forgetConfirm: '“{group}” بھول جائیں؟ اس کا ڈیٹا اس فون سے مٹ جائے گا۔', forgetYes: 'بھول جائیں', jcTitle: 'گروپ دیکھ لیں',
   jcGroup: 'گروپ “{group}” میں شامل ہوں؟', jcYou: 'آپ {name} کے نام سے نظر آئیں گے۔',
   jcCheck: 'یقین کریں کہ یہ وہی گروپ ہے جو لیڈر نے ابھی دکھایا۔ ہجوم میں دوسرے گروپ بھی قریب ہو سکتے ہیں۔', jcYes: 'شامل ہوں',
-  invitePeople: 'لوگوں کو بلائیں', tabApp: '1۔ ایپ بھیجیں', tabJoin: '2۔ شامل کروائیں',
+  invitePeople: 'لوگوں کو بلائیں', tabApp: 'ایپ بھیجیں', tabJoin: 'کوڈ دکھائیں', tabAppH: '1۔ ایپ بھیجیں',
   sendApp1: 'یہ ایپ شیئر کریں دبائیں اور کوئیک شیئر چنیں (انٹرنیٹ کی ضرورت نہیں)۔', sendApp2: 'ان کا فون پوچھے گا “Receive?” — وہ Accept دبائیں۔',
   sendApp3: 'پھر “Install unknown app” پوچھے گا۔ یہ عام بات ہے: ایک دفعہ اجازت دیں۔', thenJoin: 'جب ایپ آ جائے: شامل کروائیں',
-  joinedNone: 'ابھی کوئی شامل نہیں ہوا۔ یہ کوڈ دکھائیں۔', joinedN: '{n} شامل ہو گئے', showCode: 'کوڈ دوبارہ دکھائیں',
+  joinedNone: '0 شامل ہوئے · انتظار…', joinedN: '{n} شامل ہو گئے', showCode: 'کوڈ دوبارہ دکھائیں',
   searchAdvice: 'ابھی ڈھونڈ رہے ہیں۔ کوڈ سنانے والے کے پاس کھڑے ہوں اور بلوٹوتھ آن رکھیں۔', legendShort: 'نشانیاں',
   legendH: 'نشانیوں کا مطلب کیا ہے؟', lgOk: 'پچھلے منٹ میں سنا گیا۔ بلوٹوتھ سے پہنچ میں، سیدھا یا کسی کے ذریعے۔',
   lgStale: 'ایک منٹ سے زیادہ نہیں سنا۔ اکثر صرف جیب یا دیوار۔ نظر رکھیں۔',

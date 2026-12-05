@@ -36,7 +36,39 @@ export function nearestWord(word: string): string | null {
   return scored.length > 1 && scored[1]![1] === scored[0]![1] ? null : scored[0]![0];
 }
 
+/** Every way to cut [letters] into exactly [n] list words ("laalaathsarak" → [["laal","aath","sarak"]]). */
+function segmentations(letters: string, n: number): string[][] {
+  if (n === 0) return letters ? [] : [[]];
+  const out: string[][] = [];
+  for (const w of SPOKEN_WORDS) if (letters.startsWith(w)) for (const rest of segmentations(letters.slice(w.length), n - 1)) out.push([w, ...rest]);
+  return out;
+}
+
+/**
+ * Field test 0.1.1: people type the code as "laal.aath.sarak.79", "LAAL AATH SARAK 79" or "laalaathsarak79".
+ * Any separator and any case; run-together words are cut into list words only when exactly one cut fits
+ * (never guess). [canonical] is the form the core accepts ("laal aath sarak 79"), null until complete.
+ */
+export function parseCode(input: string): { words: string[]; digits: string | null; canonical: string | null; ambiguous: boolean } {
+  const tokens = input.toLowerCase().replace(/[·.,\-_/:;|]/g, ' ').trim().split(/\s+/).filter(Boolean)
+    .flatMap((x) => { const m = /^([a-z]+)(\d+)$/.exec(x); return m ? [m[1]!, m[2]!] : [x]; });
+  const letters = tokens.filter((x) => /^[a-z]+$/.test(x));
+  const nums = tokens.filter((x) => /^\d+$/.test(x));
+  const digits = nums.length === 1 && /^\d{2}$/.test(nums[0]!) && tokens[tokens.length - 1] === nums[0] ? nums[0]! : null;
+  if (letters.length === 3 && letters.every((w) => SPOKEN_WORDS.includes(w))) {
+    return { words: letters, digits, canonical: digits ? `${letters.join(' ')} ${digits}` : null, ambiguous: false };
+  }
+  if (letters.length >= 1 && letters.length < 3 && tokens.length === letters.length + nums.length) {
+    const cuts = segmentations(letters.join(''), 3);
+    if (cuts.length === 1) return { words: cuts[0]!, digits, canonical: digits ? `${cuts[0]!.join(' ')} ${digits}` : null, ambiguous: false };
+    if (cuts.length > 1) return { words: letters, digits, canonical: null, ambiguous: true };
+  }
+  return { words: letters.filter((w) => SPOKEN_WORDS.includes(w)), digits, canonical: null, ambiguous: false };
+}
+
 export function looksLikeCode(input: string): { words: number; known: number; digits: boolean; complete: boolean; unknown: { word: string; near: string | null }[] } {
+  const p = parseCode(input);
+  if (p.canonical) return { words: 3, known: 3, digits: true, complete: true, unknown: [] };
   const parts = input.toLowerCase().replace(/[·.,\-_/]/g, ' ').trim().split(/\s+/).filter(Boolean);
   const words = parts.slice(0, 3);
   const known = words.filter((w) => SPOKEN_WORDS.includes(w)).length;

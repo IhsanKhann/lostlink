@@ -22,7 +22,7 @@
   --m-loan:#0a0a0a;--m-loan-bg:#f0f0f0;--m-rep:#0a0a0a;--m-rep-bg:#d2d2d2;
   --map-bg:#f4f4f4;--map-ring:#c4c4c4;--map-grid:#e2e2e2;
   --shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.06);
-  --r:16px;--r-sm:10px;--fs:17px;--lh:1.5;
+  --r:16px;--r-sm:10px;--fs:15px;--lh:1.5;
   --font-latin:'Inter',system-ui,'Segoe UI',sans-serif;--font-urdu:'Noto Nastaliq Urdu',var(--font-latin);--font:var(--font-latin);
 }
 html[data-theme=dark]{
@@ -55,8 +55,8 @@ html[data-theme=sun]{
   --map-bg:#ffffff;--map-ring:#000000;--map-grid:#cfcfcf;
   --shadow:none;
 }
-html[lang=ur]{--font:var(--font-urdu);--fs:19px;--lh:2.05}
-html[data-size=large]{--fs:20px}
-html[lang=ur][data-size=large]{--fs:22px}
+html[lang=ur]{--font:var(--font-urdu);--fs:17px;--lh:2.05}
+html[data-size=large]{--fs:17px}
+html[lang=ur][data-size=large]{--fs:19px}
 html[data-theme=sun] .card,html[data-theme=sun] .tile,html[data-theme=sun] .btn{border-width:2px}
 
