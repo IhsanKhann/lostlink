@@ -33,6 +33,28 @@ Written 2026-12-05. Companion to `SYSTEM_STUDY.md` (how it works, how it breaks,
 
 ---
 
+## 1b. What we have proven so far (updated 2026-12-05 06:10)
+
+**Say only what is in this table, and say which column it is in.** "Simulated" means SimAir journey tests on the PC; "real" means our own phones. Raw log evidence is in `FIELD_TESTS.md`.
+
+| Claim | Simulated (43/43 tests pass) | Real phones |
+|---|---|---|
+| Encrypted 24-byte packet is accepted only by the group | ✅ sealing + J14 two groups | ✅ Motorola edge 2021 and Mi Note 10 Lite open each other's packets, verdict Ok |
+| A sees B | ✅ J4 | ✅ both directions, first packet 0.2 s after scanning starts, 16 of 16 beacons in a row |
+| Works in airplane mode, no network | ✅ (no network in tests) | ✅ one phone: broadcasts every second with airplane on, Wi-Fi off, Android "no active network". **Two phones in airplane mode: not yet** |
+| Recovers if Bluetooth is switched off and on | — | ✅ resumes by itself in 0.3–0.8 s, no restart |
+| Runs in the background | — | ✅ foreground service running. **Screen-off for 10 min: test in progress** |
+| C sees A via B (2 hops) | ✅ J5, J5b TTL | ⬜ needs 3 phones |
+| Separation alert | ✅ J6 | ⬜ |
+| SOS with receipts, roll call | ✅ J8, J9 | ⬜ |
+| Join by spoken code | ✅ J3 | 🟡 create works on a phone ("lota char das 08"); join from a second phone not tried |
+| Never fakes a position | ✅ no-fix marker, "accuracy unknown" | 🟡 indoors shows "nofix" (to confirm on screen) |
+| Real UI, saved data, Urdu in the app | ⬜ not built | ⬜ |
+
+**Known weakness found on real phones:** turning on airplane mode switched Bluetooth off. LOSTLINK kept running but nobody could see the user, and the test screen gave no clear warning. A fix is requested (FIELD_TESTS R1). Say it before a judge finds it.
+
+---
+
 ## 2. Final evaluation against the Jugaad 2.0 brief (2026-12-05)
 
 Rubric quoted from the brief, p.5: Constraint Fit 25%, Functionality 20%, Innovation 15%, Impact/Potential 15%, Technical Merit 15%, Demo Clarity 10%. *"Weights are a proposal and may be adjusted by the organizers before the event."* The scores are **my judgement of the current plan**, not a prediction.
@@ -40,13 +62,13 @@ Rubric quoted from the brief, p.5: Constraint Fit 25%, Functionality 20%, Innova
 | Criterion (weight) | Score now | Why | What moves it up |
 |---|---|---|---|
 | **Constraint Fit (25%)** | **8** | "Works offline" is the first constraint the brief lists (p.2), and QR codes are a listed channel. The test *"Does it still work when the conditions get tough?"* (p.2) is exactly the airplane-mode demo. **Loss:** we can no longer say "no INTERNET permission" (Capacitor manifest, SYSTEM_STUDY D-17) | Airplane mode + SIM tray out **on camera**; 0 B in data usage; relay through a person in a doorway. The brief punishes *"A project where the 'constraint' is claimed but never demonstrated"* (p.3) |
-| **Functionality (20%)** | **5–6** | *"A broken prototype cannot score well"* (p.5). **This is the biggest risk.** ROADMAP plans 5 h of waves for 17 journeys, 5 templates, roll call, map, 3 themes, 3 languages, spoken code and Quick Share. Today only the packet, crypto and geometry code and one smoke test exist | Follow ROADMAP's **never-cut list**: relay (or honest single-hop), separation alert, SOS with receipts, consent, roll call. Cut everything else earlier than feels comfortable. Get **A sees B on two real phones** before any UI work |
+| **Functionality (20%)** | **6–7** (was 5–6) | *"A broken prototype cannot score well"* (p.5). Up since this morning: the core and services are built, 43/43 tests pass, and A sees B works on two real phones. **Still the biggest risk:** there is no product UI yet (W4), nothing is saved (W5), and relay, alert and SOS are proven only in simulation | Prove C-via-B and the alert on real phones, then a minimal UI (roster + alert + SOS). Cut the map before the roster |
 | **Innovation (15%)** | **6** | The mesh is not new (Bitchat, MoshGrid, Muster, 20.07, about 10 Devpost projects). New-ish: the **proactive separation alert + roll call with 3 honest states** (here / got it, no reply / not reached) and templates | Lead with the alert and roll call, never with "mesh" |
 | **Impact / Potential (15%)** | **6–7** | Muharram shutdowns are documented every year (ProPakistani 2024; ARY 2025). **Weak:** no published lost-person count for processions; the closest are Eid comparisons. Women own fewer smartphones (40% vs 57%, GSMA 2026), so not every family member is covered | Use the Eid comparisons, labelled as Eid. Name the coverage gap yourself. Organiser mode is the paid path, but it's unvalidated: say so |
-| **Technical Merit (15%)** | **7** (if tests exist) | Layers, doors, append-only logs, journey tests on SimAir, three isolation locks. Crypto is reasonable for 24 bytes, with disclosed limits (32-bit MAC, hop outside the MAC, IV-reuse odds D-14) | Show `gradlew :core:test` green with J4–J8 and J14. One architecture slide. Answer the crypto questions in §4 calmly |
+| **Technical Merit (15%)** | **7–8** (tests now exist) | Layers, doors, append-only logs, journey tests on SimAir, three isolation locks. Crypto is reasonable for 24 bytes, with disclosed limits (32-bit MAC, hop outside the MAC, IV-reuse odds D-14) | Show `gradlew :core:test` green with J4–J8 and J14. One architecture slide. Answer the crypto questions in §4 calmly |
 | **Demo Clarity (10%)** | **7** | Very visual: walk out, phones buzz | **Don't** depend on judges installing a sideloaded APK during the slot (permission prompts and "unknown apps" take minutes). Hand out your own pre-installed phones; keep a real recorded run as backup, labelled as a recording |
 | **Lean Machine award** | **less likely than before** | *"Build close to the metal … What counts is the numbers"* (p.6). A Capacitor WebView app is not close to the metal, and GOALS sets an APK target of ≤ 8 MB | Still report the four numbers the brief asks for (footprint, dependencies, network use, lowest device). Honest numbers can't hurt; missing numbers can |
-| **Indicative weighted total** | **≈ 6.8 / 10** | Most of the downside sits in Functionality | Every hour spent making A–B–C work reliably is worth more than any new screen |
+| **Indicative weighted total** | **≈ 7.0 / 10** (was 6.8) | Most of the downside still sits in Functionality | Every hour spent making A–B–C work reliably is worth more than any new screen |
 
 **Brief rules to obey to the letter:**
 - **Deployment (p.5):** "Deploy your solution on a web server, cloud platform, or mobile store". The Vercel page in `apps/site` serves the APK + SHA-256. Ask organisers (DEMO_SCRIPT C1).
@@ -83,6 +105,10 @@ Say the source when you say the number. **If it isn't on this list, don't say it
 | **24 h** | Group auto-expiry | GOALS H7 | — |
 | **≈27.6 bits** | Spoken code: 3 words from the 128-word list + 2 digits (00–99) = 209.7 million codes. (If the team switches to 1,024 words: ≈36.6 bits) | computed from `Join.kt` | Not as strong as the QR's 128 bits; an attacker who records a packet can try codes offline. Say so |
 | **120,000** | PBKDF2 iterations for the spoken code | `Crypto.kt` [code] | Not 200,000 |
+| **0.2 s** | First packet heard after scanning started, phones close together | FIELD_TESTS P0, 2026-12-05 05:48 [measured] | Not a range figure |
+| **0.3–0.8 s** | Time to resume broadcasting after Bluetooth is switched back on | FIELD_TESTS P1 [measured, one phone] | — |
+| **−42 to −50 dBm** | Signal strength between two phones held close together | FIELD_TESTS P0 [measured] | It is not a distance. The metres test (T3) is not done |
+| **4.8 MB** | Size of the **debug** test APK | build output [measured] | Not the release size; measure the release APK for Lean Machine |
 | **32-bit** | MAC length (filters casual forgeries; a determined attacker can brute-force) | `Packet.kt` [code] | Don't call it "military-grade" |
 
 ---
@@ -92,13 +118,13 @@ Say the source when you say the number. **If it isn't on this list, don't say it
 ### Constraint and honesty
 
 **Q1. Does it really work with no internet?**
-Yes, in the default mode. Phones talk over Bluetooth advertising, and GPS needs no network. *Proof:* airplane mode + SIM out on camera; Android's data-usage screen shows 0 B for LOSTLINK. *Limit:* the first install needs the internet once, or a phone-to-phone Quick Share.
+Yes, in the default mode. Phones talk over Bluetooth advertising, and GPS needs no network. *Proof so far:* on 5 December a Motorola edge 2021 broadcast our packet every second in airplane mode with Wi-Fi off and Android reporting no active network. *Still to show:* two phones in airplane mode on camera, and 0 B in Android's data-usage screen. *Limit:* the first install needs the internet once, or a phone-to-phone Quick Share.
 
 **Q2. Then why does the app have the INTERNET permission?**
 Capacitor's Android template declares it for the WebView, and we plan an *opt-in* internet bridge for when someone does have signal (BRIEF D14). The core never uses it: that's why we show 0 B in airplane mode instead of asking you to trust a manifest. *Don't say:* "it has no internet permission".
 
 **Q3. How far does it reach?**
-Per hop, about 10–20 m in a dense crowd, more in the open. Bodies absorb 2.4 GHz, about 10 dB each. Today we measured **[X] m** on **[phone]**. Total reach is hops × hop range, up to 5 hops, when phones are spread out. *Don't say:* 100 m.
+Per hop, about 10–20 m in a dense crowd, more in the open. Bodies absorb 2.4 GHz, about 10 dB each. Today we measured **[X] m** on **[phone]** *(not measured yet: say "we measure it on the day" until FIELD_TESTS T3 has a number)*. Total reach is hops × hop range, up to 5 hops, when phones are spread out. *Don't say:* 100 m.
 
 **Q4. What if there are only two of you and you walk apart?**
 Then there's no relay, so you get the separation alert and the last known position, age and direction. When anyone from the group comes back into range, their phone carries the latest packets with it (store-and-forward).
@@ -121,7 +147,7 @@ Each phone has one advertising slot, cycling about once a second, so a 40-person
 Android pauses the WebView when the screen is off. Relay, alerts and SOS must work in a pocket, so they run in a Kotlin foreground service. The UI is only a view.
 
 **Q10. How do you test radio software without radios?**
-SimAir: N simulated phones in one JVM with a "who can hear whom" graph, a fake clock and an in-memory store. Each journey (create, join, relay, separation, SOS, two groups in one room) is a test through the same API the app calls. Then we smoke-test the same journeys on real phones. SimAir is **never** shown as live.
+SimAir: N simulated phones in one JVM (43 tests, all passing, 16 of them whole journeys) with a "who can hear whom" graph, a fake clock and an in-memory store. Each journey (create, join, relay, separation, SOS, two groups in one room) is a test through the same API the app calls. Then we smoke-test the same journeys on real phones. SimAir is **never** shown as live.
 
 ### Privacy and safety (judges *will* ask; the brief says so)
 
@@ -187,6 +213,17 @@ APK **[X] MB**, memory **[Y] MB**, no Google Play services, no analytics, zero n
 - Clocks more than 10 minutes off (we accept ±1 tag window).
 
 The full table is SYSTEM_STUDY §B.
+
+### From the field tests
+
+**Q26. What happens if someone switches Bluetooth off?**
+They become invisible: the app keeps running but can't broadcast. We found this on our own phone, because airplane mode turned Bluetooth off. Two things are true today: it resumes by itself within a second when Bluetooth comes back (measured: 0.3–0.8 s), and the warning screen is still being added. The fix is a permanent "Bluetooth is off — nobody can see you" banner and notification.
+
+**Q27. Is what you showed real or simulated?**
+Point at §1b. A sees B, the encryption, airplane-mode broadcasting and Bluetooth recovery are real, on a Motorola edge 2021 and a Xiaomi Mi Note 10 Lite. Relay, alerts, SOS and roll call pass in simulation, and we're testing them on phones next. We never show simulated positions as live.
+
+**Q28. Can someone track a phone by its Bluetooth address?**
+On our test phones the broadcast address changed every time the advertisement restarted (seen in the log), so there's no fixed address to follow. Inside, the content is encrypted and the group tag changes every 10 minutes. *Limit:* we've seen this on two phones, not on every model.
 
 ---
 
