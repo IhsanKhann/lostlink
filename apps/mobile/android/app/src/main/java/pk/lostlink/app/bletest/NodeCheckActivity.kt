@@ -126,7 +126,8 @@ class NodeCheckActivity : Activity() {
         val n = NodeHost.node
         val text = buildString {
             append("LIVE PROOF (from Android + logs, since ${clock.format(Date(LiveProof.since))})\n")
-            append("airplane ${if (r.getBoolean("airplaneMode")) "ON" else "off"} · network: ${r.getString("activeNetwork")}\n")
+            val apm = r.opt("airplaneMode")
+            append("airplane ${when (apm) { true -> "ON"; false -> "off"; else -> "unknown" }} · network: ${r.getString("activeNetwork")}\n")
             val rx = r.opt("uidRxBytes"); val tx = r.opt("uidTxBytes")
             append("this app's network bytes: rx ${if (rx is Number) rx else "n/a"} · tx ${if (tx is Number) tx else "n/a"}\n")
             append("bluetooth ${if (btOn) "ON" else "OFF"} · listening ${if (air?.scanning == true) "yes" else "NO"} (scan starts ${r.getInt("scanStarts")})\n")

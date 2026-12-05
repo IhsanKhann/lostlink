@@ -19,6 +19,9 @@ import java.util.concurrent.ConcurrentHashMap
 /**
  * Field test R2, "live proof": every value here comes from Android or from the node's append-only logs.
  * Nothing is typed in, estimated or simulated. Written on the core thread; read from any thread.
+ *
+ * R5 rule: a read that fails is shown as failed ("unknown …", "error …", null → "n/a"), NEVER as a value that
+ * looks like proof ("none", 0, false). A failure must not be able to pass for "offline".
  */
 object LiveProof {
     /** What one radio frame told us: [rssi] is of the phone that transmitted THIS copy (the relayer, or origin at hop 0). */
@@ -37,8 +40,8 @@ object LiveProof {
     val linkByRelayer = ConcurrentHashMap<Int, Link>()
 
     private val uid = Process.myUid()
-    private val rx0 = TrafficStats.getUidRxBytes(uid)
-    private val tx0 = TrafficStats.getUidTxBytes(uid)
+    private val rx0 = runCatching { TrafficStats.getUidRxBytes(uid) }.getOrDefault(-1L)
+    private val tx0 = runCatching { TrafficStats.getUidTxBytes(uid) }.getOrDefault(-1L)
     val since = System.currentTimeMillis()
 
     fun bluetooth(on: Boolean, now: Long = System.currentTimeMillis()) {
@@ -59,18 +62,29 @@ object LiveProof {
 
     /** Bytes this app moved over ANY network since the process started (UNSUPPORTED = -1 on some kernels). */
     fun uidBytes(): Pair<Long, Long>? {
-        val rx = TrafficStats.getUidRxBytes(uid); val tx = TrafficStats.getUidTxBytes(uid)
+        val rx = runCatching { TrafficStats.getUidRxBytes(uid) }.getOrDefault(-1L)
+        val tx = runCatching { TrafficStats.getUidTxBytes(uid) }.getOrDefault(-1L)
         if (rx < 0 || tx < 0 || rx0 < 0 || tx0 < 0) return null
         return (rx - rx0) to (tx - tx0)
     }
 
-    fun airplaneMode(c: Context) = Settings.Global.getInt(c.contentResolver, Settings.Global.AIRPLANE_MODE_ON, 0) == 1
+    /** null = could not read the setting (shown "unknown"); there is no default that could pass for "off". */
+    fun airplaneMode(c: Context): Boolean? = runCatching {
+        Settings.Global.getInt(c.contentResolver, Settings.Global.AIRPLANE_MODE_ON) == 1
+    }.getOrNull()
 
-    /** "none" when Android has no active network; else its transports, e.g. "wifi" or "cellular". */
+    /**
+     * "none" ONLY when Android answered that there is no active network. Otherwise its transports, e.g. "wifi".
+     * A failed read says so: "unknown (no permission)" / "error: …" / "unknown (no capabilities)".
+     */
     fun activeNetwork(c: Context): String {
-        val cm = c.getSystemService(ConnectivityManager::class.java) ?: return "?"
-        val n = runCatching { cm.activeNetwork }.getOrNull() ?: return "none"
-        val caps = cm.getNetworkCapabilities(n) ?: return "unknown"
+        val cm = c.getSystemService(ConnectivityManager::class.java) ?: return "unknown (no ConnectivityManager)"
+        val n = try { cm.activeNetwork } catch (e: SecurityException) { return "unknown (no permission)" }
+            catch (t: Throwable) { return "error: ${t.javaClass.simpleName}" }
+            ?: return "none"
+        val caps = try { cm.getNetworkCapabilities(n) } catch (e: SecurityException) { return "unknown (no permission)" }
+            catch (t: Throwable) { return "error: ${t.javaClass.simpleName}" }
+            ?: return "unknown (no capabilities)"
         return buildList {
             if (caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) add("wifi")
             if (caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) add("cellular")
@@ -86,7 +100,7 @@ object LiveProof {
         val bytes = uidBytes()
         return JSONObject()
             .put("sinceMs", since)
-            .put("airplaneMode", airplaneMode(c))
+            .put("airplaneMode", airplaneMode(c) ?: JSONObject.NULL)
             .put("activeNetwork", activeNetwork(c))
             .put("uidRxBytes", bytes?.first ?: JSONObject.NULL).put("uidTxBytes", bytes?.second ?: JSONObject.NULL)
             .put("bluetoothOn", a?.isEnabled ?: JSONObject.NULL)

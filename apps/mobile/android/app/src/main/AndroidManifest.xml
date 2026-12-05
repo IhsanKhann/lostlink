@@ -69,6 +69,8 @@
 
     <!-- INTERNET is present (Capacitor + future T2/T3 bridge). The T0 claim is "0 bytes used", not "no permission". -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Live proof panel reads the active network (normal permission, no prompt). Without it activeNetwork throws. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- BLE: Android 12+ runtime permissions. SCAN is NOT neverForLocation: beacons carry positions. -->
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
