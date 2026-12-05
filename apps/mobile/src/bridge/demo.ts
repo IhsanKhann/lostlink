@@ -8,7 +8,7 @@
  */
 import type {
   ActionDto, AlertDto, EventDto, EventType, InviteDto, LostLinkBridge, MemberDto, Result, RollcallAnswer, StateDto,
-  Status, TemplateDto, TemplateKey, TrailPointDto,
+  SavedGroupDto, Status, TemplateDto, TemplateKey, TrailPointDto,
 } from '../../../../packages/contracts/index.ts';
 import { SPOKEN_WORDS, looksLikeCode } from '../../../../packages/contracts/spoken.ts';
 
@@ -74,6 +74,18 @@ export function demoBridge(opts: { now?: () => number; autoTick?: boolean } = {}
   let sims: Sim[] = [];
   let events: EventDto[] = [];
   const alerts: AlertDto[] = [];
+  /** My groups in the demo: kept in memory only (a reload forgets them, like a fresh install). */
+  const shelf: SavedGroupDto[] = [];
+  let shelfN = 0;
+  function shelve(): void {
+    if (!group) return;
+    for (const x of shelf) x.active = false;
+    shelf.unshift({ id: `demo-${++shelfN}`, name: group.name, template: group.template, templateKnown: group.templateKnown, expiresAt: group.expiresAtMs,
+      lastOpenedAt: stamp(), myName: group.myName, leaderIdx: group.leaderIdx, iAmLeader: group.myIdx === group.leaderIdx, paused: group.paused, active: true });
+  }
+  /** Opened-at that always moves forward, so "most recent" never ties (even on a frozen test clock). */
+  const stamp = (): number => Math.max(now(), ...shelf.map((x) => x.lastOpenedAt + 1));
+  function offAir(): void { group = null; invite = undefined; sims = []; events = []; alerts.length = 0; for (const x of shelf) x.active = false; }
   const stateCbs: ((s: StateDto) => void)[] = [];
   const alertCbs: ((a: AlertDto) => void)[] = [];
   const pending: { at: number; run: () => void }[] = [];
@@ -220,7 +232,7 @@ export function demoBridge(opts: { now?: () => number; autoTick?: boolean } = {}
     createGroup: async ({ name, template, myName, spokenJoin }) => {
       if (group) return no('ALREADY_IN_GROUP');
       if (!name.trim()) return no('BAD_NAME');
-      start(name.trim(), template, myName, 0, 0);
+      start(name.trim(), template, myName, 0, 0); shelve();
       const w = () => SPOKEN_WORDS[Math.floor(Math.random() * SPOKEN_WORDS.length)];
       const t = DEMO_TEMPLATES.find((x) => x.key === template)!;
       invite = { qr: `lostlink://join?v=1&g=${encodeURIComponent(name.trim())}&k=DEMO-NOT-A-KEY&t=${t.id}&x=${Math.floor(group!.expiresAtMs / 60000)}`,
@@ -233,7 +245,7 @@ export function demoBridge(opts: { now?: () => number; autoTick?: boolean } = {}
       if (!m) return no('BAD_QR');
       const q = new URLSearchParams(m[1]);
       const t = DEMO_TEMPLATES.find((x) => String(x.id) === q.get('t'))?.key ?? 'trip';
-      start(q.get('g') ?? 'Group', t, myName, 77, 0);
+      start(q.get('g') ?? 'Group', t, myName, 77, 0); shelve();
       invite = { qr: uri.trim(), spokenCode: null };
       return ok(true);
     },
@@ -241,19 +253,25 @@ export function demoBridge(opts: { now?: () => number; autoTick?: boolean } = {}
       if (group) return no('ALREADY_IN_GROUP');
       if (!looksLikeCode(code).complete) return no('BAD_CODE');
       if (!groupName.trim()) return no('BAD_NAME');
-      start(groupName.trim(), 'trip', myName, 77, 0);
+      start(groupName.trim(), 'trip', myName, 77, 0); shelve();
       invite = { qr: 'lostlink://join?v=1&demo', spokenCode: code.toLowerCase().trim() };
       return ok(true);
     },
-    // My groups in the demo: only the group in memory (the browser demo saves nothing). UI session may enrich this.
-    bootState: async () => ok({ firstRun: !group, hasActive: !!group, savedCount: group ? 1 : 0, shelfOk: true }),
-    groupsList: async () => ok(group ? [{ id: 'demo', name: group.name, template: group.template, templateKnown: group.templateKnown,
-      expiresAt: group.expiresAtMs, lastOpenedAt: now(), myName: group.myName, leaderIdx: group.leaderIdx,
-      iAmLeader: group.myIdx === group.leaderIdx, paused: group.paused, active: true }] : []),
-    groupsOpen: async ({ id }) => (group && id === 'demo' ? ok(true as const) : no('NO_SUCH_GROUP')),
-    groupsClose: async () => ({ ok: true }),
-    groupsForget: async () => no('ACTIVE_USE_LEAVE'),
-    leave: async () => { group = null; invite = undefined; sims = []; events = []; alerts.length = 0; return { ok: true }; },
+    bootState: async () => ok({ firstRun: shelf.length === 0, hasActive: !!group, savedCount: shelf.length, shelfOk: true }),
+    groupsList: async () => ok(shelf.slice().sort((x, y) => y.lastOpenedAt - x.lastOpenedAt)),
+    groupsOpen: async ({ id }) => {
+      const g = shelf.find((x) => x.id === id); if (!g) return no('NO_SUCH_GROUP');
+      if (g.active) return ok(true as const);
+      offAir(); start(g.name, g.template, g.myName, g.iAmLeader ? 0 : 77, 0);
+      g.active = true; g.lastOpenedAt = stamp(); return ok(true as const);
+    },
+    groupsClose: async () => { offAir(); return { ok: true }; },
+    groupsForget: async ({ id }) => {
+      const i = shelf.findIndex((x) => x.id === id); if (i < 0) return no('NO_SUCH_GROUP');
+      if (shelf[i]!.active) return no('ACTIVE_USE_LEAVE');
+      shelf.splice(i, 1); return ok(true as const);
+    },
+    leave: async () => { const i = shelf.findIndex((x) => x.active); if (i >= 0) shelf.splice(i, 1); offAir(); return { ok: true }; },
     pause: ({ on }) => need(() => { group!.paused = on; return ok(true as const); }),
 
     raiseSos: () => need(() => {

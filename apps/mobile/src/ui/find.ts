@@ -1,7 +1,7 @@
 /** Find people (prototype v2 §2): map · people · person + history · find arrow · call · ring. All from the roster projection. */
 import { icon } from './icons.ts';
 import { leaderTag } from './parts.ts';
-import { sized } from './core.ts';
+import { failToast, sized } from './core.ts';
 import type { MemberDto } from '../../../../packages/contracts/index.ts';
 import { api } from '../api.ts';
 import { L, t } from '../i18n.ts';
@@ -76,6 +76,7 @@ screen('map', { live: true, tab: 'map', html: () => {
    <div class="mapover">
     <div class="search" style="box-shadow:var(--shadow)">${icon('search')}<input id="mq" data-model="q" data-redraw placeholder="${t('search')}" value="${esc(ui.q)}" autocomplete="off"></div>
     ${headStrip()}
+    <div class="row" style="gap:6px"><button class="btn" style="min-height:44px;box-shadow:var(--shadow)" data-on="openInvite">${icon('plus')} ${t('invitePeople')}</button><button class="btn" style="min-height:44px;box-shadow:var(--shadow)" data-on="legend">${icon('question')} ${t('legendShort')}</button></div>
    </div>
    <div class="mapbtns">
     <button class="iconbtn" title="${t('layers')}" aria-label="${t('layers')}" aria-expanded="${ui.layersOpen}" data-on="layers">${icon('layers')}</button>
@@ -87,8 +88,8 @@ screen('map', { live: true, tab: 'map', html: () => {
      <button class="row lrow" data-on="headingUp"><span class="sp">${t('headingUpL')}</span><span class="toggle ${ui.headingUp ? 'on' : ''}" aria-hidden="true"></span></button>
      <div class="faint" style="font-size:.78em">${ui.headingUp && ui.heading === null ? t('noCompass') : t('ringsNote')}</div></div>` : ''}
    <div class="sheet"><div class="grab"></div>
-    ${empty ? `<div class="pad" style="text-align:center"><b>${t('lookingTitle')}</b><div class="faint" style="font-size:.84em;margin-top:4px">${t('lookingSub')}</div></div>` : ''}
-    ${s ? `<div class="row" style="padding:4px 12px 8px">${av(s)}<div class="sp"><b>${nameOf(s.idx)}</b> ${s.leader ? leaderTag() : ''}<div style="font-size:.8em">${stPill(s.status)} <span class="muted">${lastHeard(s)}</span></div></div>
+    ${empty ? `<div class="pad" style="text-align:center"><b>${t('lookingTitle')}</b><div class="faint" style="font-size:.84em;margin-top:4px">${ui.joinedAt && Date.now() - ui.joinedAt > 20000 ? t('searchAdvice') : t('lookingSub')}</div>${ui.joinedAt && Date.now() - ui.joinedAt > 20000 ? `<button class="btn" style="margin-top:8px" data-on="openInvite">${icon('qr')} ${t('showCode')}</button>` : ''}</div>` : ''}
+    ${s ? `<div class="row" style="padding:4px 12px 8px">${av(s)}<div class="sp"><b>${nameOf(s.idx)}</b> ${s.leader ? leaderTag() : ''}<div style="font-size:.8em">${stPill(s.status, s)} <span class="muted">${lastHeard(s)}</span></div></div>
       <div style="text-align:end"><div class="num" style="font-weight:900;font-size:1.2em">${fmtDist(s.distanceM)}</div><div class="faint num" style="font-size:.75em">${dir8(s.bearingDeg)}</div></div></div>
       <div class="ract">${roundBtn('compass', t('find'), 'data-go="find"', true)}${roundBtn('text', t('details'), `data-on="profile" data-arg="${s.idx}"`)}${roundBtn('phone', t('call'), 'data-go="call"')}${roundBtn('bell-ring', t('ringShort'), `data-on="ring" data-arg="${s.idx}"`)}</div>` : ''}
     <div class="scroll" style="border-top:1px solid var(--border)" data-keep-scroll="maplist">${list.map((m) => `<div class="list-row" data-on="pick" data-arg="${m.idx}" style="${ui.sel === m.idx ? 'background:var(--primary-soft)' : ''}">${av(m, 38)}<div class="sp"><b>${nameOf(m.idx)}</b><div class="faint" style="font-size:.76em">${m.status === 'PAUSED' ? t('paused') : lastHeard(m) + ' · ' + route(m)}</div></div>${m.status === 'PAUSED' || m.distanceM === null ? '' : `<span class="num" style="font-weight:800">${fmtDist(m.distanceM)}</span>${arrow(rel(m.bearingDeg), stColor(m.status), 32)}`}</div>`).join('')}</div>
@@ -120,11 +121,11 @@ async function loadTrail(): Promise<void> {
 screen('people', { live: true, tab: 'people', html: () => {
   const f = ui.filter;
   const list = roster().filter((m) => matches(m) && (f === 'all' || (f === 'lost' && (m.status === 'LOST' || m.status === 'STALE')) || (f === 'relayed' && m.hops > 0) || (f === 'pause' && m.status === 'PAUSED')));
-  return `${sbar()}${topBar(t('people') + ' · ' + esc(S.group?.name ?? ''), null, `<button class="iconbtn" aria-label="${t('tellEveryone')}" data-go="announce">${icon('plus')}</button>`)}
+  return `${sbar()}${topBar(t('people') + ' · ' + esc(S.group?.name ?? ''), null, `<button class="iconbtn" aria-label="${t('invitePeople')}" data-on="openInvite">${icon('plus')}</button>`)}
   <div class="body" data-keep-scroll="people">${headStrip()}
    <div class="search">${icon('search')}<input id="pq" data-model="q" data-redraw placeholder="${t('search')}" value="${esc(ui.q)}" autocomplete="off"></div>
    <div class="chips">${([['all', t('all')], ['lost', t('outRange')], ['relayed', t('relayed')], ['pause', t('paused')]] as const).map(([k, lb]) => `<button class="chip ${f === k ? 'on' : ''}" data-on="filter" data-arg="${k}">${lb}</button>`).join('')}</div>
-   <div class="card">${list.map((m) => `<div class="list-row" data-on="profile" data-arg="${m.idx}">${av(m)}<div class="sp"><b>${nameOf(m.idx)}</b> ${m.leader ? leaderTag() : ''}${m.sos ? `<span class="pill out">${icon('sos', 14)} ${t('sosFlag')}</span>` : ''}<div style="font-size:.78em">${stPill(m.status)}</div><div class="faint" style="font-size:.74em">${m.status === 'PAUSED' ? '' : lastHeard(m) + ' · ' + route(m) + ' · '}${icon('battery', 16)}${num(Math.round(m.battery * 100 / 15) + '%')}</div></div>${m.status === 'PAUSED' ? '' : `${distCell(m)}${m.bearingDeg !== null ? arrow(rel(m.bearingDeg), stColor(m.status), 36) : ''}`}</div>`).join('') || `<div class="pad faint">${roster().length ? t('noMatch') : t('lookingSub')}</div>`}</div>
+   <div class="card">${list.map((m) => `<div class="list-row" data-on="profile" data-arg="${m.idx}">${av(m)}<div class="sp"><b>${nameOf(m.idx)}</b> ${m.leader ? leaderTag() : ''}${m.sos ? `<span class="pill out">${icon('sos', 14)} ${t('sosFlag')}</span>` : ''}<div style="font-size:.78em">${stPill(m.status, m)}</div><div class="faint" style="font-size:.74em">${m.status === 'PAUSED' ? '' : lastHeard(m) + ' · ' + route(m) + ' · '}${icon('battery', 16)}${num(Math.round(m.battery * 100 / 15) + '%')}</div></div>${m.status === 'PAUSED' ? '' : `${distCell(m)}${m.bearingDeg !== null ? arrow(rel(m.bearingDeg), stColor(m.status), 36) : ''}`}</div>`).join('') || `<div class="pad faint">${roster().length ? t('noMatch') : t('lookingSub')}</div>`}</div>
   </div>${tabs('people')}`;
 } });
 on('filter', (k) => { ui.filter = k as typeof ui.filter; render(); });
@@ -145,7 +146,7 @@ screen('profile', { live: true, html: () => {
   const pts = ui.trail?.idx === m.idx ? ui.trail.points : [];
   return `${sbar()}${topBar(nameOf(m.idx), 'people')}
   <div class="body" data-keep-scroll="profile">
-   <div class="card pad"><div class="row">${av(m, 56)}<div class="sp"><div class="h1" style="margin:0">${nameOf(m.idx)} ${m.leader ? leaderTag() : ''}</div>${stPill(m.status)} ${m.sos ? `<span class="pill out">${icon('sos', 14)} ${t('sosFlag')}</span>` : ''}</div>${m.status === 'PAUSED' || m.bearingDeg === null ? '' : arrow(rel(m.bearingDeg), stColor(m.status), 52)}</div></div>
+   <div class="card pad"><div class="row">${av(m, 56)}<div class="sp"><div class="h1" style="margin:0">${nameOf(m.idx)} ${m.leader ? leaderTag() : ''}</div>${stPill(m.status, m)} ${m.sos ? `<span class="pill out">${icon('sos', 14)} ${t('sosFlag')}</span>` : ''}</div>${m.status === 'PAUSED' || m.bearingDeg === null ? '' : arrow(rel(m.bearingDeg), stColor(m.status), 52)}</div></div>
    <div class="grid g2">
     <div class="card kpi"><div class="sub">${t('lastSynced')}</div><div class="big">${num(heardS < 60 ? heardS + 's' : Math.round(heardS / 60) + 'm')}</div><div class="sub">${route(m)}</div></div>
     <div class="card kpi"><div class="sub">${t('distDir')}</div><div class="big">${m.distanceM === null ? '—' : num(fmtDist(m.distanceM))}</div><div class="sub">${m.distanceM === null ? t('noFix') : `${num(dir8(m.bearingDeg))} ${m.status !== 'OK' ? '· ' + t('lastKnown') : ''}`}</div></div>
@@ -213,7 +214,7 @@ screen('call', { live: true, html: () => {
 
 on('ring', async (arg) => {
   const r = await api.action.ring(Number(arg));
-  if (!r.ok) { toast(errText(r)); return; }
+  if (!r.ok) { failToast(r); return; }
   ui.sel = Number(arg); ui.ringSeq = r.value; go('ring');
 });
 

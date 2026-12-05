@@ -8,14 +8,16 @@ import { S, SIMULATED, counts, esc, initials, isUr, num, tpl, ui } from './core.
 
 export const stKey = (s: Status): 'ok' | 'stale' | 'lost' | 'pause' => ({ OK: 'ok', STALE: 'stale', LOST: 'lost', PAUSED: 'pause' } as const)[s];
 export const stColor = (s: Status): string => ({ OK: 'var(--in)', STALE: 'var(--warn-line)', LOST: 'var(--out)', PAUSED: 'var(--ink-3)' })[s];
-export const stPill = (s: Status): string => ({
+/** Status in words a family understands: "Not heard for 4 min" rather than a technical state (spec, Nielsen #2). */
+export const stPill = (s: Status, m?: { lastNewSeqAt: number }): string => ({
   OK: `<span class="pill in">● ${t('online')}</span>`, STALE: `<span class="pill warn">◐ ${t('stale')}</span>`,
-  LOST: `<span class="pill out">${icon('cross', 14)} ${t('offline')}</span>`, PAUSED: `<span class="pill mute">‖ ${t('paused')}</span>`,
+  LOST: `<span class="pill out">${icon('cross', 14)} ${m ? t('notHeardMin', { n: num(Math.max(1, Math.round((Date.now() - m.lastNewSeqAt) / 60000))) }) : t('offline')}</span>`,
+  PAUSED: `<span class="pill mute">‖ ${t('paused')}</span>`,
 })[s];
 
-/** "via Sara · 2 hops" — links counted as the UI promises (hops + 1). */
+/** "via Sara" or "direct". Hop counts and sequence numbers stay on the node-check screen, not on user screens (spec). */
 export const route = (m: { viaIdx: number | null; viaName: string | null; links: number }): string =>
-  m.viaIdx !== null ? `${t('via')} ${m.viaName ? m.viaName.replace(/[<>&"']/g, '') : num(m.viaIdx)} · ${num(m.links)} ${t('hops')}` : t('direct');
+  m.viaIdx !== null ? `${t('via')} ${m.viaName ? m.viaName.replace(/[<>&"']/g, '') : num(m.viaIdx)}` : t('direct');
 
 export const av = (m: { idx: number; status: Status }, size = 44): string =>
   `<div class="av" style="${tintCss(tintOf(m.idx))};width:${size}px;height:${size}px">${initials(m.idx)}<span class="sd" style="background:${stColor(m.status)}"></span></div>`;

@@ -3,18 +3,21 @@ import type { AlertDto, StateDto } from '../../../../packages/contracts/index.ts
 import { api } from '../api.ts';
 import { setLangCode, t, type Lang } from '../i18n.ts';
 import { startHeading } from '../sensors.ts';
+import { loadSaved, route } from './flow.ts';
 import { S, SCREENS, applyLook, go, nameOf, render, renderLive, setState, setTemplates, toast, ui, type Overlay, type Theme } from './core.ts';
 
 const PREFS = 'lostlink.prefs';
 
 export function savePrefs(): void {
-  localStorage.setItem(PREFS, JSON.stringify({ theme: ui.theme, lang: ui.lang, size: ui.size, onboarded: ui.onboarded, myName: ui.myName }));
+  localStorage.setItem(PREFS, JSON.stringify({ theme: ui.theme, lang: ui.lang, size: ui.size, onboarded: ui.onboarded, myName: ui.myName, guided: ui.guided }));
 }
 function loadPrefs(): void {
   try {
-    const p = JSON.parse(localStorage.getItem(PREFS) ?? '{}') as Partial<{ theme: Theme; lang: Lang; size: 'normal' | 'large'; onboarded: boolean; myName: string }>;
-    if (p.theme) ui.theme = p.theme; if (p.lang) ui.lang = p.lang; if (p.size) ui.size = p.size;
-    ui.onboarded = !!p.onboarded; ui.myName = p.myName ?? '';
+    const p = JSON.parse(localStorage.getItem(PREFS) ?? '{}') as Partial<{ theme: Theme; lang: Lang; size: 'normal' | 'large'; onboarded: boolean; myName: string; guided: boolean }>;
+    if (p.theme) ui.theme = p.theme; if (p.size) ui.size = p.size;
+    // First run: the phone's own language (Urdu phones open in Urdu); the dropdown on Welcome changes it.
+    ui.lang = p.lang ?? (/^ur\b/i.test(navigator.language) ? 'ur' : 'en');
+    ui.onboarded = !!p.onboarded; ui.myName = p.myName ?? ''; ui.guided = !!p.guided;
   } catch { /* first run */ }
   setLangCode(ui.lang);
 }
@@ -31,7 +34,7 @@ export async function refreshPermissions(): Promise<void> {
 function onState(s: StateDto): void {
   const hadGroup = !!S.group;
   setState(s);
-  if (hadGroup && !s.group) { ui.overlays = []; go(ui.onboarded ? 'templates' : 'welcome'); return; }   // left or expired (J12)
+  if (hadGroup && !s.group && !ui.switching) { ui.overlays = []; void loadSaved().then(() => go('groups')); return; }   // left or expired (J12)
   if (ui.screen === 'find' && ui.sel !== null) {
     const d = s.roster?.find((m) => m.idx === ui.sel)?.distanceM;
     if (d !== null && d !== undefined) { ui.findSamples.push({ at: Date.now(), d }); ui.findSamples = ui.findSamples.slice(-20); }
@@ -66,6 +69,8 @@ function buzz(): void { try { navigator.vibrate?.([300, 120, 300, 120, 600]); } 
 export async function boot(): Promise<void> {
   loadPrefs();
   applyLook();
+  ui.screen = 'startup'; ui.startupLine = 'stStarting'; render();   // one status line while the core comes up
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (ui.theme === 'auto') render(); });
   setTemplates(await api.group.templates());
   api.roster.watch(onState, onAlert);
   await refresh();
@@ -86,7 +91,8 @@ export async function boot(): Promise<void> {
     else if (k === 'size') ui.size = v as 'normal' | 'large'; else if (k === 'tpl') ui.tplKey = v; else if (k === 'sel') ui.sel = Number(v);
   }
   if (S.group && !S.serviceRunning) await api.device.start();
-  const home = S.group ? 'map' : ui.onboarded ? 'templates' : 'welcome';
+  const home = await route();
+  if (target === 'sos') target = S.group ? 'soshold' : '';   // notification action / deep link
   history.replaceState({ s: home }, '', `#${home}`);
   go(target && SCREENS[target] ? target : home, !!target && target !== home);
 }

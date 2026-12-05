@@ -46,3 +46,12 @@ video.scan{width:100%;border-radius:12px;background:#000;aspect-ratio:1/1;object
 .sospanel{background:var(--invert);color:var(--on-invert);border-radius:var(--r);padding:14px;margin-bottom:12px;text-align:center}
 .sostile{background:var(--surface);color:var(--ink);border-radius:12px;padding:14px;text-align:start}
 .sospanel .holdring{border-color:var(--surface);display:flex;flex-direction:column;gap:4px}
+/* Welcome language dropdown: small, always visible, labelled (spec) */
+.langsel{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:999px;padding:0 12px;min-height:44px;background:var(--surface);color:var(--ink)}
+.langsel select{border:0;background:none;color:inherit;font:inherit;font-weight:700;min-height:42px;cursor:pointer}
+/* Segmented control (text size, language, invite steps): one black frame, the chosen part filled black */
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg>button{border:0;background:none;color:var(--ink);font:inherit;font-weight:700;min-height:44px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.seg>button+button{border-inline-start:1.5px solid var(--ink)}
+.seg>button.on{background:var(--ink);color:var(--surface)}
+.seg>button:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}

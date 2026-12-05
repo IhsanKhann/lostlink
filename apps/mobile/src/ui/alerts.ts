@@ -4,7 +4,7 @@
  */
 import { icon } from './icons.ts';
 import { leaderTag } from './parts.ts';
-import { sized } from './core.ts';
+import { failToast, sized } from './core.ts';
 import { ANSWER } from '../../../../packages/contracts/index.ts';
 import { api } from '../api.ts';
 import { t } from '../i18n.ts';
@@ -36,7 +36,7 @@ export function wireHold(): void {
     holdTimer = window.setTimeout(async () => {
       ui.holding = false;
       const r = await api.sos.raise();
-      if (!r.ok) { toast(errText(r)); return; }
+      if (!r.ok) { failToast(r); return; }
       try { navigator.vibrate?.(400); } catch { /* none */ }
       go('sossent');
     }, HOLD_MS);
@@ -63,7 +63,7 @@ screen('sossent', { live: true, html: () => {
 
 on('cancelSos', async () => {
   const r = await api.sos.cancel();
-  if (!r.ok) { toast(errText(r)); return; }
+  if (!r.ok) { failToast(r); return; }
   go('map'); toast(t('sosCancelled'));
 });
 
@@ -74,20 +74,20 @@ on('dismiss', () => dropTop());
 on('ackTop', async (answer) => {
   const o = ui.overlays[0]; if (!o || o.kind === 'lost') return;
   const r = await api.action.ack(o.origin, o.seq, Number(answer));
-  if (!r.ok) toast(errText(r));
+  if (!r.ok) failToast(r);
   dropTop();
 });
 on('ackFind', async (answer) => {
   const o = ui.overlays[0]; if (!o) return;
   const idx = o.kind === 'lost' ? o.idx : o.origin;
-  if (o.kind !== 'lost') { const r = await api.action.ack(o.origin, o.seq, Number(answer)); if (!r.ok) toast(errText(r)); }
+  if (o.kind !== 'lost') { const r = await api.action.ack(o.origin, o.seq, Number(answer)); if (!r.ok) failToast(r); }
   ui.overlays.shift(); ui.sel = idx; ui.findSamples = []; go('find');
 });
 on('waitForMe', async () => {
   const o = ui.overlays[0];
   const wait = tpl()?.actions.find((a) => a.key === 'wait');
   if (o && o.kind === 'action') await api.action.ack(o.origin, o.seq, ANSWER.HERE);
-  if (wait) { const r = await api.action.send(wait.id, 0); if (!r.ok) toast(errText(r)); }
+  if (wait) { const r = await api.action.send(wait.id, 0); if (!r.ok) failToast(r); }
   dropTop();
 });
 
@@ -119,7 +119,7 @@ function overlay(o: Overlay): string {
      <button class="btn obtn big" data-on="ackTop" data-arg="${ANSWER.HERE}">${t('heardItBtn')}</button><button class="btn obtn2" data-on="ackFind" data-arg="${ANSWER.HERE}">${icon('compass')} ${t('find')}</button></div>`;
   }
   if (o.kind === 'rollcall') {
-    return `<div class="overlay amber" role="alertdialog"><div>${icon('hand', 56)}</div><div class="big">${t('rcInTitle', { name: nameOf(o.origin) })}</div>
+    return `<div class="overlay reply" role="alertdialog"><div>${icon('hand', 56)}</div><div class="big">${t('rcInTitle', { name: nameOf(o.origin) })}</div>
      <div>${from(o.origin)}</div>
      <button class="btn obtn big" data-on="ackTop" data-arg="${ANSWER.HERE}">${t('rcAnswer')}</button><button class="btn obtn2" data-on="dismiss">${t('close')}</button></div>`;
   }
@@ -127,7 +127,7 @@ function overlay(o: Overlay): string {
   const a = tpl()?.actions.find((x) => x.id === o.actionId);
   const l = labelOf(o.actionId);
   const ev = eventOf(o.origin, o.seq);
-  const color = o.priority === 'URGENT' ? 'red' : o.priority === 'NEEDS_REPLY' ? 'amber' : 'blue';
+  const color = o.priority === 'URGENT' ? 'red' : o.priority === 'NEEDS_REPLY' ? 'reply' : 'blue';
   const left = a?.kind === 'TIME' && ev ? Math.max(0, ev.rxAt + o.param * 60000 - Date.now()) : 0;
   const mm = String(Math.floor(left / 60000)).padStart(2, '0'), ss = String(Math.floor((left % 60000) / 1000)).padStart(2, '0');
   const coming = a?.kind === 'TIME' || a?.kind === 'POINT' || a?.kind === 'ASK';

@@ -89,8 +89,8 @@ button,input,select{font:inherit;color:inherit}
 .overlay{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center}
 .overlay.red{background:var(--out);color:var(--on-out)}
 /* Monochrome: red = danger, black = info, needs-reply = white with a heavy black frame and a black main button. */
-.overlay.amber{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 8px var(--ink)}
-.overlay.amber .obtn{background:var(--invert);color:var(--on-invert);border-color:var(--invert)}
+.overlay.reply{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 8px var(--ink)}
+.overlay.reply .obtn{background:var(--invert);color:var(--on-invert);border-color:var(--invert)}
 .overlay.blue{background:var(--primary);color:var(--on-primary)}
 .overlay .big{font-size:1.6em;font-weight:900;line-height:1.3;margin:8px 0}
 .overlay .btn{margin-top:10px}

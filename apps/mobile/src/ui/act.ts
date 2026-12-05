@@ -4,7 +4,7 @@ import type { ActionDto, EventDto } from '../../../../packages/contracts/index.t
 import { api } from '../api.ts';
 import { L, t } from '../i18n.ts';
 import { TEMPLATE_LOOK, actionLook, tintCss } from '../present.ts';
-import { S, ago, dir8, errText, esc, fmtDist, go, myEvents, myIdx, nameOf, num, on, render, roster, screen, toast, tpl, ui } from './core.ts';
+import { failToast, S, ago, dir8, errText, esc, fmtDist, go, myEvents, myIdx, nameOf, num, on, render, roster, screen, toast, tpl, ui } from './core.ts';
 import { av, sbar, tabs, topBar } from './parts.ts';
 import { rulesLine } from './setup.ts';
 
@@ -72,7 +72,7 @@ on('sendAction', async () => {
   const a = action(); if (!a) return;
   const param = a.kind === 'TIME' ? ui.minutes : a.kind === 'ASK' ? ui.count : 0;
   const r = await api.action.send(a.id, param);
-  if (!r.ok) { toast(errText(r)); return; }
+  if (!r.ok) { failToast(r); return; }
   go('activity'); toast(t('sentToast'));
 });
 
@@ -117,7 +117,7 @@ async function fetchRoll(seq: number): Promise<void> {
 on('startRoll', async (arg) => {
   const a = tpl()?.actions.find((x) => x.id === Number(arg));
   const r = a && a.id !== 2 ? await api.action.send(a.id, 0) : await api.rollcall.start();
-  if (!r.ok) { toast(errText(r)); return; }
+  if (!r.ok) { failToast(r); return; }
   ui.rollSeq = r.value; ui.rollResult = null; render();
 });
 on('findMember', (arg) => { ui.sel = Number(arg); ui.findSamples = []; go('find'); });

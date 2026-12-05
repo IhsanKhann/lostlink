@@ -15,7 +15,9 @@ import './ui/find.ts';
 import './ui/act.ts';
 import { overlayLayer, wireHold } from './ui/alerts.ts';
 import { modalLayer, setDemo } from './ui/more.ts';
+import './ui/flow.ts';
 import { boot } from './ui/boot.ts';
+import { wireNative } from './ui/flow.ts';
 import { t } from './i18n.ts';
 
 async function start(): Promise<void> {
@@ -34,6 +36,7 @@ async function start(): Promise<void> {
   wire();
   wireHold();
   await boot();
+  if (Capacitor.isNativePlatform()) await wireNative();   // Android back button, lostlink:// links
 }
 
 void start();

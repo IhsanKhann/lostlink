@@ -4,10 +4,10 @@
  * Data comes only from the core's state snapshot (StateDto) through api.ts — no geo maths here.
  */
 import { icon } from './icons.ts';
-import type { EventDto, MemberDto, Result, StateDto, TemplateDto, TrailPointDto } from '../../../../packages/contracts/index.ts';
+import type { EventDto, MemberDto, Result, SavedGroupDto, StateDto, TemplateDto, TrailPointDto } from '../../../../packages/contracts/index.ts';
 import { getLang, t, type Key, type Lang } from '../i18n.ts';
 
-export type Theme = 'light' | 'dark' | 'sun';
+export type Theme = 'auto' | 'light' | 'dark' | 'sun';
 export type Overlay =
   | { kind: 'lost'; idx: number; atMs: number }
   | { kind: 'sosin'; origin: number; seq: number }
@@ -17,7 +17,7 @@ export type Overlay =
 
 /** Screen state: what is shown. Not domain state (that is [S], pushed by the core). */
 export const ui = {
-  screen: 'welcome', theme: 'light' as Theme, lang: 'en' as Lang, size: 'normal' as 'normal' | 'large', onboarded: false,
+  screen: 'startup', theme: 'auto' as Theme, lang: 'en' as Lang, size: 'normal' as 'normal' | 'large', onboarded: false,
   sel: null as number | null, q: '', filter: 'all' as 'all' | 'lost' | 'relayed' | 'pause',
   headingUp: false, fitAll: false, layersOpen: false, heading: null as number | null, sheetOpen: true,
   // setup
@@ -28,7 +28,12 @@ export const ui = {
   ringSeq: null as number | null, actFilter: 'all' as 'all' | 'alerts' | 'actions', activitySeenAt: 0,
   trail: null as { idx: number; points: TrailPointDto[] } | null, findSamples: [] as { at: number; d: number }[],
   // chrome
-  overlays: [] as Overlay[], modal: null as null | 'leave' | 'demo', toast: '' , holding: false,
+  overlays: [] as Overlay[], modal: null as null | 'leave' | 'demo' | 'confirm' | 'legend' | 'exit', toast: '' , holding: false,
+  toastFix: null as null | { label: string; attrs: string },
+  // flow: startup, My groups, invite, guide
+  saved: [] as SavedGroupDto[], startupLine: 'stStarting' as Key, startupProblem: false, switching: false, creating: false,
+  inviteTab: 'join' as 'app' | 'join', guideStep: 0, guided: false, joinedAt: 0,
+  confirm: null as null | { text: string; yes: string; danger: boolean },
 };
 
 /** Latest snapshot from the core, and the templates (data from :core Templates.kt). */
@@ -108,13 +113,13 @@ let modalHtml: () => string = () => '';
 export function setLayers(o: () => string, m: () => string): void { overlayHtml = o; modalHtml = m; }
 
 /** Screens that make sense before joining a group; every other screen needs one. */
-const NO_GROUP_OK = new Set(['welcome', 'consent', 'templates', 'tpldetail', 'join', 'design', 'shareapp']);
+const NO_GROUP_OK = new Set(['startup', 'welcome', 'consent', 'guide', 'groups', 'templates', 'tpldetail', 'join', 'joinconfirm', 'design', 'shareapp', 'settings', 'limits', 'bridge']);
 
 const root = (): HTMLElement => document.getElementById('app')!;
 
 export function applyLook(): void {
   const h = document.documentElement;
-  h.dataset.theme = ui.theme; h.dataset.size = ui.size; h.lang = ui.lang === 'ur' ? 'ur' : 'en';
+  h.dataset.theme = ui.theme === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : ui.theme; h.dataset.size = ui.size; h.lang = ui.lang === 'ur' ? 'ur' : 'en';
   h.dir = ui.lang === 'ur' ? 'rtl' : 'ltr';
 }
 
@@ -127,9 +132,9 @@ export function render(): void {
   const focusId = active && r.contains(active) ? active.id : '';
   const caret = focusId && 'selectionStart' in active! ? active!.selectionStart : null;
   const scrolls = [...r.querySelectorAll<HTMLElement>('[data-keep-scroll]')].map((el) => [el.dataset.keepScroll!, el.scrollTop] as const);
-  if (!S.group && !NO_GROUP_OK.has(ui.screen)) ui.screen = ui.onboarded ? 'templates' : 'welcome';   // left, expired or fresh start
+  if (!S.group && !NO_GROUP_OK.has(ui.screen)) ui.screen = ui.onboarded ? 'groups' : 'welcome';   // left, expired or fresh start
   const sc = SCREENS[ui.screen] ?? SCREENS.welcome!;
-  r.innerHTML = sc.html() + overlayHtml() + modalHtml() + (ui.toast ? `<div class="toast" role="status">${ui.toast}</div>` : '');
+  r.innerHTML = sc.html() + overlayHtml() + modalHtml() + (ui.toast ? `<div class="toast" role="status">${ui.toast}${ui.toastFix ? ` <button class="btn" style="min-height:40px;margin-inline-start:8px" ${ui.toastFix.attrs}>${ui.toastFix.label}</button>` : ''}</div>` : '');
   for (const [k, top] of scrolls) { const el = r.querySelector<HTMLElement>(`[data-keep-scroll="${k}"]`); if (el) el.scrollTop = top; }
   if (focusId) {
     const n = document.getElementById(focusId) as HTMLInputElement | null;
@@ -151,10 +156,19 @@ export function go(id: string, push = true): void {
 }
 
 let toastTimer = 0;
-export function toast(msg: string): void {
-  ui.toast = msg; render();
+/** One line of plain words; [fix] adds the one button that solves it, where there is one (Nielsen #9). */
+export function toast(msg: string, fix: { label: string; attrs: string } | null = null): void {
+  ui.toast = msg; ui.toastFix = fix; render();
   clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => { ui.toast = ''; render(); }, 3200);
+  toastTimer = window.setTimeout(() => { ui.toast = ''; ui.toastFix = null; render(); }, fix ? 6000 : 3200);
+}
+/** A refusal as words plus its fix: Bluetooth/permission → start the radio (asks again), expired → join again. */
+export function failToast(r: Result<unknown>): void {
+  if (r.ok) return;
+  const fix = /BLUETOOTH|BT_OFF/.test(r.code) ? { label: t('fixTurnOn'), attrs: 'data-on="startRadio"' }
+    : /PERMISSION/.test(r.code) ? { label: t('fixAllow'), attrs: 'data-on="startRadio"' }
+    : r.code === 'EXPIRED' ? { label: t('joinGroup'), attrs: 'data-go="join"' } : null;
+  toast(errText(r), fix);
 }
 
 /** One delegated listener: data-go="screen", data-on="handler" data-arg="…", data-model="field" (inputs). */
@@ -168,6 +182,7 @@ export function wire(): void {
   });
   r.addEventListener('input', (ev) => {
     const el = ev.target as HTMLInputElement;
+    if (el.dataset.oninput) { void HANDLERS[el.dataset.oninput]?.(el.value, el); return; }
     const f = el.dataset.model as keyof typeof ui | undefined;
     if (!f) return;
     (ui as Record<string, unknown>)[f] = el.type === 'range' ? Number(el.value) : el.value;
@@ -177,6 +192,6 @@ export function wire(): void {
     const id = location.hash.slice(1).split('&')[0] ?? '';
     if (ui.overlays.length) { ui.overlays.shift(); render(); return; }
     if (ui.modal) { ui.modal = null; render(); return; }
-    if (SCREENS[id]) go(id, false); else go(S.group ? 'map' : 'templates', false);
+    if (SCREENS[id]) go(id, false); else go(S.group ? 'map' : 'groups', false);
   });
 }

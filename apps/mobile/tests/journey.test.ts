@@ -70,3 +70,31 @@ test('join by code: wrong words are refused in plain codes; right words join', a
   assert.deepEqual(await api.group.joinByCode('apple banana mango 12', 'Family', 'Ali'), { ok: false, code: 'BAD_CODE' });
   assert.ok((await api.group.joinByCode('aasman chai patang 47', 'Family', 'Ali')).ok);
 });
+
+test('My groups: fresh start routes to Welcome; create shelves; close keeps it saved; open switches back; forget refuses the active one', async () => {
+  setup();
+  let b = await api.groups.boot();
+  assert.ok(b.ok && b.value.firstRun && b.value.savedCount === 0 && b.value.shelfOk);
+  assert.ok((await api.group.create('Naran Trip', 'trip', 'Ahmed', false)).ok);
+  let l = await api.groups.list();
+  assert.ok(l.ok && l.value.length === 1 && l.value[0]!.active && l.value[0]!.iAmLeader);
+  const naran = l.value[0]!.id;
+  assert.deepEqual(await api.groups.forget(naran), { ok: false, code: 'ACTIVE_USE_LEAVE' });
+  assert.ok((await api.groups.close()).ok);
+  assert.equal((await api.roster.state()).group, null, 'closed = off the air');
+  b = await api.groups.boot();
+  assert.ok(b.ok && !b.value.hasActive && b.value.savedCount === 1, 'still saved after close');
+  assert.ok((await api.group.create('School gate', 'school', 'Ahmed', false)).ok);
+  l = await api.groups.list();
+  assert.ok(l.ok && l.value.length === 2 && l.value[0]!.name === 'School gate' && l.value.filter((g) => g.active).length === 1);
+  assert.ok((await api.groups.close()).ok);
+  assert.ok((await api.groups.open(naran)).ok);
+  assert.equal((await api.roster.state()).group?.name, 'Naran Trip');
+  l = await api.groups.list();
+  assert.ok(l.ok && l.value[0]!.id === naran && l.value[0]!.active, 'opened group is most recent');
+  const school = l.value.find((g) => g.name === 'School gate')!.id;
+  assert.ok((await api.groups.forget(school)).ok);
+  assert.ok((await api.group.leave()).ok);
+  l = await api.groups.list();
+  assert.ok(l.ok && l.value.length === 0, 'leave deletes the group from the shelf');
+});
