@@ -1,8 +1,8 @@
 {
-    "version":  "0.1.1",
-    "file":  "lostlink-0.1.1.apk",
-    "bytes":  1831533,
-    "sha256":  "4de5f0123cfa33c053b39d6271704178a54eba66c26c810e3030707f4df002ae",
+    "version":  "0.1.2",
+    "file":  "lostlink-0.1.2.apk",
+    "bytes":  1834841,
+    "sha256":  "0e3d0a278341641b069bf9ee868003940c7945d2ab7da2950130bcf0e56278fc",
     "certSha256":  "a3fdaae8ea637f8412148625f8ef91195296f74c305dc0952e4fdd9e5045f80b",
     "minAndroid":  "8.0",
     "publishedAt":  "2026-12-05",

@@ -53,7 +53,7 @@
   "redirects": [
     {
       "source": "/download",
-      "destination": "/downloads/lostlink-0.1.1.apk",
+      "destination": "/downloads/lostlink-0.1.2.apk",
       "statusCode": 302
     }
   ]
