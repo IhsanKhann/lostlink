@@ -42,8 +42,8 @@ Written 2026-12-05. Companion to `SYSTEM_STUDY.md` (how it works, how it breaks,
 | Encrypted 24-byte packet is accepted only by the group | ✅ sealing + J14 two groups | ✅ Motorola edge 2021 and Mi Note 10 Lite open each other's packets, verdict Ok |
 | A sees B | ✅ J4 | ✅ both directions, first packet 0.2 s after scanning starts, 16 of 16 beacons in a row |
 | Works in airplane mode, no network | ✅ (no network in tests) | ✅ one phone: broadcasts every second with airplane on, Wi-Fi off, Android "no active network". **Two phones in airplane mode: not yet** |
-| Recovers if Bluetooth is switched off and on | — | ✅ resumes by itself in 0.3–0.8 s, no restart |
-| Runs in the background | — | ✅ foreground service running. **Screen-off for 10 min: test in progress** |
+| Recovers if Bluetooth is switched off and on | — | 🟡 **broadcasting** resumes by itself in 0.3–0.8 s; **listening does not resume (bug R3, being fixed)** |
+| Runs in the background, screen locked | — | ✅ **broadcasting**: unplugged and locked 10 min 17 s, 608 of 608 broadcasts, longest gap 1.03 s. Listening while locked: not yet tested |
 | C sees A via B (2 hops) | ✅ J5, J5b TTL | ⬜ needs 3 phones |
 | Separation alert | ✅ J6 | ⬜ |
 | SOS with receipts, roll call | ✅ J8, J9 | ⬜ |
@@ -108,6 +108,8 @@ Say the source when you say the number. **If it isn't on this list, don't say it
 | **0.2 s** | First packet heard after scanning started, phones close together | FIELD_TESTS P0, 2026-12-05 05:48 [measured] | Not a range figure |
 | **0.3–0.8 s** | Time to resume broadcasting after Bluetooth is switched back on | FIELD_TESTS P1 [measured, one phone] | — |
 | **−42 to −50 dBm** | Signal strength between two phones held close together | FIELD_TESTS P0 [measured] | It is not a distance. The metres test (T3) is not done |
+| **10 min 17 s, 608/608** | Locked and unplugged, broadcasts kept going, longest gap 1.03 s | FIELD_TESTS P3 [measured, one phone] | Not "all phones"; listening not included |
+| **≈ 1.8 %/h** | Whole-phone battery while locked and broadcasting, from the coulomb counter over 10 min | FIELD_TESTS P3 [rough, one phone] | **Not the final battery number**: scanning wasn't running. Measure 1 h with scanning |
 | **4.8 MB** | Size of the **debug** test APK | build output [measured] | Not the release size; measure the release APK for Lean Machine |
 | **32-bit** | MAC length (filters casual forgeries; a determined attacker can brute-force) | `Packet.kt` [code] | Don't call it "military-grade" |
 
@@ -217,7 +219,7 @@ The full table is SYSTEM_STUDY §B.
 ### From the field tests
 
 **Q26. What happens if someone switches Bluetooth off?**
-They become invisible: the app keeps running but can't broadcast. We found this on our own phone, because airplane mode turned Bluetooth off. Two things are true today: it resumes by itself within a second when Bluetooth comes back (measured: 0.3–0.8 s), and the warning screen is still being added. The fix is a permanent "Bluetooth is off — nobody can see you" banner and notification.
+They become invisible: the app keeps running but can't broadcast. We found this on our own phone, because airplane mode turned Bluetooth off. Today, when Bluetooth comes back, broadcasting resumes by itself within a second (measured: 0.3–0.8 s), but our test found that listening did not restart, so the phone could be seen but couldn't hear. We found it in our own field test and it's being fixed (R3), along with the warning screen. The fix is a permanent "Bluetooth is off — nobody can see you" banner and notification.
 
 **Q27. Is what you showed real or simulated?**
 Point at §1b. A sees B, the encryption, airplane-mode broadcasting and Bluetooth recovery are real, on a Motorola edge 2021 and a Xiaomi Mi Note 10 Lite. Relay, alerts, SOS and roll call pass in simulation, and we're testing them on phones next. We never show simulated positions as live.

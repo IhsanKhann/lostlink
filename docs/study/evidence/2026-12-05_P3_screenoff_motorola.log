@@ -1,0 +1,1155 @@
+12-05 05:59:15.220  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: OFF > BLE_TURNING_ON
+12-05 05:59:16.114  1824  1866 D BluetoothManagerService: enable(com.android.systemui):  mBluetooth =android.bluetooth.IBluetooth$Stub$Proxy@b7ada61 mBinding = false mState = BLE_TURNING_ON
+12-05 05:59:16.114  1824  1866 D BluetoothManagerService: enable returning
+12-05 05:59:16.390  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: BLE_TURNING_ON > BLE_ON
+12-05 05:59:16.397  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: BLE_ON > TURNING_ON
+12-05 05:59:16.553  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: TURNING_ON > ON
+12-05 05:59:22.488 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-8, advertiserId=1, status=0
+12-05 05:59:23.497 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-9, advertiserId=0, status=0
+12-05 05:59:24.519 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-10, advertiserId=0, status=0
+12-05 05:59:25.517 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-11, advertiserId=0, status=0
+12-05 05:59:26.528 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-12, advertiserId=0, status=0
+12-05 05:59:27.527 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-13, advertiserId=0, status=0
+12-05 05:59:28.543 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-14, advertiserId=0, status=0
+12-05 05:59:29.551 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-15, advertiserId=0, status=0
+12-05 05:59:30.571 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-16, advertiserId=0, status=0
+12-05 05:59:31.574 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-17, advertiserId=0, status=0
+12-05 05:59:32.591 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-18, advertiserId=0, status=0
+12-05 05:59:33.588 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-19, advertiserId=0, status=0
+12-05 05:59:34.591 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-20, advertiserId=0, status=0
+12-05 05:59:35.611 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-21, advertiserId=0, status=0
+12-05 05:59:36.607 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-22, advertiserId=0, status=0
+12-05 05:59:37.615 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-23, advertiserId=0, status=0
+12-05 05:59:38.644 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-24, advertiserId=0, status=0
+12-05 05:59:39.647 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-25, advertiserId=0, status=0
+12-05 05:59:40.670 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-26, advertiserId=0, status=0
+12-05 05:59:41.686 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-27, advertiserId=0, status=0
+12-05 05:59:42.690 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-28, advertiserId=0, status=0
+12-05 05:59:43.715 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-29, advertiserId=0, status=0
+12-05 05:59:44.717 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-30, advertiserId=0, status=0
+12-05 05:59:45.744 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-31, advertiserId=0, status=0
+12-05 05:59:46.753 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-32, advertiserId=0, status=0
+12-05 05:59:47.762 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-33, advertiserId=0, status=0
+12-05 05:59:48.786 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-34, advertiserId=0, status=0
+12-05 05:59:49.791 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-35, advertiserId=0, status=0
+12-05 05:59:50.819 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-36, advertiserId=0, status=0
+12-05 05:59:51.830 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-37, advertiserId=0, status=0
+12-05 05:59:52.833 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-38, advertiserId=0, status=0
+12-05 05:59:53.852 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-39, advertiserId=0, status=0
+12-05 05:59:54.861 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-40, advertiserId=0, status=0
+12-05 05:59:55.873 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-41, advertiserId=0, status=0
+12-05 05:59:56.890 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-42, advertiserId=0, status=0
+12-05 05:59:57.913 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-43, advertiserId=0, status=0
+12-05 05:59:58.917 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-44, advertiserId=0, status=0
+12-05 05:59:59.935 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-45, advertiserId=0, status=0
+12-05 06:00:00.956 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-46, advertiserId=0, status=0
+12-05 06:00:01.958 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-47, advertiserId=0, status=0
+12-05 06:00:02.984 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-48, advertiserId=0, status=0
+12-05 06:00:03.983 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-49, advertiserId=0, status=0
+12-05 06:00:04.999 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-50, advertiserId=0, status=0
+12-05 06:00:06.022 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-51, advertiserId=0, status=0
+12-05 06:00:07.024 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-52, advertiserId=0, status=0
+12-05 06:00:08.048 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-53, advertiserId=0, status=0
+12-05 06:00:09.055 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-54, advertiserId=0, status=0
+12-05 06:00:10.080 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-55, advertiserId=0, status=0
+12-05 06:00:11.081 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-56, advertiserId=0, status=0
+12-05 06:00:12.106 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-57, advertiserId=0, status=0
+12-05 06:00:13.110 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-58, advertiserId=0, status=0
+12-05 06:00:14.131 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-59, advertiserId=0, status=0
+12-05 06:00:15.137 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-60, advertiserId=0, status=0
+12-05 06:00:16.163 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-61, advertiserId=0, status=0
+12-05 06:00:17.165 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-62, advertiserId=0, status=0
+12-05 06:00:18.182 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-63, advertiserId=0, status=0
+12-05 06:00:19.180 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-64, advertiserId=0, status=0
+12-05 06:00:20.186 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-65, advertiserId=0, status=0
+12-05 06:00:21.192 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-66, advertiserId=0, status=0
+12-05 06:00:22.216 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-67, advertiserId=0, status=0
+12-05 06:00:22.396 19104 19162 D BtGatt.ScanManager: stop scan
+12-05 06:00:22.396 19104 19119 D BtGatt.GattService: unregisterScanner() - scannerId=7
+12-05 06:00:22.401 19104 19162 D BtGatt.ScanManager: configureRegularScanParams() - queue=0
+12-05 06:00:22.401 19104 19162 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:00:22.401 19104 19162 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:00:22.643 19104 19149 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-68, advertiserId=1, status=0
+12-05 06:00:22.699  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: ON > TURNING_OFF
+12-05 06:00:22.934  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: TURNING_OFF > BLE_ON
+12-05 06:00:22.946  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: BLE_ON > BLE_TURNING_OFF
+12-05 06:00:23.199 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:00:23.827  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: BLE_TURNING_OFF > OFF
+12-05 06:00:24.203 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:00:24.435  1824  3172 D BluetoothManagerService: enable(com.android.systemui):  mBluetooth =null mBinding = false mState = OFF
+12-05 06:00:24.435  1824  3172 D BluetoothManagerService: enable returning
+12-05 06:00:24.630  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: OFF > BLE_TURNING_ON
+12-05 06:00:25.208 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:00:25.778  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: BLE_TURNING_ON > BLE_ON
+12-05 06:00:25.787  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: BLE_ON > TURNING_ON
+12-05 06:00:25.916  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: TURNING_ON > ON
+12-05 06:00:25.959 20264 20277 D BtGatt.GattService: registerScanner() - UUID=fc205394-84fe-480d-b490-96a96471bb09
+12-05 06:00:25.969 20264 20304 D BtGatt.ScanManager: handling starting scan
+12-05 06:00:25.972 20264 20278 D BtGatt.GattService: unregisterScanner() - scannerId=6
+12-05 06:00:25.974 20264 20278 D BtGatt.GattService: registerScanner() - UUID=3693baaf-8603-4bb6-961c-d2a7f37ef552
+12-05 06:00:25.988 20264 20304 D BtGatt.ScanManager: configureRegularScanParams() - queue=1
+12-05 06:00:25.988 20264 20304 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:00:25.988 20264 20304 D BtGatt.ScanManager: stop scan
+12-05 06:00:26.001 20264 20304 D BtGatt.ScanManager: configureRegularScanParams() - queue=0
+12-05 06:00:26.001 20264 20304 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:00:26.001 20264 20304 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:00:26.001 20264 20304 D BtGatt.ScanManager: handling starting scan
+12-05 06:00:26.012 20264 20304 D BtGatt.ScanManager: configureRegularScanParams() - queue=1
+12-05 06:00:26.012 20264 20304 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:00:26.038 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-2, advertiserId=0, status=0
+12-05 06:00:26.222 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-3, advertiserId=1, status=0
+12-05 06:00:27.245 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-4, advertiserId=1, status=0
+12-05 06:00:28.248 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-5, advertiserId=1, status=0
+12-05 06:00:29.269 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-6, advertiserId=1, status=0
+12-05 06:00:30.266 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-7, advertiserId=1, status=0
+12-05 06:00:31.279 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-8, advertiserId=1, status=0
+12-05 06:00:32.278 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-9, advertiserId=1, status=0
+12-05 06:00:33.304 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-10, advertiserId=1, status=0
+12-05 06:00:34.313 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-11, advertiserId=1, status=0
+12-05 06:00:35.322 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-12, advertiserId=1, status=0
+12-05 06:00:36.340 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-13, advertiserId=1, status=0
+12-05 06:00:37.348 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-14, advertiserId=1, status=0
+12-05 06:00:38.358 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-15, advertiserId=1, status=0
+12-05 06:00:39.385 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-16, advertiserId=1, status=0
+12-05 06:00:40.390 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-17, advertiserId=1, status=0
+12-05 06:00:41.408 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-18, advertiserId=1, status=0
+12-05 06:00:42.418 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-19, advertiserId=1, status=0
+12-05 06:00:43.442 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-20, advertiserId=1, status=0
+12-05 06:00:44.447 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-21, advertiserId=1, status=0
+12-05 06:00:45.473 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-22, advertiserId=1, status=0
+12-05 06:00:46.480 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-23, advertiserId=1, status=0
+12-05 06:00:47.501 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-24, advertiserId=1, status=0
+12-05 06:00:48.511 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-25, advertiserId=1, status=0
+12-05 06:00:49.524 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-26, advertiserId=1, status=0
+12-05 06:00:50.549 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-27, advertiserId=1, status=0
+12-05 06:00:51.559 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-28, advertiserId=1, status=0
+12-05 06:00:52.570 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-29, advertiserId=1, status=0
+12-05 06:00:53.588 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-30, advertiserId=1, status=0
+12-05 06:00:54.614 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-31, advertiserId=1, status=0
+12-05 06:00:55.618 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-32, advertiserId=1, status=0
+12-05 06:00:56.638 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-33, advertiserId=1, status=0
+12-05 06:00:57.644 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-34, advertiserId=1, status=0
+12-05 06:00:58.658 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-35, advertiserId=1, status=0
+12-05 06:00:59.672 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-36, advertiserId=1, status=0
+12-05 06:01:00.685 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-37, advertiserId=1, status=0
+12-05 06:01:01.691 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-38, advertiserId=1, status=0
+12-05 06:01:02.716 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-39, advertiserId=1, status=0
+12-05 06:01:03.722 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-40, advertiserId=1, status=0
+12-05 06:01:04.735 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-41, advertiserId=1, status=0
+12-05 06:01:05.756 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-42, advertiserId=1, status=0
+12-05 06:01:06.764 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-43, advertiserId=1, status=0
+12-05 06:01:07.779 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-44, advertiserId=1, status=0
+12-05 06:01:08.801 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-45, advertiserId=1, status=0
+12-05 06:01:09.808 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-46, advertiserId=1, status=0
+12-05 06:01:10.829 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-47, advertiserId=1, status=0
+12-05 06:01:11.833 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-48, advertiserId=1, status=0
+12-05 06:01:12.856 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-49, advertiserId=1, status=0
+12-05 06:01:13.864 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-50, advertiserId=1, status=0
+12-05 06:01:14.874 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-51, advertiserId=1, status=0
+12-05 06:01:15.889 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-52, advertiserId=1, status=0
+12-05 06:01:16.900 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-53, advertiserId=1, status=0
+12-05 06:01:17.921 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-54, advertiserId=1, status=0
+12-05 06:01:18.927 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-55, advertiserId=1, status=0
+12-05 06:01:19.948 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-56, advertiserId=1, status=0
+12-05 06:01:20.960 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-57, advertiserId=1, status=0
+12-05 06:01:21.967 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-58, advertiserId=1, status=0
+12-05 06:01:22.973 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-59, advertiserId=1, status=0
+12-05 06:01:23.997 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-60, advertiserId=1, status=0
+12-05 06:01:25.007 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-61, advertiserId=1, status=0
+12-05 06:01:26.025 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-62, advertiserId=1, status=0
+12-05 06:01:27.034 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-63, advertiserId=1, status=0
+12-05 06:01:28.059 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-64, advertiserId=1, status=0
+12-05 06:01:29.067 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-65, advertiserId=1, status=0
+12-05 06:01:30.089 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-66, advertiserId=1, status=0
+12-05 06:01:31.106 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-67, advertiserId=1, status=0
+12-05 06:01:32.107 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-68, advertiserId=1, status=0
+12-05 06:01:33.131 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-69, advertiserId=1, status=0
+12-05 06:01:34.142 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-70, advertiserId=1, status=0
+12-05 06:01:35.148 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-71, advertiserId=1, status=0
+12-05 06:01:36.157 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-72, advertiserId=1, status=0
+12-05 06:01:37.185 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-73, advertiserId=1, status=0
+12-05 06:01:38.186 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-74, advertiserId=1, status=0
+12-05 06:01:39.209 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-75, advertiserId=1, status=0
+12-05 06:01:40.212 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-76, advertiserId=1, status=0
+12-05 06:01:41.232 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-77, advertiserId=1, status=0
+12-05 06:01:42.235 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-78, advertiserId=1, status=0
+12-05 06:01:43.259 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-79, advertiserId=1, status=0
+12-05 06:01:44.271 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-80, advertiserId=1, status=0
+12-05 06:01:45.275 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-81, advertiserId=1, status=0
+12-05 06:01:46.302 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-82, advertiserId=1, status=0
+12-05 06:01:47.305 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-83, advertiserId=1, status=0
+12-05 06:01:48.316 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-84, advertiserId=1, status=0
+12-05 06:01:49.334 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-85, advertiserId=1, status=0
+12-05 06:01:50.344 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-86, advertiserId=1, status=0
+12-05 06:01:51.356 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-87, advertiserId=1, status=0
+12-05 06:01:52.379 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-88, advertiserId=1, status=0
+12-05 06:01:53.385 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-89, advertiserId=1, status=0
+12-05 06:01:54.419 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-90, advertiserId=1, status=0
+12-05 06:01:55.418 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-91, advertiserId=1, status=0
+12-05 06:01:56.427 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-92, advertiserId=1, status=0
+12-05 06:01:57.454 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-93, advertiserId=1, status=0
+12-05 06:01:58.455 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-94, advertiserId=1, status=0
+12-05 06:01:59.479 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-95, advertiserId=1, status=0
+12-05 06:02:00.482 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-96, advertiserId=1, status=0
+12-05 06:02:01.508 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-97, advertiserId=1, status=0
+12-05 06:02:02.519 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-98, advertiserId=1, status=0
+12-05 06:02:03.524 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-99, advertiserId=1, status=0
+12-05 06:02:04.548 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-100, advertiserId=1, status=0
+12-05 06:02:05.553 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-101, advertiserId=1, status=0
+12-05 06:02:06.564 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-102, advertiserId=1, status=0
+12-05 06:02:07.582 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-103, advertiserId=1, status=0
+12-05 06:02:08.592 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-104, advertiserId=1, status=0
+12-05 06:02:09.613 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-105, advertiserId=1, status=0
+12-05 06:02:10.622 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-106, advertiserId=1, status=0
+12-05 06:02:11.631 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-107, advertiserId=1, status=0
+12-05 06:02:12.647 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-108, advertiserId=1, status=0
+12-05 06:02:13.669 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-109, advertiserId=1, status=0
+12-05 06:02:14.672 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-110, advertiserId=1, status=0
+12-05 06:02:15.689 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-111, advertiserId=1, status=0
+12-05 06:02:16.702 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-112, advertiserId=1, status=0
+12-05 06:02:17.714 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-113, advertiserId=1, status=0
+12-05 06:02:18.728 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-114, advertiserId=1, status=0
+12-05 06:02:19.753 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-115, advertiserId=1, status=0
+12-05 06:02:20.765 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-116, advertiserId=1, status=0
+12-05 06:02:21.766 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-117, advertiserId=1, status=0
+12-05 06:02:22.790 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-118, advertiserId=1, status=0
+12-05 06:02:23.792 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-119, advertiserId=1, status=0
+12-05 06:02:24.815 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-120, advertiserId=1, status=0
+12-05 06:02:25.820 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-121, advertiserId=1, status=0
+12-05 06:02:26.841 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-122, advertiserId=1, status=0
+12-05 06:02:27.845 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-123, advertiserId=1, status=0
+12-05 06:02:28.862 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-124, advertiserId=1, status=0
+12-05 06:02:29.883 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-125, advertiserId=1, status=0
+12-05 06:02:30.886 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-126, advertiserId=1, status=0
+12-05 06:02:31.903 20264 20292 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-127, advertiserId=1, status=0
+12-05 06:02:32.247  1824  7059 D BluetoothManagerService: disable(com.android.systemui): mBluetooth = android.bluetooth.IBluetooth$Stub$Proxy@9913809 mBinding = false
+12-05 06:02:32.553  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: ON > TURNING_OFF
+12-05 06:02:32.856  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: TURNING_OFF > BLE_ON
+12-05 06:02:32.880 20264 20282 D BtGatt.ScanManager: stop scan
+12-05 06:02:32.884  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: BLE_ON > BLE_TURNING_OFF
+12-05 06:02:32.886 20264 20282 D BtGatt.ScanManager: configureRegularScanParams() - queue=0
+12-05 06:02:32.886 20264 20282 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:02:32.886 20264 20282 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:02:32.890 20264 20282 D BtGatt.GattService: unregisterScanner() - scannerId=6
+12-05 06:02:32.896 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:33.263  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: BLE_TURNING_OFF > OFF
+12-05 06:02:33.899 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:34.904 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:35.908 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:36.050  1824  2156 V DisplayPowerController[0]: Brightness [0.0] reason changing to: 'screen_off', previous reason: 'automatic'.
+12-05 06:02:36.050  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", OFF
+12-05 06:02:36.911 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:37.313  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", ON
+12-05 06:02:37.921 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:38.924 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:39.932 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:40.940 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:41.547  1824  2156 V DisplayPowerController[0]: Brightness [0.0] reason changing to: 'screen_off', previous reason: 'automatic'.
+12-05 06:02:41.548  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", OFF
+12-05 06:02:41.945 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:42.948 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:43.958 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:44.963 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:45.970 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:46.980 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:47.985 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:48.991 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:50.000 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:51.006 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:52.011 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:53.020 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:54.025 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:54.083  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", ON
+12-05 06:02:55.029 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:56.034 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:56.722  1824  2156 V DisplayPowerController[0]: Brightness [0.0] reason changing to: 'screen_off', previous reason: 'automatic'.
+12-05 06:02:56.722  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", OFF
+12-05 06:02:57.037 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:57.290  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", ON
+12-05 06:02:58.043 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:02:59.054 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:00.058 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:01.064 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:01.551  1824  2156 V DisplayPowerController[0]: Brightness [0.0] reason changing to: 'screen_off', previous reason: 'automatic'.
+12-05 06:03:01.552  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", OFF
+12-05 06:03:02.071 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:03.075 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:04.080 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:05.087 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:06.091 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:07.096 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:08.104 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:09.109 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:10.114 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:11.124 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:12.129 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:13.135 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:14.144 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:15.149 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:16.154 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:17.162 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:18.167 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:19.174 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:20.185 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:21.190 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:22.193 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:23.198 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:24.203 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:25.208 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:26.217 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:27.222 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:28.227 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:29.236 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:30.241 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:31.246 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:32.255 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:33.259 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:34.264 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:35.274 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:36.280 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:37.287 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:38.296 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:39.301 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:40.307 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:41.316 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:42.321 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:43.327 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:44.334 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:45.340 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:46.346 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:47.356 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:48.362 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:49.367 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:50.377 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:51.382 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:52.388 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:53.399 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:54.404 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:55.409 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:56.420 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:57.425 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:58.431 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:03:59.440 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:04:00.396  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", ON
+12-05 06:04:00.445 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:04:01.448 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:04:02.453 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:04:03.456 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:04:04.459 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:04:04.906  1824 11719 D BluetoothManagerService: enable(com.android.systemui):  mBluetooth =null mBinding = false mState = OFF
+12-05 06:04:04.906  1824 11719 D BluetoothManagerService: enable returning
+12-05 06:04:05.067  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: OFF > BLE_TURNING_ON
+12-05 06:04:05.470 17979 18004 I LostLink: ADV_FAIL no advertiser (Bluetooth off or unsupported)
+12-05 06:04:06.305  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: BLE_TURNING_ON > BLE_ON
+12-05 06:04:06.311  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: BLE_ON > TURNING_ON
+12-05 06:04:06.399  1824  1968 D BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: TURNING_ON > ON
+12-05 06:04:06.443 21614 21683 D BtGatt.GattService: registerScanner() - UUID=a9d3c272-4177-474f-ab67-7c128246c4ae
+12-05 06:04:06.456 21614 21652 D BtGatt.ScanManager: handling starting scan
+12-05 06:04:06.459 21614 21628 D BtGatt.GattService: unregisterScanner() - scannerId=6
+12-05 06:04:06.462 21614 21626 D BtGatt.GattService: registerScanner() - UUID=b0464f48-f4b6-4861-ace4-ff090154dfcd
+12-05 06:04:06.473 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue=1
+12-05 06:04:06.473 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:04:06.474 21614 21652 D BtGatt.ScanManager: stop scan
+12-05 06:04:06.484 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue=0
+12-05 06:04:06.484 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:04:06.484 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:04:06.484 21614 21652 D BtGatt.ScanManager: handling starting scan
+12-05 06:04:06.494 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-2, advertiserId=0, status=0
+12-05 06:04:06.494 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue=1
+12-05 06:04:06.494 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:04:06.517 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-3, advertiserId=1, status=0
+12-05 06:04:07.494 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-4, advertiserId=0, status=0
+12-05 06:04:08.065  1824  2156 V DisplayPowerController[0]: Brightness [0.0] reason changing to: 'screen_off', previous reason: 'automatic'.
+12-05 06:04:08.067  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", OFF
+12-05 06:04:08.089 21614 21652 D BtGatt.ScanManager: stop scan
+12-05 06:04:08.091 21614 21683 D BtGatt.GattService: unregisterScanner() - scannerId=6
+12-05 06:04:08.097 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue=0
+12-05 06:04:08.097 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:04:08.097 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:04:08.494 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-5, advertiserId=0, status=0
+12-05 06:04:09.517 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-6, advertiserId=0, status=0
+12-05 06:04:10.516 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-7, advertiserId=0, status=0
+12-05 06:04:11.539 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-8, advertiserId=0, status=0
+12-05 06:04:12.548 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-9, advertiserId=0, status=0
+12-05 06:04:13.572 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-10, advertiserId=0, status=0
+12-05 06:04:14.581 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-11, advertiserId=0, status=0
+12-05 06:04:15.617 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-12, advertiserId=0, status=0
+12-05 06:04:16.612 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-13, advertiserId=0, status=0
+12-05 06:04:17.640 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-14, advertiserId=0, status=0
+12-05 06:04:18.644 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-15, advertiserId=0, status=0
+12-05 06:04:19.667 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-16, advertiserId=0, status=0
+12-05 06:04:20.675 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-17, advertiserId=0, status=0
+12-05 06:04:21.699 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-18, advertiserId=0, status=0
+12-05 06:04:22.703 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-19, advertiserId=0, status=0
+12-05 06:04:22.968  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", ON
+12-05 06:04:23.728 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-20, advertiserId=0, status=0
+12-05 06:04:24.085 21614 21626 D BtGatt.GattService: registerScanner() - UUID=1f3f28cb-66de-45e2-9fdd-2f61aa4233d6
+12-05 06:04:24.088 21614 21652 D BtGatt.ScanManager: handling starting scan
+12-05 06:04:24.096 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue=1
+12-05 06:04:24.096 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:04:24.725 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-21, advertiserId=0, status=0
+12-05 06:04:25.732 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-22, advertiserId=0, status=0
+12-05 06:04:26.741 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-23, advertiserId=0, status=0
+12-05 06:04:27.762 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-24, advertiserId=0, status=0
+12-05 06:04:28.763 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-25, advertiserId=0, status=0
+12-05 06:04:29.765 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-26, advertiserId=0, status=0
+12-05 06:04:30.780 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-27, advertiserId=0, status=0
+12-05 06:04:31.771 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-28, advertiserId=0, status=0
+12-05 06:04:32.777 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-29, advertiserId=0, status=0
+12-05 06:04:33.790 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-30, advertiserId=0, status=0
+12-05 06:04:34.786 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-31, advertiserId=0, status=0
+12-05 06:04:35.801 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-32, advertiserId=0, status=0
+12-05 06:04:36.809 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-33, advertiserId=0, status=0
+12-05 06:04:37.813 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-34, advertiserId=0, status=0
+12-05 06:04:38.827 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-35, advertiserId=0, status=0
+12-05 06:04:39.821 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-36, advertiserId=0, status=0
+12-05 06:04:40.828 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-37, advertiserId=0, status=0
+12-05 06:04:41.841 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-38, advertiserId=0, status=0
+12-05 06:04:42.835 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-39, advertiserId=0, status=0
+12-05 06:04:43.849 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-40, advertiserId=0, status=0
+12-05 06:04:44.847 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-41, advertiserId=0, status=0
+12-05 06:04:45.866 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-42, advertiserId=0, status=0
+12-05 06:04:46.864 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-43, advertiserId=0, status=0
+12-05 06:04:47.887 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-44, advertiserId=0, status=0
+12-05 06:04:48.895 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-45, advertiserId=0, status=0
+12-05 06:04:49.907 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-46, advertiserId=0, status=0
+12-05 06:04:50.919 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-47, advertiserId=0, status=0
+12-05 06:04:51.934 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-48, advertiserId=0, status=0
+12-05 06:04:52.938 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-49, advertiserId=0, status=0
+12-05 06:04:53.942 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-50, advertiserId=0, status=0
+12-05 06:04:54.963 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-51, advertiserId=0, status=0
+12-05 06:04:55.960 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-52, advertiserId=0, status=0
+12-05 06:04:56.977 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-53, advertiserId=0, status=0
+12-05 06:04:57.971 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-54, advertiserId=0, status=0
+12-05 06:04:58.976 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-55, advertiserId=0, status=0
+12-05 06:04:59.714  1824  2156 V DisplayPowerController[0]: Brightness [0.0] reason changing to: 'screen_off', previous reason: 'automatic'.
+12-05 06:04:59.714  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", OFF
+12-05 06:04:59.736 21614 21652 D BtGatt.ScanManager: stop scan
+12-05 06:04:59.736 21614 21705 D BtGatt.GattService: unregisterScanner() - scannerId=6
+12-05 06:04:59.745 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue=0
+12-05 06:04:59.745 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:04:59.745 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:04:59.989 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-56, advertiserId=0, status=0
+12-05 06:05:01.002 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-57, advertiserId=0, status=0
+12-05 06:05:01.499  1824  2156 I PowerManagerService: Powering on display group fromDozing (groupId=0, uid=1000, reason=WAKE_REASON_PLUGGED_IN, details=android.server.power:PLUGGED:false)...
+12-05 06:05:01.499  1824  2156 I PowerManagerService: Waking up from Dozing (uid=1000, reason=WAKE_REASON_PLUGGED_IN, details=android.server.power:PLUGGED:false)...
+12-05 06:05:01.532  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", ON
+12-05 06:05:01.561 21614 21683 D BtGatt.GattService: registerScanner() - UUID=5093fa98-eb59-4902-867a-7b92a6b73bb3
+12-05 06:05:01.579 21614 21652 D BtGatt.ScanManager: handling starting scan
+12-05 06:05:01.603 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue=1
+12-05 06:05:01.603 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:05:02.016 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-58, advertiserId=0, status=0
+12-05 06:05:03.028 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-59, advertiserId=0, status=0
+12-05 06:05:04.033 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-60, advertiserId=0, status=0
+12-05 06:05:05.058 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-61, advertiserId=0, status=0
+12-05 06:05:06.064 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-62, advertiserId=0, status=0
+12-05 06:05:06.660  1824  2156 V DisplayPowerController[0]: Brightness [0.0] reason changing to: 'screen_off', previous reason: 'automatic'.
+12-05 06:05:06.661  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", OFF
+12-05 06:05:06.678 21614 21652 D BtGatt.ScanManager: stop scan
+12-05 06:05:06.679 21614 21683 D BtGatt.GattService: unregisterScanner() - scannerId=6
+12-05 06:05:06.685 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue=0
+12-05 06:05:06.685 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:05:06.685 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:05:07.068 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-63, advertiserId=0, status=0
+12-05 06:05:08.094 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-64, advertiserId=0, status=0
+12-05 06:05:09.102 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-65, advertiserId=0, status=0
+12-05 06:05:10.115 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-66, advertiserId=0, status=0
+12-05 06:05:11.137 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-67, advertiserId=0, status=0
+12-05 06:05:12.158 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-68, advertiserId=0, status=0
+12-05 06:05:13.165 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-69, advertiserId=0, status=0
+12-05 06:05:14.187 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-70, advertiserId=0, status=0
+12-05 06:05:15.196 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-71, advertiserId=0, status=0
+12-05 06:05:16.220 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-72, advertiserId=0, status=0
+12-05 06:05:17.225 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-73, advertiserId=0, status=0
+12-05 06:05:18.252 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-74, advertiserId=0, status=0
+12-05 06:05:19.257 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-75, advertiserId=0, status=0
+12-05 06:05:20.279 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-76, advertiserId=0, status=0
+12-05 06:05:21.288 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-77, advertiserId=0, status=0
+12-05 06:05:22.312 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-78, advertiserId=0, status=0
+12-05 06:05:23.316 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-79, advertiserId=0, status=0
+12-05 06:05:24.344 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-80, advertiserId=0, status=0
+12-05 06:05:25.349 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-81, advertiserId=0, status=0
+12-05 06:05:26.373 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-82, advertiserId=0, status=0
+12-05 06:05:27.385 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-83, advertiserId=0, status=0
+12-05 06:05:28.409 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-84, advertiserId=0, status=0
+12-05 06:05:29.422 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-85, advertiserId=0, status=0
+12-05 06:05:30.433 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-86, advertiserId=0, status=0
+12-05 06:05:31.456 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-87, advertiserId=0, status=0
+12-05 06:05:32.459 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-88, advertiserId=0, status=0
+12-05 06:05:33.487 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-89, advertiserId=0, status=0
+12-05 06:05:34.493 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-90, advertiserId=0, status=0
+12-05 06:05:35.515 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-91, advertiserId=0, status=0
+12-05 06:05:36.523 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-92, advertiserId=0, status=0
+12-05 06:05:37.547 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-93, advertiserId=0, status=0
+12-05 06:05:38.551 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-94, advertiserId=0, status=0
+12-05 06:05:39.579 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-95, advertiserId=0, status=0
+12-05 06:05:40.585 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-96, advertiserId=0, status=0
+12-05 06:05:41.608 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-97, advertiserId=0, status=0
+12-05 06:05:42.629 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-98, advertiserId=0, status=0
+12-05 06:05:43.634 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-99, advertiserId=0, status=0
+12-05 06:05:44.661 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-100, advertiserId=0, status=0
+12-05 06:05:45.669 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-101, advertiserId=0, status=0
+12-05 06:05:46.684 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-102, advertiserId=0, status=0
+12-05 06:05:47.707 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-103, advertiserId=0, status=0
+12-05 06:05:48.714 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-104, advertiserId=0, status=0
+12-05 06:05:49.740 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-105, advertiserId=0, status=0
+12-05 06:05:50.744 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-106, advertiserId=0, status=0
+12-05 06:05:51.769 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-107, advertiserId=0, status=0
+12-05 06:05:52.773 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-108, advertiserId=0, status=0
+12-05 06:05:53.796 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-109, advertiserId=0, status=0
+12-05 06:05:54.819 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-110, advertiserId=0, status=0
+12-05 06:05:55.827 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-111, advertiserId=0, status=0
+12-05 06:05:56.850 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-112, advertiserId=0, status=0
+12-05 06:05:57.861 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-113, advertiserId=0, status=0
+12-05 06:05:58.885 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-114, advertiserId=0, status=0
+12-05 06:05:59.892 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-115, advertiserId=0, status=0
+12-05 06:06:00.922 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-116, advertiserId=0, status=0
+12-05 06:06:01.928 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-117, advertiserId=0, status=0
+12-05 06:06:02.953 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-118, advertiserId=0, status=0
+12-05 06:06:03.961 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-119, advertiserId=0, status=0
+12-05 06:06:04.986 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-120, advertiserId=0, status=0
+12-05 06:06:05.991 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-121, advertiserId=0, status=0
+12-05 06:06:07.017 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-122, advertiserId=0, status=0
+12-05 06:06:08.024 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-123, advertiserId=0, status=0
+12-05 06:06:09.046 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-124, advertiserId=0, status=0
+12-05 06:06:10.055 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-125, advertiserId=0, status=0
+12-05 06:06:11.080 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-126, advertiserId=0, status=0
+12-05 06:06:12.085 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-127, advertiserId=0, status=0
+12-05 06:06:13.111 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-128, advertiserId=0, status=0
+12-05 06:06:14.115 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-129, advertiserId=0, status=0
+12-05 06:06:15.139 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-130, advertiserId=0, status=0
+12-05 06:06:16.146 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-131, advertiserId=0, status=0
+12-05 06:06:17.170 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-132, advertiserId=0, status=0
+12-05 06:06:18.173 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-133, advertiserId=0, status=0
+12-05 06:06:19.200 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-134, advertiserId=0, status=0
+12-05 06:06:20.206 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-135, advertiserId=0, status=0
+12-05 06:06:21.220 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-136, advertiserId=0, status=0
+12-05 06:06:22.245 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-137, advertiserId=0, status=0
+12-05 06:06:23.251 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-138, advertiserId=0, status=0
+12-05 06:06:24.272 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-139, advertiserId=0, status=0
+12-05 06:06:25.280 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-140, advertiserId=0, status=0
+12-05 06:06:26.304 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-141, advertiserId=0, status=0
+12-05 06:06:27.309 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-142, advertiserId=0, status=0
+12-05 06:06:28.335 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-143, advertiserId=0, status=0
+12-05 06:06:29.338 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-144, advertiserId=0, status=0
+12-05 06:06:30.361 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-145, advertiserId=0, status=0
+12-05 06:06:31.368 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-146, advertiserId=0, status=0
+12-05 06:06:32.392 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-147, advertiserId=0, status=0
+12-05 06:06:33.396 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-148, advertiserId=0, status=0
+12-05 06:06:34.423 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-149, advertiserId=0, status=0
+12-05 06:06:35.427 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-150, advertiserId=0, status=0
+12-05 06:06:36.440 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-151, advertiserId=0, status=0
+12-05 06:06:37.470 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-152, advertiserId=0, status=0
+12-05 06:06:38.472 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-153, advertiserId=0, status=0
+12-05 06:06:39.495 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-154, advertiserId=0, status=0
+12-05 06:06:40.503 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-155, advertiserId=0, status=0
+12-05 06:06:41.525 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-156, advertiserId=0, status=0
+12-05 06:06:42.531 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-157, advertiserId=0, status=0
+12-05 06:06:43.556 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-158, advertiserId=0, status=0
+12-05 06:06:44.559 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-159, advertiserId=0, status=0
+12-05 06:06:45.582 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-160, advertiserId=0, status=0
+12-05 06:06:46.588 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-161, advertiserId=0, status=0
+12-05 06:06:47.610 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-162, advertiserId=0, status=0
+12-05 06:06:48.617 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-163, advertiserId=0, status=0
+12-05 06:06:49.644 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-164, advertiserId=0, status=0
+12-05 06:06:50.646 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-165, advertiserId=0, status=0
+12-05 06:06:51.656 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-166, advertiserId=0, status=0
+12-05 06:06:52.683 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-167, advertiserId=0, status=0
+12-05 06:06:53.689 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-168, advertiserId=0, status=0
+12-05 06:06:54.711 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-169, advertiserId=0, status=0
+12-05 06:06:55.717 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-170, advertiserId=0, status=0
+12-05 06:06:56.739 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-171, advertiserId=0, status=0
+12-05 06:06:57.754 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-172, advertiserId=0, status=0
+12-05 06:06:58.761 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-173, advertiserId=0, status=0
+12-05 06:06:59.785 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-174, advertiserId=0, status=0
+12-05 06:07:00.791 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-175, advertiserId=0, status=0
+12-05 06:07:01.815 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-176, advertiserId=0, status=0
+12-05 06:07:02.826 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-177, advertiserId=0, status=0
+12-05 06:07:03.848 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-178, advertiserId=0, status=0
+12-05 06:07:04.857 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-179, advertiserId=0, status=0
+12-05 06:07:05.880 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-180, advertiserId=0, status=0
+12-05 06:07:06.883 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-181, advertiserId=0, status=0
+12-05 06:07:07.911 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-182, advertiserId=0, status=0
+12-05 06:07:08.906 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-183, advertiserId=0, status=0
+12-05 06:07:09.935 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-184, advertiserId=0, status=0
+12-05 06:07:10.943 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-185, advertiserId=0, status=0
+12-05 06:07:11.966 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-186, advertiserId=0, status=0
+12-05 06:07:12.971 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-187, advertiserId=0, status=0
+12-05 06:07:13.999 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-188, advertiserId=0, status=0
+12-05 06:07:15.003 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-189, advertiserId=0, status=0
+12-05 06:07:16.027 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-190, advertiserId=0, status=0
+12-05 06:07:17.035 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-191, advertiserId=0, status=0
+12-05 06:07:18.050 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-192, advertiserId=0, status=0
+12-05 06:07:19.074 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-193, advertiserId=0, status=0
+12-05 06:07:20.084 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-194, advertiserId=0, status=0
+12-05 06:07:21.106 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-195, advertiserId=0, status=0
+12-05 06:07:22.110 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-196, advertiserId=0, status=0
+12-05 06:07:23.137 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-197, advertiserId=0, status=0
+12-05 06:07:24.143 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-198, advertiserId=0, status=0
+12-05 06:07:25.166 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-199, advertiserId=0, status=0
+12-05 06:07:26.172 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-200, advertiserId=0, status=0
+12-05 06:07:27.194 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-201, advertiserId=0, status=0
+12-05 06:07:28.198 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-202, advertiserId=0, status=0
+12-05 06:07:29.228 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-203, advertiserId=0, status=0
+12-05 06:07:30.231 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-204, advertiserId=0, status=0
+12-05 06:07:31.256 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-205, advertiserId=0, status=0
+12-05 06:07:32.264 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-206, advertiserId=0, status=0
+12-05 06:07:33.285 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-207, advertiserId=0, status=0
+12-05 06:07:34.289 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-208, advertiserId=0, status=0
+12-05 06:07:35.317 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-209, advertiserId=0, status=0
+12-05 06:07:36.322 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-210, advertiserId=0, status=0
+12-05 06:07:37.345 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-211, advertiserId=0, status=0
+12-05 06:07:38.356 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-212, advertiserId=0, status=0
+12-05 06:07:39.380 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-213, advertiserId=0, status=0
+12-05 06:07:40.384 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-214, advertiserId=0, status=0
+12-05 06:07:41.412 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-215, advertiserId=0, status=0
+12-05 06:07:42.419 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-216, advertiserId=0, status=0
+12-05 06:07:43.440 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-217, advertiserId=0, status=0
+12-05 06:07:44.447 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-218, advertiserId=0, status=0
+12-05 06:07:45.460 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-219, advertiserId=0, status=0
+12-05 06:07:46.483 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-220, advertiserId=0, status=0
+12-05 06:07:47.493 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-221, advertiserId=0, status=0
+12-05 06:07:48.507 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-222, advertiserId=0, status=0
+12-05 06:07:49.525 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-223, advertiserId=0, status=0
+12-05 06:07:50.536 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-224, advertiserId=0, status=0
+12-05 06:07:51.558 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-225, advertiserId=0, status=0
+12-05 06:07:52.563 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-226, advertiserId=0, status=0
+12-05 06:07:53.590 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-227, advertiserId=0, status=0
+12-05 06:07:54.592 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-228, advertiserId=0, status=0
+12-05 06:07:55.615 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-229, advertiserId=0, status=0
+12-05 06:07:56.633 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-230, advertiserId=0, status=0
+12-05 06:07:57.638 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-231, advertiserId=0, status=0
+12-05 06:07:58.660 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-232, advertiserId=0, status=0
+12-05 06:07:59.673 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-233, advertiserId=0, status=0
+12-05 06:08:00.682 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-234, advertiserId=0, status=0
+12-05 06:08:01.705 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-235, advertiserId=0, status=0
+12-05 06:08:02.716 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-236, advertiserId=0, status=0
+12-05 06:08:03.739 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-237, advertiserId=0, status=0
+12-05 06:08:04.742 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-238, advertiserId=0, status=0
+12-05 06:08:05.768 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-239, advertiserId=0, status=0
+12-05 06:08:06.773 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-240, advertiserId=0, status=0
+12-05 06:08:07.787 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-241, advertiserId=0, status=0
+12-05 06:08:08.803 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-242, advertiserId=0, status=0
+12-05 06:08:09.806 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-243, advertiserId=0, status=0
+12-05 06:08:10.833 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-244, advertiserId=0, status=0
+12-05 06:08:11.841 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-245, advertiserId=0, status=0
+12-05 06:08:12.863 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-246, advertiserId=0, status=0
+12-05 06:08:13.867 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-247, advertiserId=0, status=0
+12-05 06:08:14.884 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-248, advertiserId=0, status=0
+12-05 06:08:15.906 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-249, advertiserId=0, status=0
+12-05 06:08:16.911 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-250, advertiserId=0, status=0
+12-05 06:08:17.940 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-251, advertiserId=0, status=0
+12-05 06:08:18.944 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-252, advertiserId=0, status=0
+12-05 06:08:19.967 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-253, advertiserId=0, status=0
+12-05 06:08:20.975 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-254, advertiserId=0, status=0
+12-05 06:08:22.000 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-255, advertiserId=0, status=0
+12-05 06:08:23.005 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-256, advertiserId=0, status=0
+12-05 06:08:24.032 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-257, advertiserId=0, status=0
+12-05 06:08:25.037 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-258, advertiserId=0, status=0
+12-05 06:08:26.063 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-259, advertiserId=0, status=0
+12-05 06:08:27.069 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-260, advertiserId=0, status=0
+12-05 06:08:28.093 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-261, advertiserId=0, status=0
+12-05 06:08:29.096 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-262, advertiserId=0, status=0
+12-05 06:08:30.123 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-263, advertiserId=0, status=0
+12-05 06:08:31.127 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-264, advertiserId=0, status=0
+12-05 06:08:32.152 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-265, advertiserId=0, status=0
+12-05 06:08:33.159 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-266, advertiserId=0, status=0
+12-05 06:08:34.172 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-267, advertiserId=0, status=0
+12-05 06:08:35.193 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-268, advertiserId=0, status=0
+12-05 06:08:36.202 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-269, advertiserId=0, status=0
+12-05 06:08:37.224 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-270, advertiserId=0, status=0
+12-05 06:08:38.227 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-271, advertiserId=0, status=0
+12-05 06:08:39.255 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-272, advertiserId=0, status=0
+12-05 06:08:40.258 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-273, advertiserId=0, status=0
+12-05 06:08:41.280 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-274, advertiserId=0, status=0
+12-05 06:08:42.287 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-275, advertiserId=0, status=0
+12-05 06:08:43.311 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-276, advertiserId=0, status=0
+12-05 06:08:44.316 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-277, advertiserId=0, status=0
+12-05 06:08:45.344 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-278, advertiserId=0, status=0
+12-05 06:08:46.348 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-279, advertiserId=0, status=0
+12-05 06:08:47.371 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-280, advertiserId=0, status=0
+12-05 06:08:48.379 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-281, advertiserId=0, status=0
+12-05 06:08:49.402 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-282, advertiserId=0, status=0
+12-05 06:08:50.406 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-283, advertiserId=0, status=0
+12-05 06:08:51.432 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-284, advertiserId=0, status=0
+12-05 06:08:52.436 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-285, advertiserId=0, status=0
+12-05 06:08:53.457 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-286, advertiserId=0, status=0
+12-05 06:08:54.463 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-287, advertiserId=0, status=0
+12-05 06:08:55.487 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-288, advertiserId=0, status=0
+12-05 06:08:56.492 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-289, advertiserId=0, status=0
+12-05 06:08:57.517 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-290, advertiserId=0, status=0
+12-05 06:08:58.523 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-291, advertiserId=0, status=0
+12-05 06:08:59.544 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-292, advertiserId=0, status=0
+12-05 06:09:00.554 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-293, advertiserId=0, status=0
+12-05 06:09:01.568 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-294, advertiserId=0, status=0
+12-05 06:09:02.590 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-295, advertiserId=0, status=0
+12-05 06:09:03.597 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-296, advertiserId=0, status=0
+12-05 06:09:04.610 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-297, advertiserId=0, status=0
+12-05 06:09:05.633 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-298, advertiserId=0, status=0
+12-05 06:09:06.639 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-299, advertiserId=0, status=0
+12-05 06:09:07.652 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-300, advertiserId=0, status=0
+12-05 06:09:08.676 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-301, advertiserId=0, status=0
+12-05 06:09:09.682 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-302, advertiserId=0, status=0
+12-05 06:09:10.709 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-303, advertiserId=0, status=0
+12-05 06:09:11.710 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-304, advertiserId=0, status=0
+12-05 06:09:12.736 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-305, advertiserId=0, status=0
+12-05 06:09:13.741 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-306, advertiserId=0, status=0
+12-05 06:09:14.763 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-307, advertiserId=0, status=0
+12-05 06:09:15.768 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-308, advertiserId=0, status=0
+12-05 06:09:16.791 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-309, advertiserId=0, status=0
+12-05 06:09:17.794 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-310, advertiserId=0, status=0
+12-05 06:09:18.810 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-311, advertiserId=0, status=0
+12-05 06:09:19.832 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-312, advertiserId=0, status=0
+12-05 06:09:20.837 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-313, advertiserId=0, status=0
+12-05 06:09:21.864 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-314, advertiserId=0, status=0
+12-05 06:09:22.869 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-315, advertiserId=0, status=0
+12-05 06:09:23.891 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-316, advertiserId=0, status=0
+12-05 06:09:24.898 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-317, advertiserId=0, status=0
+12-05 06:09:25.922 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-318, advertiserId=0, status=0
+12-05 06:09:26.925 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-319, advertiserId=0, status=0
+12-05 06:09:27.952 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-320, advertiserId=0, status=0
+12-05 06:09:28.956 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-321, advertiserId=0, status=0
+12-05 06:09:29.979 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-322, advertiserId=0, status=0
+12-05 06:09:30.988 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-323, advertiserId=0, status=0
+12-05 06:09:32.011 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-324, advertiserId=0, status=0
+12-05 06:09:33.015 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-325, advertiserId=0, status=0
+12-05 06:09:34.041 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-326, advertiserId=0, status=0
+12-05 06:09:35.045 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-327, advertiserId=0, status=0
+12-05 06:09:36.069 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-328, advertiserId=0, status=0
+12-05 06:09:37.078 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-329, advertiserId=0, status=0
+12-05 06:09:38.091 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-330, advertiserId=0, status=0
+12-05 06:09:39.105 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-331, advertiserId=0, status=0
+12-05 06:09:40.132 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-332, advertiserId=0, status=0
+12-05 06:09:41.136 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-333, advertiserId=0, status=0
+12-05 06:09:42.157 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-334, advertiserId=0, status=0
+12-05 06:09:43.166 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-335, advertiserId=0, status=0
+12-05 06:09:44.190 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-336, advertiserId=0, status=0
+12-05 06:09:45.193 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-337, advertiserId=0, status=0
+12-05 06:09:46.219 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-338, advertiserId=0, status=0
+12-05 06:09:47.225 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-339, advertiserId=0, status=0
+12-05 06:09:48.248 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-340, advertiserId=0, status=0
+12-05 06:09:49.260 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-341, advertiserId=0, status=0
+12-05 06:09:50.269 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-342, advertiserId=0, status=0
+12-05 06:09:51.291 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-343, advertiserId=0, status=0
+12-05 06:09:52.302 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-344, advertiserId=0, status=0
+12-05 06:09:53.312 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-345, advertiserId=0, status=0
+12-05 06:09:54.334 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-346, advertiserId=0, status=0
+12-05 06:09:55.341 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-347, advertiserId=0, status=0
+12-05 06:09:56.363 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-348, advertiserId=0, status=0
+12-05 06:09:57.367 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-349, advertiserId=0, status=0
+12-05 06:09:58.395 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-350, advertiserId=0, status=0
+12-05 06:09:59.400 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-351, advertiserId=0, status=0
+12-05 06:10:00.421 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-352, advertiserId=0, status=0
+12-05 06:10:01.429 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-353, advertiserId=0, status=0
+12-05 06:10:02.452 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-354, advertiserId=0, status=0
+12-05 06:10:03.456 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-355, advertiserId=0, status=0
+12-05 06:10:04.483 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-356, advertiserId=0, status=0
+12-05 06:10:05.495 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-357, advertiserId=0, status=0
+12-05 06:10:06.521 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-358, advertiserId=0, status=0
+12-05 06:10:07.529 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-359, advertiserId=0, status=0
+12-05 06:10:08.552 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-360, advertiserId=0, status=0
+12-05 06:10:09.556 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-361, advertiserId=0, status=0
+12-05 06:10:10.581 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-362, advertiserId=0, status=0
+12-05 06:10:11.588 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-363, advertiserId=0, status=0
+12-05 06:10:12.613 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-364, advertiserId=0, status=0
+12-05 06:10:13.624 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-365, advertiserId=0, status=0
+12-05 06:10:14.644 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-366, advertiserId=0, status=0
+12-05 06:10:15.651 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-367, advertiserId=0, status=0
+12-05 06:10:16.668 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-368, advertiserId=0, status=0
+12-05 06:10:17.691 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-369, advertiserId=0, status=0
+12-05 06:10:18.702 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-370, advertiserId=0, status=0
+12-05 06:10:19.710 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-371, advertiserId=0, status=0
+12-05 06:10:20.732 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-372, advertiserId=0, status=0
+12-05 06:10:21.737 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-373, advertiserId=0, status=0
+12-05 06:10:22.762 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-374, advertiserId=0, status=0
+12-05 06:10:23.766 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-375, advertiserId=0, status=0
+12-05 06:10:24.789 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-376, advertiserId=0, status=0
+12-05 06:10:25.794 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-377, advertiserId=0, status=0
+12-05 06:10:26.819 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-378, advertiserId=0, status=0
+12-05 06:10:27.824 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-379, advertiserId=0, status=0
+12-05 06:10:28.849 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-380, advertiserId=0, status=0
+12-05 06:10:29.852 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-381, advertiserId=0, status=0
+12-05 06:10:30.875 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-382, advertiserId=0, status=0
+12-05 06:10:31.882 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-383, advertiserId=0, status=0
+12-05 06:10:32.905 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-384, advertiserId=0, status=0
+12-05 06:10:33.907 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-385, advertiserId=0, status=0
+12-05 06:10:34.925 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-386, advertiserId=0, status=0
+12-05 06:10:35.921 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-387, advertiserId=0, status=0
+12-05 06:10:36.949 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-388, advertiserId=0, status=0
+12-05 06:10:37.958 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-389, advertiserId=0, status=0
+12-05 06:10:38.979 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-390, advertiserId=0, status=0
+12-05 06:10:39.985 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-391, advertiserId=0, status=0
+12-05 06:10:41.012 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-392, advertiserId=0, status=0
+12-05 06:10:42.015 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-393, advertiserId=0, status=0
+12-05 06:10:43.031 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-394, advertiserId=0, status=0
+12-05 06:10:44.056 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-395, advertiserId=0, status=0
+12-05 06:10:45.058 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-396, advertiserId=0, status=0
+12-05 06:10:46.073 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-397, advertiserId=0, status=0
+12-05 06:10:47.098 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-398, advertiserId=0, status=0
+12-05 06:10:48.100 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-399, advertiserId=0, status=0
+12-05 06:10:49.114 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-400, advertiserId=0, status=0
+12-05 06:10:50.132 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-401, advertiserId=0, status=0
+12-05 06:10:51.155 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-402, advertiserId=0, status=0
+12-05 06:10:52.159 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-403, advertiserId=0, status=0
+12-05 06:10:53.185 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-404, advertiserId=0, status=0
+12-05 06:10:54.189 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-405, advertiserId=0, status=0
+12-05 06:10:55.203 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-406, advertiserId=0, status=0
+12-05 06:10:56.229 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-407, advertiserId=0, status=0
+12-05 06:10:57.235 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-408, advertiserId=0, status=0
+12-05 06:10:58.259 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-409, advertiserId=0, status=0
+12-05 06:10:59.267 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-410, advertiserId=0, status=0
+12-05 06:11:00.290 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-411, advertiserId=0, status=0
+12-05 06:11:01.296 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-412, advertiserId=0, status=0
+12-05 06:11:02.323 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-413, advertiserId=0, status=0
+12-05 06:11:03.328 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-414, advertiserId=0, status=0
+12-05 06:11:04.350 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-415, advertiserId=0, status=0
+12-05 06:11:05.361 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-416, advertiserId=0, status=0
+12-05 06:11:06.370 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-417, advertiserId=0, status=0
+12-05 06:11:07.391 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-418, advertiserId=0, status=0
+12-05 06:11:08.398 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-419, advertiserId=0, status=0
+12-05 06:11:09.422 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-420, advertiserId=0, status=0
+12-05 06:11:10.429 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-421, advertiserId=0, status=0
+12-05 06:11:11.455 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-422, advertiserId=0, status=0
+12-05 06:11:12.462 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-423, advertiserId=0, status=0
+12-05 06:11:13.472 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-424, advertiserId=0, status=0
+12-05 06:11:14.497 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-425, advertiserId=0, status=0
+12-05 06:11:15.498 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-426, advertiserId=0, status=0
+12-05 06:11:16.520 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-427, advertiserId=0, status=0
+12-05 06:11:17.531 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-428, advertiserId=0, status=0
+12-05 06:11:18.553 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-429, advertiserId=0, status=0
+12-05 06:11:19.557 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-430, advertiserId=0, status=0
+12-05 06:11:20.583 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-431, advertiserId=0, status=0
+12-05 06:11:21.585 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-432, advertiserId=0, status=0
+12-05 06:11:22.609 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-433, advertiserId=0, status=0
+12-05 06:11:23.617 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-434, advertiserId=0, status=0
+12-05 06:11:24.641 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-435, advertiserId=0, status=0
+12-05 06:11:25.648 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-436, advertiserId=0, status=0
+12-05 06:11:26.674 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-437, advertiserId=0, status=0
+12-05 06:11:27.680 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-438, advertiserId=0, status=0
+12-05 06:11:28.706 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-439, advertiserId=0, status=0
+12-05 06:11:29.714 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-440, advertiserId=0, status=0
+12-05 06:11:30.725 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-441, advertiserId=0, status=0
+12-05 06:11:31.751 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-442, advertiserId=0, status=0
+12-05 06:11:32.757 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-443, advertiserId=0, status=0
+12-05 06:11:33.782 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-444, advertiserId=0, status=0
+12-05 06:11:34.782 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-445, advertiserId=0, status=0
+12-05 06:11:35.809 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-446, advertiserId=0, status=0
+12-05 06:11:36.814 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-447, advertiserId=0, status=0
+12-05 06:11:37.836 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-448, advertiserId=0, status=0
+12-05 06:11:38.844 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-449, advertiserId=0, status=0
+12-05 06:11:39.868 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-450, advertiserId=0, status=0
+12-05 06:11:40.873 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-451, advertiserId=0, status=0
+12-05 06:11:41.903 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-452, advertiserId=0, status=0
+12-05 06:11:42.904 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-453, advertiserId=0, status=0
+12-05 06:11:43.928 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-454, advertiserId=0, status=0
+12-05 06:11:44.936 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-455, advertiserId=0, status=0
+12-05 06:11:45.960 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-456, advertiserId=0, status=0
+12-05 06:11:46.963 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-457, advertiserId=0, status=0
+12-05 06:11:47.990 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-458, advertiserId=0, status=0
+12-05 06:11:48.994 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-459, advertiserId=0, status=0
+12-05 06:11:50.015 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-460, advertiserId=0, status=0
+12-05 06:11:51.022 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-461, advertiserId=0, status=0
+12-05 06:11:52.047 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-462, advertiserId=0, status=0
+12-05 06:11:53.051 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-463, advertiserId=0, status=0
+12-05 06:11:54.076 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-464, advertiserId=0, status=0
+12-05 06:11:55.082 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-465, advertiserId=0, status=0
+12-05 06:11:56.106 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-466, advertiserId=0, status=0
+12-05 06:11:57.113 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-467, advertiserId=0, status=0
+12-05 06:11:58.136 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-468, advertiserId=0, status=0
+12-05 06:11:59.141 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-469, advertiserId=0, status=0
+12-05 06:12:00.166 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-470, advertiserId=0, status=0
+12-05 06:12:01.174 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-471, advertiserId=0, status=0
+12-05 06:12:02.198 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-472, advertiserId=0, status=0
+12-05 06:12:03.205 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-473, advertiserId=0, status=0
+12-05 06:12:04.227 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-474, advertiserId=0, status=0
+12-05 06:12:05.232 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-475, advertiserId=0, status=0
+12-05 06:12:06.258 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-476, advertiserId=0, status=0
+12-05 06:12:07.261 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-477, advertiserId=0, status=0
+12-05 06:12:08.283 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-478, advertiserId=0, status=0
+12-05 06:12:09.291 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-479, advertiserId=0, status=0
+12-05 06:12:10.316 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-480, advertiserId=0, status=0
+12-05 06:12:11.320 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-481, advertiserId=0, status=0
+12-05 06:12:12.348 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-482, advertiserId=0, status=0
+12-05 06:12:13.352 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-483, advertiserId=0, status=0
+12-05 06:12:14.374 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-484, advertiserId=0, status=0
+12-05 06:12:15.383 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-485, advertiserId=0, status=0
+12-05 06:12:16.406 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-486, advertiserId=0, status=0
+12-05 06:12:17.409 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-487, advertiserId=0, status=0
+12-05 06:12:18.438 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-488, advertiserId=0, status=0
+12-05 06:12:19.444 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-489, advertiserId=0, status=0
+12-05 06:12:20.454 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-490, advertiserId=0, status=0
+12-05 06:12:21.479 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-491, advertiserId=0, status=0
+12-05 06:12:22.483 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-492, advertiserId=0, status=0
+12-05 06:12:23.505 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-493, advertiserId=0, status=0
+12-05 06:12:24.511 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-494, advertiserId=0, status=0
+12-05 06:12:25.535 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-495, advertiserId=0, status=0
+12-05 06:12:26.538 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-496, advertiserId=0, status=0
+12-05 06:12:27.568 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-497, advertiserId=0, status=0
+12-05 06:12:28.569 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-498, advertiserId=0, status=0
+12-05 06:12:29.591 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-499, advertiserId=0, status=0
+12-05 06:12:30.598 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-500, advertiserId=0, status=0
+12-05 06:12:31.611 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-501, advertiserId=0, status=0
+12-05 06:12:32.634 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-502, advertiserId=0, status=0
+12-05 06:12:33.643 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-503, advertiserId=0, status=0
+12-05 06:12:34.665 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-504, advertiserId=0, status=0
+12-05 06:12:35.672 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-505, advertiserId=0, status=0
+12-05 06:12:36.699 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-506, advertiserId=0, status=0
+12-05 06:12:37.707 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-507, advertiserId=0, status=0
+12-05 06:12:38.727 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-508, advertiserId=0, status=0
+12-05 06:12:39.737 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-509, advertiserId=0, status=0
+12-05 06:12:40.759 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-510, advertiserId=0, status=0
+12-05 06:12:41.762 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-511, advertiserId=0, status=0
+12-05 06:12:42.792 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-512, advertiserId=0, status=0
+12-05 06:12:43.795 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-513, advertiserId=0, status=0
+12-05 06:12:44.818 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-514, advertiserId=0, status=0
+12-05 06:12:45.830 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-515, advertiserId=0, status=0
+12-05 06:12:46.851 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-516, advertiserId=0, status=0
+12-05 06:12:47.855 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-517, advertiserId=0, status=0
+12-05 06:12:48.873 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-518, advertiserId=0, status=0
+12-05 06:12:49.895 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-519, advertiserId=0, status=0
+12-05 06:12:50.901 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-520, advertiserId=0, status=0
+12-05 06:12:51.928 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-521, advertiserId=0, status=0
+12-05 06:12:52.931 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-522, advertiserId=0, status=0
+12-05 06:12:53.953 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-523, advertiserId=0, status=0
+12-05 06:12:54.963 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-524, advertiserId=0, status=0
+12-05 06:12:55.986 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-525, advertiserId=0, status=0
+12-05 06:12:56.991 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-526, advertiserId=0, status=0
+12-05 06:12:58.017 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-527, advertiserId=0, status=0
+12-05 06:12:59.022 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-528, advertiserId=0, status=0
+12-05 06:13:00.044 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-529, advertiserId=0, status=0
+12-05 06:13:01.056 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-530, advertiserId=0, status=0
+12-05 06:13:02.078 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-531, advertiserId=0, status=0
+12-05 06:13:03.082 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-532, advertiserId=0, status=0
+12-05 06:13:04.106 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-533, advertiserId=0, status=0
+12-05 06:13:05.115 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-534, advertiserId=0, status=0
+12-05 06:13:06.137 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-535, advertiserId=0, status=0
+12-05 06:13:07.144 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-536, advertiserId=0, status=0
+12-05 06:13:08.167 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-537, advertiserId=0, status=0
+12-05 06:13:09.170 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-538, advertiserId=0, status=0
+12-05 06:13:10.189 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-539, advertiserId=0, status=0
+12-05 06:13:11.210 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-540, advertiserId=0, status=0
+12-05 06:13:12.214 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-541, advertiserId=0, status=0
+12-05 06:13:13.243 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-542, advertiserId=0, status=0
+12-05 06:13:14.244 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-543, advertiserId=0, status=0
+12-05 06:13:15.267 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-544, advertiserId=0, status=0
+12-05 06:13:16.275 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-545, advertiserId=0, status=0
+12-05 06:13:17.298 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-546, advertiserId=0, status=0
+12-05 06:13:18.302 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-547, advertiserId=0, status=0
+12-05 06:13:19.328 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-548, advertiserId=0, status=0
+12-05 06:13:20.334 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-549, advertiserId=0, status=0
+12-05 06:13:21.349 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-550, advertiserId=0, status=0
+12-05 06:13:22.375 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-551, advertiserId=0, status=0
+12-05 06:13:23.380 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-552, advertiserId=0, status=0
+12-05 06:13:24.407 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-553, advertiserId=0, status=0
+12-05 06:13:25.413 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-554, advertiserId=0, status=0
+12-05 06:13:26.438 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-555, advertiserId=0, status=0
+12-05 06:13:27.436 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-556, advertiserId=0, status=0
+12-05 06:13:28.466 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-557, advertiserId=0, status=0
+12-05 06:13:29.471 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-558, advertiserId=0, status=0
+12-05 06:13:30.493 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-559, advertiserId=0, status=0
+12-05 06:13:31.502 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-560, advertiserId=0, status=0
+12-05 06:13:32.525 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-561, advertiserId=0, status=0
+12-05 06:13:33.529 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-562, advertiserId=0, status=0
+12-05 06:13:34.554 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-563, advertiserId=0, status=0
+12-05 06:13:35.557 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-564, advertiserId=0, status=0
+12-05 06:13:36.568 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-565, advertiserId=0, status=0
+12-05 06:13:37.595 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-566, advertiserId=0, status=0
+12-05 06:13:38.598 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-567, advertiserId=0, status=0
+12-05 06:13:39.621 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-568, advertiserId=0, status=0
+12-05 06:13:40.628 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-569, advertiserId=0, status=0
+12-05 06:13:41.649 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-570, advertiserId=0, status=0
+12-05 06:13:42.653 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-571, advertiserId=0, status=0
+12-05 06:13:43.679 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-572, advertiserId=0, status=0
+12-05 06:13:44.682 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-573, advertiserId=0, status=0
+12-05 06:13:45.708 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-574, advertiserId=0, status=0
+12-05 06:13:46.716 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-575, advertiserId=0, status=0
+12-05 06:13:47.731 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-576, advertiserId=0, status=0
+12-05 06:13:48.755 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-577, advertiserId=0, status=0
+12-05 06:13:49.760 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-578, advertiserId=0, status=0
+12-05 06:13:50.782 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-579, advertiserId=0, status=0
+12-05 06:13:51.786 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-580, advertiserId=0, status=0
+12-05 06:13:52.813 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-581, advertiserId=0, status=0
+12-05 06:13:53.818 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-582, advertiserId=0, status=0
+12-05 06:13:54.841 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-583, advertiserId=0, status=0
+12-05 06:13:55.850 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-584, advertiserId=0, status=0
+12-05 06:13:56.873 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-585, advertiserId=0, status=0
+12-05 06:13:57.875 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-586, advertiserId=0, status=0
+12-05 06:13:58.903 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-587, advertiserId=0, status=0
+12-05 06:13:59.907 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-588, advertiserId=0, status=0
+12-05 06:14:00.931 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-589, advertiserId=0, status=0
+12-05 06:14:01.936 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-590, advertiserId=0, status=0
+12-05 06:14:02.959 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-591, advertiserId=0, status=0
+12-05 06:14:03.962 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-592, advertiserId=0, status=0
+12-05 06:14:04.988 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-593, advertiserId=0, status=0
+12-05 06:14:05.992 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-594, advertiserId=0, status=0
+12-05 06:14:07.016 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-595, advertiserId=0, status=0
+12-05 06:14:08.022 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-596, advertiserId=0, status=0
+12-05 06:14:09.047 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-597, advertiserId=0, status=0
+12-05 06:14:10.051 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-598, advertiserId=0, status=0
+12-05 06:14:11.077 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-599, advertiserId=0, status=0
+12-05 06:14:12.084 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-600, advertiserId=0, status=0
+12-05 06:14:13.105 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-601, advertiserId=0, status=0
+12-05 06:14:14.112 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-602, advertiserId=0, status=0
+12-05 06:14:15.135 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-603, advertiserId=0, status=0
+12-05 06:14:16.139 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-604, advertiserId=0, status=0
+12-05 06:14:17.166 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-605, advertiserId=0, status=0
+12-05 06:14:18.170 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-606, advertiserId=0, status=0
+12-05 06:14:19.192 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-607, advertiserId=0, status=0
+12-05 06:14:20.199 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-608, advertiserId=0, status=0
+12-05 06:14:21.222 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-609, advertiserId=0, status=0
+12-05 06:14:22.225 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-610, advertiserId=0, status=0
+12-05 06:14:23.251 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-611, advertiserId=0, status=0
+12-05 06:14:24.254 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-612, advertiserId=0, status=0
+12-05 06:14:25.277 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-613, advertiserId=0, status=0
+12-05 06:14:26.283 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-614, advertiserId=0, status=0
+12-05 06:14:27.307 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-615, advertiserId=0, status=0
+12-05 06:14:28.315 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-616, advertiserId=0, status=0
+12-05 06:14:29.327 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-617, advertiserId=0, status=0
+12-05 06:14:30.349 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-618, advertiserId=0, status=0
+12-05 06:14:31.354 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-619, advertiserId=0, status=0
+12-05 06:14:32.380 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-620, advertiserId=0, status=0
+12-05 06:14:33.384 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-621, advertiserId=0, status=0
+12-05 06:14:34.399 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-622, advertiserId=0, status=0
+12-05 06:14:35.426 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-623, advertiserId=0, status=0
+12-05 06:14:36.429 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-624, advertiserId=0, status=0
+12-05 06:14:37.454 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-625, advertiserId=0, status=0
+12-05 06:14:38.463 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-626, advertiserId=0, status=0
+12-05 06:14:39.482 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-627, advertiserId=0, status=0
+12-05 06:14:40.488 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-628, advertiserId=0, status=0
+12-05 06:14:41.515 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-629, advertiserId=0, status=0
+12-05 06:14:42.518 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-630, advertiserId=0, status=0
+12-05 06:14:43.542 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-631, advertiserId=0, status=0
+12-05 06:14:44.548 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-632, advertiserId=0, status=0
+12-05 06:14:45.573 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-633, advertiserId=0, status=0
+12-05 06:14:46.576 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-634, advertiserId=0, status=0
+12-05 06:14:47.604 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-635, advertiserId=0, status=0
+12-05 06:14:48.608 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-636, advertiserId=0, status=0
+12-05 06:14:49.630 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-637, advertiserId=0, status=0
+12-05 06:14:50.637 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-638, advertiserId=0, status=0
+12-05 06:14:51.648 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-639, advertiserId=0, status=0
+12-05 06:14:52.669 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-640, advertiserId=0, status=0
+12-05 06:14:53.674 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-641, advertiserId=0, status=0
+12-05 06:14:54.697 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-642, advertiserId=0, status=0
+12-05 06:14:55.698 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-643, advertiserId=0, status=0
+12-05 06:14:56.723 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-644, advertiserId=0, status=0
+12-05 06:14:57.729 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-645, advertiserId=0, status=0
+12-05 06:14:58.738 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-646, advertiserId=0, status=0
+12-05 06:14:59.767 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-647, advertiserId=0, status=0
+12-05 06:15:00.770 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-648, advertiserId=0, status=0
+12-05 06:15:01.794 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-649, advertiserId=0, status=0
+12-05 06:15:02.803 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-650, advertiserId=0, status=0
+12-05 06:15:03.826 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-651, advertiserId=0, status=0
+12-05 06:15:04.829 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-652, advertiserId=0, status=0
+12-05 06:15:05.856 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-653, advertiserId=0, status=0
+12-05 06:15:06.859 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-654, advertiserId=0, status=0
+12-05 06:15:07.884 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-655, advertiserId=0, status=0
+12-05 06:15:08.889 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-656, advertiserId=0, status=0
+12-05 06:15:09.915 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-657, advertiserId=0, status=0
+12-05 06:15:10.918 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-658, advertiserId=0, status=0
+12-05 06:15:11.945 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-659, advertiserId=0, status=0
+12-05 06:15:12.948 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-660, advertiserId=0, status=0
+12-05 06:15:13.962 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-661, advertiserId=0, status=0
+12-05 06:15:14.987 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-662, advertiserId=0, status=0
+12-05 06:15:15.989 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-663, advertiserId=0, status=0
+12-05 06:15:17.012 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-664, advertiserId=0, status=0
+12-05 06:15:18.021 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-665, advertiserId=0, status=0
+12-05 06:15:19.044 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-666, advertiserId=0, status=0
+12-05 06:15:20.047 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-667, advertiserId=0, status=0
+12-05 06:15:21.073 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-668, advertiserId=0, status=0
+12-05 06:15:22.075 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-669, advertiserId=0, status=0
+12-05 06:15:23.090 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-670, advertiserId=0, status=0
+12-05 06:15:23.232  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", ON
+12-05 06:15:23.285 21614 21683 D BtGatt.GattService: registerScanner() - UUID=5fcede6f-3947-4838-a8ba-ea3a2d3b8ace
+12-05 06:15:23.288 21614 21652 D BtGatt.ScanManager: handling starting scan
+12-05 06:15:23.300 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue=1
+12-05 06:15:23.300 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:15:24.102 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-671, advertiserId=0, status=0
+12-05 06:15:25.112 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-672, advertiserId=0, status=0
+12-05 06:15:26.123 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-673, advertiserId=0, status=0
+12-05 06:15:27.140 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-674, advertiserId=0, status=0
+12-05 06:15:28.150 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-675, advertiserId=0, status=0
+12-05 06:15:29.172 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-676, advertiserId=0, status=0
+12-05 06:15:30.177 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-677, advertiserId=0, status=0
+12-05 06:15:31.187 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-678, advertiserId=0, status=0
+12-05 06:15:32.202 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-679, advertiserId=0, status=0
+12-05 06:15:33.217 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-680, advertiserId=0, status=0
+12-05 06:15:33.702  1824  2156 V DisplayPowerController[0]: Brightness [0.0] reason changing to: 'screen_off', previous reason: 'automatic'.
+12-05 06:15:33.703  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", OFF
+12-05 06:15:33.725 21614 21652 D BtGatt.ScanManager: stop scan
+12-05 06:15:33.728 21614 21683 D BtGatt.GattService: unregisterScanner() - scannerId=6
+12-05 06:15:33.731 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue=0
+12-05 06:15:33.731 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:15:33.731 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:15:34.230 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-681, advertiserId=0, status=0
+12-05 06:15:35.239 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-682, advertiserId=0, status=0
+12-05 06:15:36.267 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-683, advertiserId=0, status=0
+12-05 06:15:37.270 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-684, advertiserId=0, status=0
+12-05 06:15:38.292 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-685, advertiserId=0, status=0
+12-05 06:15:39.300 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-686, advertiserId=0, status=0
+12-05 06:15:39.777  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", ON
+12-05 06:15:40.324 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-687, advertiserId=0, status=0
+12-05 06:15:41.334 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-688, advertiserId=0, status=0
+12-05 06:15:42.364 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-689, advertiserId=0, status=0
+12-05 06:15:43.365 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-690, advertiserId=0, status=0
+12-05 06:15:43.968  1824  2156 V DisplayPowerController[0]: Brightness [0.0] reason changing to: 'screen_off', previous reason: 'automatic'.
+12-05 06:15:43.969  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", OFF
+12-05 06:15:44.389 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-691, advertiserId=0, status=0
+12-05 06:15:45.399 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-692, advertiserId=0, status=0
+12-05 06:15:46.419 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-693, advertiserId=0, status=0
+12-05 06:15:47.137  1824  1969 I DisplayDeviceRepository: Display device changed state: "Built-in Screen", ON
+12-05 06:15:47.431 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-694, advertiserId=0, status=0
+12-05 06:15:48.437 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-695, advertiserId=0, status=0
+12-05 06:15:48.635  1824  2156 I PowerManagerService: Powering on display group fromDozing (groupId=0, uid=1000, reason=WAKE_REASON_PLUGGED_IN, details=android.server.power:PLUGGED:true)...
+12-05 06:15:48.635  1824  2156 I PowerManagerService: Waking up from Dozing (uid=1000, reason=WAKE_REASON_PLUGGED_IN, details=android.server.power:PLUGGED:true)...
+12-05 06:15:49.328 21614 21705 D BtGatt.GattService: registerScanner() - UUID=cb558b54-6b56-4e05-9bf3-019b5ab21d4f
+12-05 06:15:49.334 21614 21652 D BtGatt.ScanManager: handling starting scan
+12-05 06:15:49.343 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue=1
+12-05 06:15:49.343 21614 21652 D BtGatt.ScanManager: configureRegularScanParams() - queue emtpy, scan stopped
+12-05 06:15:49.442 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-696, advertiserId=0, status=0
+12-05 06:15:50.444 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-697, advertiserId=0, status=0
+12-05 06:15:51.449 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-698, advertiserId=0, status=0
+12-05 06:15:52.471 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-699, advertiserId=0, status=0
+12-05 06:15:53.464 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-700, advertiserId=0, status=0
+12-05 06:15:54.486 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-701, advertiserId=0, status=0
+12-05 06:15:55.484 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-702, advertiserId=0, status=0
+12-05 06:15:56.505 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-703, advertiserId=0, status=0
+12-05 06:15:57.512 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-704, advertiserId=0, status=0
+12-05 06:15:58.535 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-705, advertiserId=0, status=0
+12-05 06:15:59.535 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-706, advertiserId=0, status=0
+12-05 06:16:00.544 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-707, advertiserId=0, status=0
+12-05 06:16:01.541 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-708, advertiserId=0, status=0
+12-05 06:16:02.549 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-709, advertiserId=0, status=0
+12-05 06:16:03.574 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-710, advertiserId=0, status=0
+12-05 06:16:04.577 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-711, advertiserId=0, status=0
+12-05 06:16:05.591 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-712, advertiserId=0, status=0
+12-05 06:16:06.615 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-713, advertiserId=0, status=0
+12-05 06:16:07.617 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-714, advertiserId=0, status=0
+12-05 06:16:08.638 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-715, advertiserId=0, status=0
+12-05 06:16:09.642 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-716, advertiserId=0, status=0
+12-05 06:16:10.660 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-717, advertiserId=0, status=0
+12-05 06:16:11.668 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-718, advertiserId=0, status=0
+12-05 06:16:12.695 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-719, advertiserId=0, status=0
+12-05 06:16:13.697 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-720, advertiserId=0, status=0
+12-05 06:16:14.703 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-721, advertiserId=0, status=0
+12-05 06:16:15.721 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-722, advertiserId=0, status=0
+12-05 06:16:16.727 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-723, advertiserId=0, status=0
+12-05 06:16:17.737 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-724, advertiserId=0, status=0
+12-05 06:16:18.758 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-725, advertiserId=0, status=0
+12-05 06:16:19.764 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-726, advertiserId=0, status=0
+12-05 06:16:20.775 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-727, advertiserId=0, status=0
+12-05 06:16:21.798 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-728, advertiserId=0, status=0
+12-05 06:16:22.795 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-729, advertiserId=0, status=0
+12-05 06:16:23.815 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-730, advertiserId=0, status=0
+12-05 06:16:24.820 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-731, advertiserId=0, status=0
+12-05 06:16:25.841 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-732, advertiserId=0, status=0
+12-05 06:16:26.849 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-733, advertiserId=0, status=0
+12-05 06:16:27.859 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-734, advertiserId=0, status=0
+12-05 06:16:28.879 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-735, advertiserId=0, status=0
+12-05 06:16:29.883 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-736, advertiserId=0, status=0
+12-05 06:16:30.897 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-737, advertiserId=0, status=0
+12-05 06:16:31.910 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-738, advertiserId=0, status=0
+12-05 06:16:32.920 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-739, advertiserId=0, status=0
+12-05 06:16:33.948 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-740, advertiserId=0, status=0
+12-05 06:16:34.949 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-741, advertiserId=0, status=0
+12-05 06:16:35.960 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-742, advertiserId=0, status=0
+12-05 06:16:36.976 21614 21640 D BtGatt.AdvertiseManager: onAdvertisingSetStarted() - regId=-743, advertiserId=0, status=0
