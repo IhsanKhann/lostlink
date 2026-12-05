@@ -90,3 +90,13 @@ The APK has three icons. **Never run "LL BLE test" and "LL node check" at the sa
 | P5 | LL node check | Position, outdoors | Outdoors, airplane mode, wait for a fix | Distance and compass shown; indoors it says **nofix**, never a made-up position | |
 | P6 | both | Battery savers | Leave each phone locked 15 min | Note which brands stop broadcasting and after how long | |
 | P7 | final | Demo rehearsal | Airplane mode, SIMs out | Android data usage for the app = 0 B; APK size; battery % per hour | |
+
+---
+
+## Requests to the code session (from field tests)
+
+Open items found on real phones. The code session should read this section and mark each one done with its commit.
+
+| # | Found | Request | Status |
+|---|---|---|---|
+| R1 | 2026-12-05 05:55, Motorola: airplane mode switched Bluetooth off. The node service kept running and failed every broadcast ("ADV_FAIL no advertiser", once a second) while looking alive | (a) A persistent banner and notification text: "Bluetooth is off — nobody can see you". (b) React to Bluetooth state changes right away instead of failing every tick. (c) Log one line per state change, not one per second. Recovery itself already works (0.3–0.8 s) | open |
