@@ -148,11 +148,15 @@ class LostLinkPlugin : Plugin() {
     /**
      * Sideloaded apps get no home-screen icon. This ASKS Android to show its own "Add to Home screen?" dialog;
      * nothing is added without the user's tap. { supported: false } when the launcher cannot pin (hide the offer).
+     * { checkOnly: true } only answers "supported", so the UI can hide the offer before anyone taps it.
      */
     @PluginMethod fun pinShortcut(call: PluginCall) = guarded(call) {
         val ctx = context
         if (!androidx.core.content.pm.ShortcutManagerCompat.isRequestPinShortcutSupported(ctx)) {
             call.resolve(JSObject().put("ok", true).put("value", JSObject().put("supported", false).put("asked", false))); return@guarded
+        }
+        if (call.getBoolean("checkOnly") == true) {
+            call.resolve(JSObject().put("ok", true).put("value", JSObject().put("supported", true).put("asked", false))); return@guarded
         }
         val launch = Intent(ctx, pk.lostlink.app.MainActivity::class.java).setAction(Intent.ACTION_MAIN)
         val info = androidx.core.content.pm.ShortcutInfoCompat.Builder(ctx, "lostlink-home")
